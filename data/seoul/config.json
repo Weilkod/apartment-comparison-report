@@ -1,5 +1,5 @@
 {
- "note": "서울 후보 단지 수집 설정. 바꾸면 다음 자동 실행부터 반영됩니다.",
+ "note": "서울 후보 단지 수집 설정. 바꾸면 다음 자동 실행부터 반영됩니다. 가격 범위(v5): 최근 6개월 실거래 면적대 중위가가 priceFloorManwon~priceCeilingManwon(만원, 9억~12억)이고 거래 minTradesPerSize건 이상인 면적대가 하나라도 있는 단지만 후보에 담습니다. 후보 단지의 다른 면적대도 함께 담되 inRange=false로 표시합니다.",
  "gu": {
   "11110": "종로구",
   "11140": "중구",
@@ -28,7 +28,8 @@
   "11740": "강동구"
  },
  "windowMonths": 6,
- "priceCeilingManwon": 110000,
+ "priceFloorManwon": 90000,
+ "priceCeilingManwon": 120000,
  "minTradesPerSize": 2,
  "minHouseholds": 300,
  "maxNewLookups": 1500,
