@@ -1,0 +1,33 @@
+{
+ "generatedAt": "2026-12-05T16:00:34.974Z",
+ "generatedAtKST": "2026-12-06 01:00",
+ "window": {
+  "from": "2026-06-06",
+  "to": "2026-12-06",
+  "months": [
+   "202606",
+   "202607",
+   "202608",
+   "202609",
+   "202610",
+   "202611",
+   "202612"
+  ]
+ },
+ "errors": [],
+ "offline": true,
+ "tradesUsed": 18328,
+ "complexesInBudgetRange": 1276,
+ "newLookups": {
+  "building": 0,
+  "kakao": 0
+ },
+ "candidates": 509,
+ "tmapVerified": 3,
+ "defaultPass": {
+  "total": 242,
+  "g1": 191,
+  "g2": 51,
+  "verified": 3
+ }
+}
