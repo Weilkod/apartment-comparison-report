@@ -32,8 +32,9 @@ export function sdMoney(P, o) {
   return { loan, need, margin, grp: margin >= -1e-9 ? 1 : (-margin <= o.tol + 1e-9 ? 2 : 3) };
 }
 // 평형 선택: 바로 살 수 있는 평형 중 가장 넓은 것, 없으면 필요 자기자금이 가장 적은 평형
+// v5: 가격 범위(9~12억) 밖 면적대(inRange === false)는 고르지 않음. inRange가 없는 예전 데이터는 전부 대상.
 export function sdPickSize(it, o) {
-  const sizes = (it.sizes || []).filter(s => s.n >= (o.minTrades || 2) && SD_ORDER[s.b] >= (o.minArea || 59));
+  const sizes = (it.sizes || []).filter(s => s.inRange !== false && s.n >= (o.minTrades || 2) && SD_ORDER[s.b] >= (o.minArea || 59));
   if (!sizes.length) return null;
   const ev = sizes.map(s => { const P = s.med / 10000; return { ...s, P, ...sdMoney(P, o) }; });
   const g1 = ev.filter(s => s.grp === 1).sort((a, b) => SD_ORDER[b.b] - SD_ORDER[a.b]);

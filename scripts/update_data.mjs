@@ -2,6 +2,8 @@
 // 환경변수: DATA_GO_KR_KEY(공공데이터포털 일반 인증키 Decoding), KAKAO_REST_KEY(카카오 REST API 키)
 // 오프라인 점검: OFFLINE_TRADES=<거래 JSON 경로> 로 실행하면 API를 부르지 않고 캐시만으로 계산한다.
 // 키 값은 어떤 로그·파일에도 남기지 않는다(safe()로 가림).
+// 가격 범위(v5): 면적대 중위가가 config priceFloorManwon~priceCeilingManwon 안이고 거래 minTradesPerSize건 이상인 면적대가 있는 단지만 담는다.
+// 담긴 단지의 면적대는 전부 남기고(화면 표시용) 각 면적대에 inRange(중위가가 범위 안인지)를 붙인다. 점수는 inRange 면적대만 씁다(seoul_score.mjs sdPickSize).
 import { readFile, writeFile } from 'node:fs/promises';
 import { sdScore, sdPass, SD_DEFAULTS } from './seoul_score.mjs';
 
@@ -10,6 +12,9 @@ const CFG = JSON.parse(await readFile(`${DIR}/config.json`, 'utf8'));
 const KEY = (process.env.DATA_GO_KR_KEY || '').trim();
 const KAKAO = (process.env.KAKAO_REST_KEY || '').trim();
 const OFFLINE = process.env.OFFLINE_TRADES || '';
+const PRICE_FLOOR = +CFG.priceFloorManwon || 0;
+const PRICE_CEILING = +CFG.priceCeilingManwon || Infinity;
+const inPriceRange = med => med >= PRICE_FLOOR && med <= PRICE_CEILING;
 const NOW = process.env.NOW_KST ? new Date(process.env.NOW_KST + 'T12:00:00Z') : new Date(Date.now() + 9 * 3600e3);
 
 const safe = s => { let t = String(s ?? ''); for (const k of [KEY, encodeURIComponent(KEY), KAKAO]) if (k) t = t.split(k).join('***'); return t; };
@@ -147,11 +152,14 @@ status.tradesUsed = used;
 const groups = Object.values(G).map(g => {
   const sizes = Object.entries(g.b).map(([b, arr]) => {
     const r = arr.slice().sort((x, y) => y.ymd.localeCompare(x.ymd))[0];
-    return { b, med: median(arr.map(x => x.amt)), n: arr.length, low: +(arr.filter(x => x.floor <= 3).length / arr.length).toFixed(2), recent: { d: r.ymd, f: r.floor, a: r.amt, ar: r.area } };
+    const med = median(arr.map(x => x.amt));
+    return { b, med, n: arr.length, inRange: inPriceRange(med), low: +(arr.filter(x => x.floor <= 3).length / arr.length).toFixed(2), recent: { d: r.ymd, f: r.floor, a: r.amt, ar: r.area } };
   }).sort((a, b) => a.b.localeCompare(b.b));
   return { ...g, sizes };
-}).filter(g => g.sizes.some(s => s.n >= CFG.minTradesPerSize && s.med <= CFG.priceCeilingManwon));
-status.complexesInBudgetRange = groups.length;
+}).filter(g => g.sizes.some(s => s.n >= CFG.minTradesPerSize && s.inRange));
+status.priceFloor = PRICE_FLOOR;
+status.priceCeiling = CFG.priceCeilingManwon;
+status.complexesInBudgetRange = groups.length; // 가격 범위 안 면적대가 있는 지번 단지(아래 건축물대장·카카오 조회 대상)
 
 // 캐시 보강
 const BLD = await readJson(`${DIR}/cache_bld.json`, {});
@@ -206,7 +214,7 @@ const passing = ranked.filter(x => sdPass(x.it, x.r, SD_DEFAULTS.filter));
 status.defaultPass = { total: passing.length, g1: passing.filter(x => x.r.size.grp === 1).length, g2: passing.filter(x => x.r.size.grp === 2).length, verified: passing.filter(x => x.r.verified).length };
 const queue = passing.filter(x => !x.r.verified).slice(0, CFG.queueSize).map((x, i) => ({ rank: i + 1, id: x.it.id, nm: x.it.nm, gu: x.it.gu, dong: x.it.dong, x: x.it.x, y: x.it.y, score: +x.r.score.toFixed(1), estMin: x.it.estMin }));
 
-await writeJson(`${DIR}/candidates.json`, { generatedAt: status.generatedAt, window: status.window, priceCeiling: CFG.priceCeilingManwon, destinations: D.map(d => d.n), items });
+await writeJson(`${DIR}/candidates.json`, { generatedAt: status.generatedAt, window: status.window, priceFloor: PRICE_FLOOR, priceCeiling: CFG.priceCeilingManwon, destinations: D.map(d => d.n), items });
 await writeJson(`${DIR}/commute_queue.json`, { generatedAt: status.generatedAt, note: '기본 조건 통과 단지 중 TMAP 미확인, 점수 높은 순. Aside 루틴이 앞에서부터 하루 5개씩 확인한다.', destinations: D, queue }, true);
 await writeJson(`${DIR}/meta.json`, status, true);
-log(`후보 ${items.length}개 · 기본 조건 통과 ${status.defaultPass.total}개(①${status.defaultPass.g1} ②${status.defaultPass.g2}) · TMAP 확인 ${status.tmapVerified}개 · 새 조회 건축물대장 ${nb} 카카오 ${ng}`);
+log(`가격 범위 ${PRICE_FLOOR / 10000}~${CFG.priceCeilingManwon / 10000}억 단지 ${groups.length}개 · 후보 ${items.length}개 · 기본 조건 통과 ${status.defaultPass.total}개(①${status.defaultPass.g1} ②${status.defaultPass.g2}) · TMAP 확인 ${status.tmapVerified}개 · 새 조회 건축물대장 ${nb} 카카오 ${ng}`);
