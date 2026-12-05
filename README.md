@@ -3,9 +3,10 @@
 중화한신 · 묵동아이파크 · 이문현대 · 이문동대우 1차 4개 단지의 실거래, 통근, 단지 정보, 자금 계획을 비교하는 단일 HTML 리포트입니다. v4부터 서울 전체에서 내 조건에 맞는 후보 단지를 매일 자동으로 찾는 `서울 후보 단지` 섹션이 있습니다.
 
 - 페이지: https://weilkod.github.io/apartment-comparison-report/ (후보 섹션: `#seoul`)
+- 메뉴(v4.2): 상위 6개 · 하위 메뉴. 1 4개 단지 집중 비교(`#explore` `#recommend` `#evaluate` `#summary`) · 2 가격·입지(`#price` `#map` `#life` `#childcare`) · 3 미래가치(`#projects` `#rebuild` `#history` `#future`) · 4 자금·결정(`#money` `#upgrade` `#inspection` `#decision`) · 5 서울 후보 단지(`#seoul` `#sdResult` `#sdMethod`) · 6 자료(`#sources` `#data`). 페이지의 섹션 순서도 메뉴 순서와 같습니다.
 
 ## 편집하는 파일
-- `index.html` — 현재 운영본(v4). CSS·JS가 모두 이 파일 안에 있습니다. `#seoul` 섹션만 `data/seoul/*.json`을 읽습니다.
+- `index.html` — 현재 운영본(v4.2). CSS·JS가 모두 이 파일 안에 있습니다. `#seoul` 섹션만 `data/seoul/*.json`을 읽습니다.
 - `scripts/seoul_score.mjs` — 후보 점수·필터 계산. **index.html의 `#seoul` 스크립트에 같은 코드가 들어 있으니 한쪽을 고치면 다른 쪽도 고칩니다.**
 - `scripts/update_data.mjs` — 매일 데이터 갱신 스크립트(GitHub Actions에서 실행)
 - `data/seoul/config.json` — 수집 범위·기준(가격 상한 11억, 300세대, 통근 목적지 등)
@@ -53,5 +54,7 @@
 | v2 | 토스 디자인 시스템(TDS) 참고 디자인 개선 |
 | v3 | 보유자금·가중치에 따른 추천 분류(바로 가능 / 조금 부족 / 예산 초과), 내가 본 매물 추가 |
 | v4 | 서울 후보 단지 섹션(매일 자동 갱신, 조건 필터, 자동 점수, TMAP 통근 확인) |
+| v4.1 | 예비자금을 쓸 수 있는 돈에 더하도록 자금 계산 변경 |
+| v4.2 | 상위·하위 2단 메뉴, '내 조건 추천' → '4개 단지 집중 비교', 서울 후보 단지 구 선택 |
 
 API 키와 인증 정보는 이 저장소에 넣지 않습니다.
