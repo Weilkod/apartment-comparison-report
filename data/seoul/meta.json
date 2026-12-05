@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-05T16:00:34.974Z",
- "generatedAtKST": "2026-12-06 01:00",
+ "generatedAt": "2026-12-05T16:12:00.895Z",
+ "generatedAtKST": "2026-12-06 01:12",
  "window": {
   "from": "2026-06-06",
   "to": "2026-12-06",
@@ -15,7 +15,6 @@
   ]
  },
  "errors": [],
- "offline": true,
  "tradesUsed": 18328,
  "complexesInBudgetRange": 1276,
  "newLookups": {
