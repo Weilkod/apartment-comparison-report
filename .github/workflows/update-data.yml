@@ -1,0 +1,46 @@
+name: 서울 후보 단지 데이터 갱신
+
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 매일 05:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-seoul-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 실거래·건축물대장·카카오 조회 후 후보 계산
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY_DECODING }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+        run: node scripts/update_data.mjs
+
+      - name: 바뀐 데이터 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seoul
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "data: 서울 후보 단지 자동 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
