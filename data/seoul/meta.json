@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-05T16:12:00.895Z",
- "generatedAtKST": "2026-12-06 01:12",
+ "generatedAt": "2026-12-05T16:25:14.737Z",
+ "generatedAtKST": "2026-12-06 01:25",
  "window": {
   "from": "2026-06-06",
   "to": "2026-12-06",
@@ -24,9 +24,9 @@
  "candidates": 509,
  "tmapVerified": 3,
  "defaultPass": {
-  "total": 242,
-  "g1": 191,
-  "g2": 51,
+  "total": 301,
+  "g1": 254,
+  "g2": 47,
   "verified": 3
  }
 }
