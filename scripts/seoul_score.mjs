@@ -22,12 +22,13 @@ export function sdLin(v, pts) {
   for (let i = 1; i < pts.length; i++) if (v <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (v - x0) / (x1 - x0); }
   return null;
 }
-// 대출: min(가격×대출비율, 주택가격별 상한 6/4/2억), 필요 자기자금 = 가격 − 대출 + 가격×4% + 예비자금 (#money와 같은 식, 15억 초과 상한만 추가)
+// 대출: min(가격×대출비율, 주택가격별 상한 6/4/2억), 필요 자기자금 = 가격 − 대출 + 가격×4%
+// 잔여/부족 = 보유자금 + 예비자금 − 필요 자기자금 (v4.1: 예비자금을 쓸 수 있는 돈에 더함. #money와 같은 식, 15억 초과 상한만 추가)
 export function sdMoney(P, o) {
   const cap = P <= 15 ? 6 : P <= 25 ? 4 : 2;
   const loan = Math.min(P * o.ltv / 100, cap);
-  const need = P - loan + P * 0.04 + o.reserve;
-  const margin = o.cash - need;
+  const need = P - loan + P * 0.04;
+  const margin = o.cash + o.reserve - need;
   return { loan, need, margin, grp: margin >= -1e-9 ? 1 : (-margin <= o.tol + 1e-9 ? 2 : 3) };
 }
 // 평형 선택: 바로 살 수 있는 평형 중 가장 넓은 것, 없으면 필요 자기자금이 가장 적은 평형
