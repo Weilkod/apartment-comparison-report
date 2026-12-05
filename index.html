@@ -567,7 +567,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t&&(t.matches('[data-w
 const rs=$('rcSummary');if(rs&&window.MutationObserver)new MutationObserver(later).observe(rs,{childList:true});
 function merge(c,t){if(t&&t.items)for(const it of c.items){const v=t.items[it.id];if(v&&v.ttuk&&v.bong)it.tmap={ttuk:v.ttuk,bong:v.bong,depart:v.depart,at:v.at}}return c}
 if(window.SEOUL_DATA){S.data=merge(window.SEOUL_DATA.candidates,window.SEOUL_DATA.tmap);S.meta=window.SEOUL_DATA.meta;render();return}
-const v='?v='+Math.floor(Date.now()/3e5),get=f=>fetch('data/seoul/'+f+v).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const get=f=>fetch('data/seoul/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 Promise.all([get('candidates.json'),get('meta.json').catch(()=>null),get('commute_tmap.json').catch(()=>null)]).then(([c,m,t])=>{S.data=merge(c,t);S.meta=m;render()}).catch(()=>{$('sdList').innerHTML='<div class="rc-empty">후보 데이터를 불러오지 못했습니다. <a href="https://weilkod.github.io/apartment-comparison-report/#seoul">GitHub Pages 주소</a>에서 열어 주세요. 파일을 직접 열면 브라우저가 데이터 파일 읽기를 막습니다.</div>'})})();
 </script>
 </html>
