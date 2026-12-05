@@ -1,0 +1,521 @@
+{
+ "generatedAt": "2026-12-04T03:55:48.515Z",
+ "sourceNote": "K-apt 공개 데이터(data.go.kr 15058453 V5, 15057937 V3). 키 미포함.",
+ "complexes": [
+  {
+   "complex": "중화한신",
+   "kaptCode": "A13187702",
+   "kaptName": "중화한신아파트",
+   "address": "서울특별시 중랑구 동일로 752",
+   "jibun": "서울특별시 중랑구 중화동 450 중화한신아파트",
+   "households": 1544,
+   "dongCount": 9,
+   "useApprovalDate": "19971011",
+   "parking": {
+    "ground": 475,
+    "underground": 1024,
+    "total": 1499,
+    "perHousehold": 0.97
+   },
+   "elevatorCount": 24,
+   "cctv": 160,
+   "subway": {
+    "line": "7호선, 경의중앙선, 경춘선",
+    "station": "상봉",
+    "walkTime": ""
+   },
+   "busWalk": "5분이내",
+   "evChargers": {
+    "ground": 28,
+    "underground": 12
+   },
+   "welfareFacility": "관리사무소, 노인정, 보육시설, 어린이놀이터, 유치원",
+   "educationFacility": "초등학교(상봉초, 중흥초, 묵동초) 중학교(상봉중, 장안중, 중랑중) 고등학교(중화고)",
+   "convenientFacility": "관공서(중화1동 주민센터, 중랑우체국) 병원(서울의료원) 대형상가(홈플러스, 이마트, 코스트코, 삼성디지털프라자-상봉점) 공원(봉황공원)",
+   "heating": "개별난방",
+   "hallType": "혼합식",
+   "maintenanceFee": {
+    "month": "202610",
+    "commonCostTotalWon": 151770095,
+    "perHouseholdWon": 98297,
+    "areaForBillingM2": 144206.27,
+    "areaSource": "getAphusBassInfoV5.kaptMarea(관리비부과면적)",
+    "perM2Won": 1052,
+    "byItemWon": {
+     "인건비": 41211690,
+     "제사무비": 1007230,
+     "피복비": 201460,
+     "교육훈련비": 108000,
+     "차량유지비": 0,
+     "기타부대비용": 2035650,
+     "청소비": 22372830,
+     "경비비": 50186650,
+     "소독비": 832000,
+     "승강기유지비": 1848000,
+     "홈네트워크유지비": 275000,
+     "수선비": 26128100,
+     "시설유지비": 4341310,
+     "안전점검비": 458920,
+     "재해예방비": 0,
+     "위탁관리수수료": 650000,
+     "제세공과금": 113255
+    },
+    "rawByOperation": {
+     "getHsmpLaborCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "pay": 28199130,
+      "sundryCost": 7801930,
+      "bonus": 0,
+      "pension": 2803290,
+      "accidentPremium": 312580,
+      "employPremium": 322670,
+      "nationalPension": 191480,
+      "healthPremium": 1238950,
+      "welfareBenefit": 341660
+     },
+     "getHsmpOfcrkCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "officeSupply": 322630,
+      "bookSupply": 681600,
+      "transportCost": 3000
+     },
+     "getHsmpClothingCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "clothesCost": 201460
+     },
+     "getHsmpEduTraingCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "eduCost": 108000
+     },
+     "getHsmpVhcleMntncCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "fuelCost": 0,
+      "refairCost": 0,
+      "carInsurance": 0,
+      "carEtc": 0
+     },
+     "getHsmpEtcCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "careItemCost": 1527120,
+      "accountingCost": 118250,
+      "hiddenCost": 390280
+     },
+     "getHsmpCleaningCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "cleanCost": 22372830
+     },
+     "getHsmpGuardCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "guardCost": 50186650
+     },
+     "getHsmpDisinfectionCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "disinfCost": 832000
+     },
+     "getHsmpElevatorMntncCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "elevCost": 1848000
+     },
+     "getHsmpHomeNetworkMntncCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "hnetwCost": 275000
+     },
+     "getHsmpRepairsCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "lrefCost1": 26128100
+     },
+     "getHsmpFacilityMntncCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "lrefCost2": 4341310
+     },
+     "getHsmpSafetyCheckUpCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "lrefCost3": 458920
+     },
+     "getHsmpDisasterPreventionCostInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "lrefCost4": 0
+     },
+     "getHsmpConsignManageFeeInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "manageCost": 650000
+     },
+     "getHsmpTaxdueInfoV3": {
+      "kaptCode": "A13187702",
+      "kaptName": "중화한신아파트",
+      "electCost": 0,
+      "telCost": 109265,
+      "postageCost": 3990,
+      "taxrestCost": 0
+     }
+    }
+   },
+   "sources": [
+    "AptBasisInfoServiceV5/getAphusBassInfoV5",
+    "AptBasisInfoServiceV5/getAphusDtlInfoV5",
+    "AptCmnuseManageCostServiceV3/* (17개 항목 API 합산)"
+   ]
+  },
+  {
+   "complex": "묵동아이파크",
+   "kaptCode": "A13114002",
+   "kaptName": "묵동아이파크",
+   "address": "서울특별시 중랑구 동일로157길 70",
+   "jibun": "서울특별시 중랑구 묵동 385 묵동아이파크",
+   "households": 601,
+   "dongCount": 8,
+   "useApprovalDate": "20020621",
+   "parking": {
+    "ground": 80,
+    "underground": 705,
+    "total": 785,
+    "perHousehold": 1.31
+   },
+   "elevatorCount": 15,
+   "cctv": 109,
+   "subway": {
+    "line": "7호선",
+    "station": null,
+    "walkTime": "5~10분이내"
+   },
+   "busWalk": "5~10분이내",
+   "evChargers": {
+    "ground": 0,
+    "underground": 16
+   },
+   "welfareFacility": "관리사무소, 노인정, 보육시설, 어린이놀이터",
+   "educationFacility": "초등학교(묵현초등학교)",
+   "convenientFacility": "관공서(묵2동주민센타) 병원(하태윤산부인과의원) 공원(소망공원)",
+   "heating": "개별난방",
+   "hallType": "계단식",
+   "maintenanceFee": {
+    "month": "202610",
+    "commonCostTotalWon": 68266084,
+    "perHouseholdWon": 113587,
+    "areaForBillingM2": 74241,
+    "areaSource": "getAphusBassInfoV5.kaptMarea(관리비부과면적)",
+    "perM2Won": 920,
+    "byItemWon": {
+     "인건비": 27497750,
+     "제사무비": 967450,
+     "피복비": 96250,
+     "교육훈련비": 42000,
+     "차량유지비": 0,
+     "기타부대비용": 472070,
+     "청소비": 9068020,
+     "경비비": 24767680,
+     "소독비": 550000,
+     "승강기유지비": 1155000,
+     "홈네트워크유지비": 0,
+     "수선비": 2078330,
+     "시설유지비": 579430,
+     "안전점검비": 400000,
+     "재해예방비": 0,
+     "위탁관리수수료": 489575,
+     "제세공과금": 102529
+    },
+    "rawByOperation": {
+     "getHsmpLaborCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "pay": 19187000,
+      "sundryCost": 3420110,
+      "bonus": 0,
+      "pension": 2140560,
+      "accidentPremium": 210710,
+      "employPremium": 177390,
+      "nationalPension": 411290,
+      "healthPremium": 877690,
+      "welfareBenefit": 1073000
+     },
+     "getHsmpOfcrkCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "officeSupply": 483450,
+      "bookSupply": 484000,
+      "transportCost": 0
+     },
+     "getHsmpClothingCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "clothesCost": 96250
+     },
+     "getHsmpEduTraingCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "eduCost": 42000
+     },
+     "getHsmpVhcleMntncCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "fuelCost": 0,
+      "refairCost": 0,
+      "carInsurance": 0,
+      "carEtc": 0
+     },
+     "getHsmpEtcCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "careItemCost": 324600,
+      "accountingCost": 102000,
+      "hiddenCost": 45470
+     },
+     "getHsmpCleaningCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "cleanCost": 9068020
+     },
+     "getHsmpGuardCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "guardCost": 24767680
+     },
+     "getHsmpDisinfectionCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "disinfCost": 550000
+     },
+     "getHsmpElevatorMntncCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "elevCost": 1155000
+     },
+     "getHsmpHomeNetworkMntncCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "hnetwCost": 0
+     },
+     "getHsmpRepairsCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "lrefCost1": 2078330
+     },
+     "getHsmpFacilityMntncCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "lrefCost2": 579430
+     },
+     "getHsmpSafetyCheckUpCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "lrefCost3": 400000
+     },
+     "getHsmpDisasterPreventionCostInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "lrefCost4": 0
+     },
+     "getHsmpConsignManageFeeInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "manageCost": 489575
+     },
+     "getHsmpTaxdueInfoV3": {
+      "kaptCode": "A13114002",
+      "kaptName": "묵동아이파크",
+      "electCost": 0,
+      "telCost": 102529,
+      "postageCost": 0,
+      "taxrestCost": 0
+     }
+    }
+   },
+   "sources": [
+    "AptBasisInfoServiceV5/getAphusBassInfoV5",
+    "AptBasisInfoServiceV5/getAphusDtlInfoV5",
+    "AptCmnuseManageCostServiceV3/* (17개 항목 API 합산)"
+   ]
+  },
+  {
+   "complex": "이문현대",
+   "kaptCode": "A13082703",
+   "kaptName": "이문현대",
+   "address": "서울특별시 동대문구 한천로58길 107",
+   "jibun": "서울특별시 동대문구 이문동 54 이문현대",
+   "households": 601,
+   "dongCount": 4,
+   "useApprovalDate": "20000503",
+   "parking": {
+    "ground": 192,
+    "underground": 430,
+    "total": 622,
+    "perHousehold": 1.03
+   },
+   "elevatorCount": 12,
+   "cctv": 79,
+   "subway": {
+    "line": "1호선, 7호선",
+    "station": "신이문(경원선)",
+    "walkTime": "5분이내"
+   },
+   "busWalk": "5분이내",
+   "evChargers": {
+    "ground": 0,
+    "underground": 5
+   },
+   "welfareFacility": "관리사무소, 노인정, 보육시설, 어린이놀이터, 유치원, 자전거보관소",
+   "educationFacility": "초등학교(이문초,) 중학교(석관중) 고등학교(석관고) 대학교(한국외국어대, 경희대, 한국종합예술대학)",
+   "convenientFacility": "관공서(이문동우체국,동부사업소) 병원(서울연세의원) 공원(의릉)",
+   "heating": "개별난방",
+   "hallType": "혼합식",
+   "maintenanceFee": {
+    "month": "202610",
+    "commonCostTotalWon": 53912630,
+    "perHouseholdWon": 89705,
+    "areaForBillingM2": 64737.19,
+    "areaSource": "getAphusBassInfoV5.kaptMarea(관리비부과면적)",
+    "perM2Won": 833,
+    "byItemWon": {
+     "인건비": 21920070,
+     "제사무비": 881230,
+     "피복비": 250320,
+     "교육훈련비": 42000,
+     "차량유지비": 0,
+     "기타부대비용": 1428540,
+     "청소비": 10149850,
+     "경비비": 13923050,
+     "소독비": 411000,
+     "승강기유지비": 1174800,
+     "홈네트워크유지비": 0,
+     "수선비": 2167500,
+     "시설유지비": 884220,
+     "안전점검비": 23150,
+     "재해예방비": 0,
+     "위탁관리수수료": 494650,
+     "제세공과금": 162250
+    },
+    "rawByOperation": {
+     "getHsmpLaborCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "pay": 16374010,
+      "sundryCost": 1580560,
+      "bonus": 0,
+      "pension": 1100000,
+      "accidentPremium": 171100,
+      "employPremium": 127470,
+      "nationalPension": 262290,
+      "healthPremium": 732610,
+      "welfareBenefit": 1572030
+     },
+     "getHsmpOfcrkCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "officeSupply": 603230,
+      "bookSupply": 260000,
+      "transportCost": 18000
+     },
+     "getHsmpClothingCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "clothesCost": 250320
+     },
+     "getHsmpEduTraingCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "eduCost": 42000
+     },
+     "getHsmpVhcleMntncCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "fuelCost": 0,
+      "refairCost": 0,
+      "carInsurance": 0,
+      "carEtc": 0
+     },
+     "getHsmpEtcCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "careItemCost": 1083870,
+      "accountingCost": 244750,
+      "hiddenCost": 99920
+     },
+     "getHsmpCleaningCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "cleanCost": 10149850
+     },
+     "getHsmpGuardCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "guardCost": 13923050
+     },
+     "getHsmpDisinfectionCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "disinfCost": 411000
+     },
+     "getHsmpElevatorMntncCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "elevCost": 1174800
+     },
+     "getHsmpHomeNetworkMntncCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "hnetwCost": 0
+     },
+     "getHsmpRepairsCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "lrefCost1": 2167500
+     },
+     "getHsmpFacilityMntncCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "lrefCost2": 884220
+     },
+     "getHsmpSafetyCheckUpCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "lrefCost3": 23150
+     },
+     "getHsmpDisasterPreventionCostInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "lrefCost4": 0
+     },
+     "getHsmpConsignManageFeeInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "manageCost": 494650
+     },
+     "getHsmpTaxdueInfoV3": {
+      "kaptCode": "A13082703",
+      "kaptName": "이문현대",
+      "electCost": 0,
+      "telCost": 110290,
+      "postageCost": 0,
+      "taxrestCost": 51960
+     }
+    }
+   },
+   "sources": [
+    "AptBasisInfoServiceV5/getAphusBassInfoV5",
+    "AptBasisInfoServiceV5/getAphusDtlInfoV5",
+    "AptCmnuseManageCostServiceV3/* (17개 항목 API 합산)"
+   ]
+  },
+  {
+   "complex": "이문동대우1차",
+   "kaptCode": null,
+   "note": "K-apt 단지검색(서울 동대문구 이문동 등록 단지 17곳)에 없음. 한천로58길 139 주소 일치 단지도 없음(이문쌍용 한천로58길 47 등과 불일치). K-apt 미가입 또는 다른 명칭 가능성. 세대수·주차·관리비 확인 불가."
+  }
+ ]
+}
