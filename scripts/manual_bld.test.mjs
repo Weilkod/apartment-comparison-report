@@ -1,7 +1,7 @@
 // node --test scripts/manual_bld.test.mjs  (네트워크 없음)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ledgerVals, mergeBld, VL_MIN, VL_MAX, LEDGER_SRC } from './manual_bld.mjs';
+import { ledgerVals, mergeBld, manualHhld, VL_MIN, VL_MAX, LEDGER_SRC } from './manual_bld.mjs';
 
 const man = v => ({ vlRat: { v, src: '직접계산(토지대장·건축물대장 층별개요)', url: 'https://www.eum.go.kr/', at: '2026-12-06', note: '지상 바닥면적 1㎡ ÷ 대지 1㎡' } });
 
@@ -41,4 +41,26 @@ test('대장 빈칸 + 조사값 → 조사값, 근거 note 유지', () => {
   const r = mergeBld({ vlRat: null, hhld: 399 }, man(231.44));
   assert.equal(r.vlRat, 231.4);
   assert.match(r.vlRatRef.note, /지상 바닥면적/);
+});
+
+test('세대수: 조사값이 있으면 대장보다 우선, 근거 hhldRef', () => {
+  const st = {};
+  const r = mergeBld({ hhld: 1860, pk: 676 }, { hhld: { v: 660, src: '건축물대장 표제부(청구 5~9동 합계)', at: '2026-12-06' } }, st);
+  assert.equal(r.hhld, 660);
+  assert.equal(r.hhldRef.src, '건축물대장 표제부(청구 5~9동 합계)');
+  assert.equal(st.hhld, 1);
+  // 주차 대/세대는 대장 주차대수와 같은 기준(대장 세대수)으로 유지
+  assert.equal(r.pkPerHh, 0.36);
+});
+
+test('세대수: 조사값 없으면 대장 값, hhldRef 없음', () => {
+  const r = mergeBld({ hhld: 399 }, undefined);
+  assert.equal(r.hhld, 399);
+  assert.equal(r.hhldRef, undefined);
+  assert.equal(JSON.stringify({ a: r.hhldRef }), '{}');
+});
+
+test('세대수: 잘못된 조사값(0·음수·소수·문자)은 무시', () => {
+  for (const v of [0, -5, 12.5, 'abc', null]) assert.equal(manualHhld({ v }), null);
+  assert.equal(mergeBld({ hhld: 399 }, { hhld: { v: 0 } }).hhld, 399);
 });

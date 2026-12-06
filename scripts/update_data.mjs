@@ -210,15 +210,15 @@ const D = CFG.destinations;
 const items = [];
 for (const g of groups) {
   const bl = BLD[g.jk], ge = GEO[g.jk];
-  if (!bl || !(bl.hhld >= CFG.minHouseholds) || !ge || ge.nogeo) continue;
+  if (!bl || !((MAN[g.jk]?.hhld?.v ?? bl.hhld) >= CFG.minHouseholds) || !ge || ge.nogeo) continue;
   const name = Object.entries(g.names).sort((a, b) => b[1] - a[1])[0][0];
   const dist = D.map(d => Math.round(hav(ge.x, ge.y, d.x, d.y)));
   const maxKm = Math.max(...dist) / 1000;
   const mb = mergeBld(bl, MAN[g.jk], mstat);
   items.push({
     id: g.jk, nm: name, alt: Object.keys(g.names).filter(n => n !== name), gu: CFG.gu[g.sggCd], dong: g.umdNm, jibun: g.jibun, road: ge.road || g.road,
-    year: g.year, hhld: bl.hhld, vlRat: mb.vlRat, vlRatRef: mb.vlRatRef,
-    landPerHh: bl.platArea && bl.hhld ? +(bl.platArea / bl.hhld).toFixed(1) : null, pkPerHh: mb.pkPerHh, pkRef: mb.pkRef,
+    year: g.year, hhld: mb.hhld, hhldRef: mb.hhldRef, vlRat: mb.vlRat, vlRatRef: mb.vlRatRef,
+    landPerHh: bl.platArea && mb.hhld ? +(bl.platArea / mb.hhld).toFixed(1) : null, pkPerHh: mb.pkPerHh, pkRef: mb.pkRef,
     x: ge.x, y: ge.y, station: ge.station, school: ge.school, ps3: ge.ps3, ps3Near: ge.ps3Near ?? null, mart: ge.mart, dist,
     estMin: Math.round(CFG.estimate.base + CFG.estimate.perKm * maxKm + (ge.station ? ge.station.m : 1500) / CFG.estimate.walkMPerMin),
     sizes: g.sizes.filter(s => s.n >= 1)
