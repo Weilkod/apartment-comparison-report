@@ -6,6 +6,8 @@
 
   const DATA_URL = 'data/seoul/market.json';
   const PAGES_DATA_URL = 'https://raw.githubusercontent.com/Weilkod/apartment-comparison-report/main/data/seoul/market.json';
+  const HISTORY_URL = 'data/seoul/market-history.json';
+  const PAGES_HISTORY_URL = 'https://raw.githubusercontent.com/Weilkod/apartment-comparison-report/main/data/seoul/market-history.json';
   const API_URL = 'https://www.data.go.kr/data/15126468/openapi.do';
   const INDEX_URL = 'https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T244183132827305.do';
   const PERIODS = [
@@ -22,6 +24,14 @@
     ['11530', '구로구'], ['11545', '금천구'], ['11560', '영등포구'], ['11590', '동작구'],
     ['11620', '관악구'], ['11650', '서초구'], ['11680', '강남구'], ['11710', '송파구'], ['11740', '강동구'],
   ];
+  const HISTORY_RANGES = [['6', '6개월'], ['12', '1년'], ['24', '2년'], ['36', '3년'], ['60', '5년']];
+  const HISTORY_COLORS = [
+    '#6b3cc1', '#a02b53', '#1873b4', '#10846b', '#a65012', '#485dba', '#a32e22', '#7c4e14', '#426f17', '#b64374',
+    '#245585', '#806100', '#5f397e', '#006d7e', '#946024', '#8b3563', '#1f6580', '#675028', '#8165bd', '#6a4856',
+    '#2f6255', '#425883', '#bd392f', '#8f720c', '#782d87',
+  ];
+  const HISTORY_DASHES = ['', '8 4', '2 3', '9 3 2 3', '5 2'];
+  const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
   const numbers = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
   const signed = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 4, signDisplay: 'exceptZero' });
   const axisNumbers = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
@@ -314,6 +324,177 @@
     return panel;
   }
 
+  function isPublishedPages() {
+    return location.hostname === 'weilkod.github.io' && location.pathname === '/apartment-comparison-report/';
+  }
+
+  async function readHistory(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6500);
+    try {
+      const response = await fetch(url, { cache: 'no-cache', credentials: 'omit', signal: controller.signal });
+      if (!response.ok) {
+        const error = new Error('history HTTP error');
+        error.status = response.status;
+        throw error;
+      }
+      const data = await response.json();
+      if (data?.version !== 1 || typeof data.asOf !== 'string' || !datePattern.test(data.asOf) ||
+          !monthPattern.test(data.asOf.slice(0, 7)) || typeof data.source !== 'string' ||
+          !Array.isArray(data.months) || !data.months.length ||
+          !data.months.every(m => typeof m?.month === 'string' && monthPattern.test(m.month) && typeof m.provisional === 'boolean') ||
+          new Set(data.months.map(m => m.month)).size !== data.months.length || !isObject(data.city) ||
+          !Array.isArray(data.districts) || !isObject(data.coverage) || !Array.isArray(data.coverage.missing) ||
+          !Number.isInteger(data.coverage.expected) || data.coverage.expected < 0) {
+        throw new Error('unsupported history data');
+      }
+      return data;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function loadHistory() {
+    const published = isPublishedPages();
+    if (published) {
+      try {
+        return { data: await readHistory(PAGES_HISTORY_URL), fallback: false };
+      } catch {
+        // Keep this usable when the public branch is ahead of Pages or temporarily unavailable.
+      }
+    }
+    return { data: await readHistory(HISTORY_URL), fallback: published };
+  }
+
+  function monthNumber(month) { return Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1; }
+
+  function calendarMonth(index) {
+    return `${String(Math.floor(index / 12)).padStart(4, '0')}-${String(index % 12 + 1).padStart(2, '0')}`;
+  }
+
+  function historyWindow(data, length, band, pick) {
+    const lastMonth = monthNumber(data.asOf.slice(0, 7)) - 1;
+    const byMonth = new Map(data.months.map(({ month, provisional }, index) => [month, { index, provisional }]));
+    const months = Array.from({ length }, (_, index) => {
+      const month = calendarMonth(lastMonth - length + 1 + index);
+      return { month, ...byMonth.get(month) };
+    });
+    const byDistrict = new Map(data.districts.filter(isObject).map(d => [String(d.code), d]));
+    const districts = DISTRICTS.flatMap(([code, name], index) => {
+      if (!pick.has(code)) return [];
+      const series = byDistrict.get(code)?.series?.[band];
+      const values = months.map(m => {
+        const pair = Array.isArray(series) ? series[m.index] : null;
+        const n = Number.isInteger(pair?.[0]) && pair[0] >= 0 ? pair[0] : null;
+        const avg = n > 0 && valid(pair?.[1]) && pair[1] > 0 ? pair[1] : null;
+        return { n, avg };
+      });
+      return [{ code, name, color: HISTORY_COLORS[index], dash: HISTORY_DASHES[index % HISTORY_DASHES.length],
+        marker: Math.floor(index / HISTORY_DASHES.length) % 3, values, hasPrice: values.some(v => valid(v.avg)) }];
+    });
+    return { months, districts };
+  }
+
+  function historyHigh(max) {
+    const rough = max / 4;
+    const magnitude = 10 ** Math.floor(Math.log10(rough));
+    const step = [1, 2, 2.5, 5, 10].find(value => value * magnitude >= rough) * magnitude;
+    return Math.max(4, step * 4);
+  }
+
+  function historyMark(x, y, variant, size) {
+    if (variant === 1) return `M${x - size},${y - size}h${2 * size}v${2 * size}h${-2 * size}Z`;
+    if (variant === 2) return `M${x},${y - size * 1.3}l${size},${size * 1.3}l${-size},${size * 1.3}l${-size},${-size * 1.3}Z`;
+    return `M${x - size},${y}a${size},${size} 0 1,0 ${2 * size},0a${size},${size} 0 1,0 ${-2 * size},0Z`;
+  }
+
+  function historySwatch(district) {
+    const mark = svgEl('svg', { width: 28, height: 14, viewBox: '0 0 28 14', 'aria-hidden': 'true', class: 'ms-history-swatch' });
+    mark.append(svgEl('path', { d: 'M0,7H28', fill: 'none', stroke: district.color, 'stroke-width': 2, 'stroke-dasharray': district.dash }),
+      svgEl('path', { d: historyMark(14, 7, district.marker, 2.2), fill: district.color }));
+    return mark;
+  }
+
+  function historyFigure(width, months, districts, focused) {
+    const height = width < 500 ? 226 : 290;
+    const pad = { left: 47, right: 22, top: 22, bottom: 28 };
+    const base = height - pad.bottom;
+    const span = width - pad.left - pad.right;
+    const pitch = span / (months.length - 1);
+    const x = i => pad.left + pitch * i;
+    const top = historyHigh(Math.max(...districts.flatMap(d => d.values.map(point => (point.avg ?? 0) / 10000))));
+    const y = value => base - (base - pad.top) * value / top;
+    const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, width, height,
+      class: 'ms-history-svg', 'aria-hidden': 'true', focusable: 'false' });
+    for (const [i, month] of months.entries()) {
+      if (!month.provisional) continue;
+      const from = Math.max(pad.left, x(i) - pitch / 2);
+      const to = Math.min(width - pad.right, x(i) + pitch / 2);
+      svg.append(svgEl('rect', { x: from, y: pad.top, width: to - from, height: base - pad.top, class: 'ms-history-pending' }));
+    }
+    svg.append(svgEl('text', { x: pad.left - 6, y: 13, 'text-anchor': 'end' }, '단위: 억'));
+    for (let i = 0; i <= 4; i++) {
+      const tick = top * i / 4;
+      const yy = y(tick);
+      svg.append(svgEl('line', { x1: pad.left, y1: yy, x2: width - pad.right, y2: yy,
+        class: i === 0 ? 'ms-history-base' : 'ms-history-grid' }),
+      svgEl('text', { x: pad.left - 6, y: yy + 4, 'text-anchor': 'end' }, axisNumbers.format(tick)));
+    }
+    const tickCount = Math.max(2, Math.min(months.length, Math.floor(span / 57) + 1));
+    for (let tick = 0; tick < tickCount; tick++) {
+      const index = Math.round((months.length - 1) * tick / (tickCount - 1));
+      const pending = months[index].provisional;
+      const label = months[index].month.replace('-', '.') + (pending ? '*' : '');
+      svg.append(svgEl('text', { x: x(index), y: base + 17, 'text-anchor': tick === tickCount - 1 ? 'end' : 'middle',
+        class: pending ? 'ms-history-pending-label' : '' }, label));
+    }
+    const drawOrder = focused ? [...districts.filter(d => d.code !== focused), ...districts.filter(d => d.code === focused)] : districts;
+    for (const d of drawOrder) {
+      if (!d.hasPrice) continue;
+      const active = focused === d.code;
+      const group = svgEl('g', { class: focused && !active ? 'ms-history-dim' : 'ms-history-series' });
+      let path = '', markers = '', started = false;
+      for (const [i, point] of d.values.entries()) {
+        if (!valid(point.avg)) { started = false; continue; }
+        const xx = Number(x(i).toFixed(1)), yy = Number(y(point.avg / 10000).toFixed(1));
+        path += `${started ? 'L' : 'M'}${xx},${yy}`;
+        const isolated = !started && !valid(d.values[i + 1]?.avg);
+        if (isolated || (active && (months.length <= 12 || !started || !valid(d.values[i + 1]?.avg))) || (districts.length <= 5 && months.length <= 12)) {
+          markers += historyMark(xx, yy, d.marker, active ? 3 : 2.2);
+        }
+        started = true;
+      }
+      group.append(svgEl('path', { d: path, stroke: d.color, fill: 'none', 'stroke-width': active ? 3.3 : 1.8,
+        'stroke-dasharray': d.dash, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      if (markers) group.append(svgEl('path', { d: markers, fill: d.color, class: 'ms-history-marks' }));
+      svg.append(group);
+    }
+    return svg;
+  }
+
+  function historyMonthlyTable(months, district, bandLabel) {
+    const heading = `${district.name} ${bandLabel} 월별 평균 거래가격 및 거래량`;
+    const { wrap, tbody } = tableShell(heading, ['계약월', '평균가격', '거래량'], 'ms-history-table');
+    months.forEach((month, i) => {
+      const { n, avg } = district.values[i];
+      const row = el('tr');
+      const cell = el('th', null, { scope: 'row' });
+      cell.append(el('time', month.month, { datetime: month.month }));
+      if (month.provisional) cell.append(' ', el('span', '잠정', { class: 'ms-tag' }));
+      const avgText = valid(avg) ? `${numbers.format(avg / 10000)}억` : n === 0 ? '거래 없음' : '미집계';
+      const avgCell = el('td', avgText);
+      if (valid(avg)) avgCell.append(el('small', price(avg)));
+      row.append(cell, avgCell, el('td', count(n)));
+      tbody.append(row);
+    });
+    // Scroll only the table, and keep its reachable name independent of the visual chart.
+    wrap.classList.add('ms-history-table-wrap');
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', heading);
+    return wrap;
+  }
+
   function districtChart(districtData, filters) {
     const chartMetrics = [
       ['price', '평균 매매가'], ['pricePct', '평균 매매가 증감률'],
@@ -323,9 +504,17 @@
     const box = el('section', null, { class: 'ms-gu-chart', 'aria-labelledby': 'ms-gu-chart-title' });
     const head = el('div', null, { class: 'ms-gu-head' });
     const title = el('div');
-    title.append(el('h4', '구별 비교 그래프', { id: 'ms-gu-chart-title' }), el('p', '비교할 구를 체크하세요. 위의 비교 기준과 면적이 그래프와 표에 함께 적용됩니다.', { class: 'ms-note' }));
+    title.append(el('h4', '구별 비교 그래프', { id: 'ms-gu-chart-title' }), el('p', '구 선택과 위 전용면적은 두 그래프에 공통으로 적용됩니다. 위 비교 기준은 기간 비교 그래프와 아래 표에 적용됩니다.', { class: 'ms-note' }));
     const indicator = selectControl('ms-gu-metric', '그래프 지표', chartMetrics, 'price');
-    head.append(title, indicator.group);
+    const duration = selectControl('ms-history-range', '장기 조회 기간', HISTORY_RANGES, '6');
+    duration.group.hidden = true;
+    const switcher = el('div', null, { class: 'ms-history-views', role: 'group', 'aria-label': '구별 그래프 보기' });
+    const compareView = el('button', '기간 비교', { type: 'button', 'aria-pressed': 'true', 'aria-controls': 'ms-gu-result' });
+    const historyView = el('button', '장기 가격 추이', { type: 'button', 'aria-pressed': 'false', 'aria-controls': 'ms-gu-result' });
+    switcher.append(compareView, historyView);
+    const chartControls = el('div', null, { class: 'ms-history-controls' });
+    chartControls.append(switcher, indicator.group, duration.group);
+    head.append(title);
 
     const chooser = el('details', null, { class: 'ms-gu-choose' });
     const selection = el('span', '', { class: 'ms-gu-count' });
@@ -354,8 +543,24 @@
     choices.append(actions, optionGrid);
     chooser.append(disclosure, choices);
     const status = el('p', '', { class: 'ms-sr-only', role: 'status' });
-    const result = el('div', null, { class: 'ms-gu-result' });
-    box.append(head, chooser, status, result);
+    const result = el('div', null, { class: 'ms-gu-result', id: 'ms-gu-result' });
+    const historyAnnouncement = el('p', '', { class: 'ms-sr-only', role: 'status' });
+    box.append(head, chartControls, chooser, status, historyAnnouncement, result);
+    let view = 'compare';
+    let history = null;
+    let historyError = null;
+    let historyPending = false;
+    let historyKey = '';
+    let focusedCode = '';
+    let tableCode = '';
+    let tableOpen = false;
+    let redraw = null;
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(() => redraw?.());
+      observer.observe(result);
+    } else {
+      window.addEventListener('resize', () => redraw?.());
+    }
 
     const metricText = (key) => chartMetrics.find(([id]) => id === key)?.[1] ?? '';
     function format(value, key) {
@@ -393,10 +598,7 @@
       row.append(track, val);
       return row;
     }
-    function paint() {
-      selection.textContent = ` ${pick.size}/${DISTRICTS.length}개`;
-      pickAll.setAttribute('aria-disabled', String(pick.size === DISTRICTS.length));
-      clear.setAttribute('aria-disabled', String(pick.size === 0));
+    function paintComparison() {
       const { period, band } = filters();
       const key = indicator.input.value;
       if (!pick.size) {
@@ -435,7 +637,171 @@
       childNodes.push(list);
       result.replaceChildren(...childNodes);
     }
+    function paintHistory() {
+      const length = Number(duration.input.value);
+      const { band } = filters();
+      const nextKey = `${history ? 'ready' : historyPending ? 'loading' : historyError ? 'error' : 'idle'}:${length}:${band}:${Array.from(pick).join(',')}`;
+      if (nextKey === historyKey) return;
+      historyKey = nextKey;
+      redraw = null;
+      result.setAttribute('aria-busy', String(historyPending && pick.size > 0));
+      if (!pick.size) {
+        result.replaceChildren(info('장기 가격 추이를 볼 구를 하나 이상 선택하세요.'));
+        historyAnnouncement.textContent = '';
+        return;
+      }
+      if (!history) {
+        if (!historyError) {
+          if (!historyPending) { requestHistory(); return; }
+          result.replaceChildren(info('장기 가격 데이터를 불러오는 중입니다.'));
+          historyAnnouncement.textContent = '장기 가격 데이터를 불러오는 중입니다.';
+          return;
+        }
+        const text = historyError.status === 404
+          ? '장기 가격 집계 파일을 찾지 못했습니다(404). 첫 집계 전이거나 아직 배포되지 않았을 수 있습니다.'
+          : '장기 가격 데이터를 불러오지 못했습니다. 연결이나 집계 파일 상태를 확인한 뒤 다시 시도해 주세요.';
+        const retry = el('button', '장기 데이터 다시 불러오기', { type: 'button', class: 'ms-retry' });
+        retry.addEventListener('click', () => {
+          // The retry button disappears during loading; keep the user near the chart.
+          historyView.focus({ preventScroll: true });
+          requestHistory();
+        });
+        result.replaceChildren(info(text), retry);
+        historyAnnouncement.textContent = text;
+        return;
+      }
+      const { data, fallback } = history;
+      const { months, districts } = historyWindow(data, length, band, pick);
+      const bandLabel = BANDS.find(([id]) => id === band)[1];
+      const rangeLabel = HISTORY_RANGES.find(([id]) => Number(id) === length)[1];
+      if (!districts.some(d => d.code === focusedCode && d.hasPrice)) focusedCode = '';
+      if (!districts.some(d => d.code === tableCode)) tableCode = focusedCode || districts[0].code;
+      const caption = el('p', `${rangeLabel} · ${bandLabel} · 월별 평균 매매가`, { class: 'ms-gu-caption' });
+      const meta = el('p', null, { class: 'ms-note ms-history-meta' });
+      meta.append(el('span', `${months[0].month} ~ ${months.at(-1).month} (완료 달력월)`),
+        el('span', null), el('span', `출처: ${data.source}`));
+      meta.children[1].append('데이터 기준일 ', date(data.asOf));
+      const method = el('p', '거래 없음은 집계된 거래가 0건인 경우, 미집계는 자료가 없는 경우입니다. 둘 다 선을 끊어 표시합니다. 평균가격은 거래된 단지·층·면적 구성에 따라 달라지며, 가격지수가 아닙니다.', { class: 'ms-note' });
+      const seriesNote = el('p', '구 이름을 누르면 해당 선을 강조합니다. 증감률은 선택 기간의 첫 달과 마지막 달 평균가격이 모두 있을 때만 표시합니다.', { class: 'ms-note' });
+      const chart = el('div', null, { class: 'ms-history-plot' });
+      const legend = el('ul', null, { class: 'ms-history-legend', 'aria-label': '선택한 구와 기간 양끝 평균가격 증감률' });
+      const legendButtons = new Map();
+      const detail = el('details', null, { class: 'ms-history-detail' });
+      detail.open = tableOpen;
+      const tableSelect = selectControl('ms-history-table-gu', '표로 볼 구', districts.map(d => [d.code, d.name]), tableCode);
+      const tableHost = el('div');
+      function paintTable() {
+        if (!detail.open) return;
+        const district = districts.find(d => d.code === tableCode);
+        tableHost.replaceChildren(historyMonthlyTable(months, district, bandLabel));
+      }
+      detail.addEventListener('toggle', () => {
+        tableOpen = detail.open;
+        if (tableOpen && !tableHost.firstChild) paintTable();
+      });
+      tableSelect.input.addEventListener('change', () => {
+        tableCode = tableSelect.input.value;
+        paintTable();
+      });
+      detail.append(el('summary', '월별 평균가격과 거래량 표 보기'), tableSelect.group, tableHost);
+      let lastWidth = null, lastFocus = null;
+      if (districts.some(d => d.hasPrice)) {
+        redraw = () => {
+          const width = Math.max(160, chart.clientWidth);
+          if (width === lastWidth && lastFocus === focusedCode) return;
+          lastWidth = width;
+          lastFocus = focusedCode;
+          chart.replaceChildren(historyFigure(width, months, districts, focusedCode));
+        };
+      } else chart.append(info('이 기간과 면적에 그릴 평균가격이 없습니다. 거래 없음과 미집계는 월별 표에서 확인할 수 있습니다.'));
+      for (const district of districts) {
+        const label = el('span', district.name);
+        const first = district.values[0].avg;
+        const last = district.values.at(-1).avg;
+        const pct = first != null && last != null ? (last / first - 1) * 100 : null;
+        const caption = valid(pct) ? el('small', `${signed.format(pct)}%`) : null;
+        const item = el('li');
+        if (district.hasPrice) {
+          const focus = el('button', null, { type: 'button', 'aria-pressed': String(focusedCode === district.code) });
+          focus.append(historySwatch(district), label);
+          if (caption) focus.append(caption);
+          focus.addEventListener('click', () => {
+            focusedCode = focusedCode === district.code ? '' : district.code;
+            for (const [code, button] of legendButtons) button.setAttribute('aria-pressed', String(focusedCode === code));
+            if (focusedCode) {
+              tableCode = focusedCode;
+              tableSelect.input.value = tableCode;
+              if (detail.open) paintTable();
+              else tableHost.replaceChildren();
+            }
+            redraw?.();
+          });
+          legendButtons.set(district.code, focus);
+          item.append(focus);
+        } else {
+          const absent = el('span', null, { class: 'ms-history-absent' });
+          absent.append(historySwatch(district), label, el('small', '가격 없음'));
+          item.append(absent);
+        }
+        legend.append(item);
+      }
+      const children = [caption, meta];
+      if (fallback) children.push(info('공개 저장소의 최신 파일 대신 이 페이지에 포함된 장기 집계 파일을 표시합니다. 데이터 기준일을 확인하세요.', 'ms-banner'));
+      const { expected, missing, stale } = data.coverage;
+      if (missing.length || stale?.length) {
+        const parts = [`전체 파일: 구·월 ${numbers.format(expected)}개 중 미집계 ${numbers.format(missing.length)}개`];
+        if (Array.isArray(stale) && stale.length) parts.push(`지난 수집값 사용 ${numbers.format(stale.length)}개`);
+        children.push(el('p', parts.join(' · '), { class: 'ms-note' }));
+      }
+      const pending = months.filter(m => m.provisional);
+      if (pending.length) {
+        const text = pending.length === 1 ? pending[0].month : `${pending.length}개월 (가장 최근 ${pending.at(-1).month})`;
+        children.push(el('p', `잠정: ${text}. 그래프의 배경 음영과 월 옆 *로 표시합니다. 신고 지연이나 계약 해제로 값이 바뀔 수 있습니다.`, { class: 'ms-note ms-history-pending-note' }));
+      }
+      result.replaceChildren(...children, chart, seriesNote, legend, method, detail);
+      redraw?.();
+      if (tableOpen) paintTable();
+      historyAnnouncement.textContent = `${rangeLabel} ${bandLabel} 장기 가격 추이. 자치구 ${districts.length}개 중 평균가격이 표시된 구 ${districts.filter(d => d.hasPrice).length}개.`;
+    }
+    async function requestHistory() {
+      if (history || historyPending) return;
+      historyPending = true;
+      historyError = null;
+      paint();
+      try {
+        history = await loadHistory();
+      } catch (error) {
+        historyError = error;
+      } finally {
+        historyPending = false;
+        if (view === 'history') paint();
+      }
+    }
+    function paint() {
+      selection.textContent = ` ${pick.size}/${DISTRICTS.length}개`;
+      pickAll.setAttribute('aria-disabled', String(pick.size === DISTRICTS.length));
+      clear.setAttribute('aria-disabled', String(pick.size === 0));
+      if (view === 'history') paintHistory();
+      else {
+        historyKey = '';
+        redraw = null;
+        result.removeAttribute('aria-busy');
+        historyAnnouncement.textContent = '';
+        paintComparison();
+      }
+    }
+    function setView(value) {
+      if (view === value) return;
+      view = value;
+      const isHistory = view === 'history';
+      compareView.setAttribute('aria-pressed', String(!isHistory));
+      historyView.setAttribute('aria-pressed', String(isHistory));
+      indicator.group.hidden = isHistory;
+      duration.group.hidden = !isHistory;
+      paint();
+    }
     function reportSelection() {
+      if (!pick.has(focusedCode)) focusedCode = '';
       paint();
       status.textContent = `비교할 자치구 ${pick.size}개 선택`;
     }
@@ -450,6 +816,9 @@
     pickAll.addEventListener('click', () => { if (pick.size < DISTRICTS.length) setAll(true); });
     clear.addEventListener('click', () => { if (pick.size) setAll(false); });
     indicator.input.addEventListener('change', paint);
+    duration.input.addEventListener('change', paint);
+    compareView.addEventListener('click', () => setView('compare'));
+    historyView.addEventListener('click', () => setView('history'));
     return { box, paint };
   }
 
@@ -600,9 +969,9 @@
     feedback.replaceChildren(loadStatus);
     root.setAttribute('aria-busy', 'true');
     try {
-      const isPublishedPages = location.hostname === 'weilkod.github.io' && location.pathname === '/apartment-comparison-report/';
+      const published = isPublishedPages();
       let data;
-      if (isPublishedPages) {
+      if (published) {
         // Commits made by a workflow can update the public branch without rebuilding Pages.
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5000);
@@ -614,7 +983,7 @@
           clearTimeout(timeout);
         }
       }
-      const localFallback = isPublishedPages && !data;
+      const localFallback = published && !data;
       if (!data) data = await readData(DATA_URL);
       render(data, localFallback);
       feedback.replaceChildren(el('span', '서울 시장 통계를 불러왔습니다.', { class: 'ms-sr-only' }));

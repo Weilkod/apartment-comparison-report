@@ -176,3 +176,51 @@
   #market-stats :is(.ms-gu-bar,.ms-gu-legend i,.ms-gu-track) { border:1px solid CanvasText; }
   #market-stats .ms-gu-prior { border-style:dashed; }
 }
+
+/* Long-history controls share the existing district chooser and results region. */
+#market-stats .ms-history-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px 14px; margin:0 0 12px; min-width:0; }
+#market-stats .ms-history-controls > [hidden] { display:none; }
+#market-stats .ms-history-views { display:flex; flex-wrap:wrap; gap:5px; min-width:0; max-width:100%; }
+#market-stats .ms-history-views button {
+  max-width:100%; min-height:44px; margin:0; padding:5px 12px; border:1px solid #aebbd0; border-radius:8px;
+  background:#fff; color:var(--ms-ink); font:inherit; font-size:.875rem; font-weight:630; overflow-wrap:anywhere; cursor:pointer;
+}
+#market-stats .ms-history-views button[aria-pressed=true] { border-color:#2457c5; background:#eaf1ff; color:#19469d; text-decoration:underline; text-underline-offset:3px; }
+#market-stats .ms-history-meta { display:flex; flex-wrap:wrap; gap:3px 12px; margin-top:4px; overflow-wrap:anywhere; }
+#market-stats .ms-history-pending-note { color:var(--ms-warn); }
+#market-stats .ms-history-plot { width:100%; min-width:0; max-width:100%; }
+#market-stats .ms-history-svg { display:block; max-width:100%; height:auto; overflow:hidden; }
+#market-stats .ms-history-svg text { fill:var(--ms-muted); font-family:inherit; font-size:11px; }
+#market-stats .ms-history-svg .ms-history-pending-label { fill:var(--ms-warn); font-weight:700; }
+#market-stats .ms-history-grid { stroke:#dde4eb; stroke-width:1; }
+#market-stats .ms-history-base { stroke:#68778c; stroke-width:1; }
+#market-stats .ms-history-pending { fill:var(--ms-warn-bg); }
+#market-stats .ms-history-dim { opacity:.25; }
+#market-stats ul.ms-history-legend { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; list-style:none; padding:0; margin:5px 0 12px; }
+#market-stats .ms-history-legend > li { min-width:0; max-width:100%; margin:0; }
+#market-stats .ms-history-legend :is(button,.ms-history-absent) {
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 6px; max-width:100%; min-height:37px; padding:5px 8px; margin:0;
+  border:1px solid #c4cdd8; border-radius:8px; background:#fff; color:var(--ms-ink); font:inherit; font-size:.79rem; overflow-wrap:anywhere;
+}
+#market-stats .ms-history-legend button { cursor:pointer; }
+#market-stats .ms-history-legend button[aria-pressed=true] { border-color:#2457c5; background:#eaf1ff; font-weight:700; }
+#market-stats .ms-history-legend .ms-history-absent { border-style:dashed; color:var(--ms-muted); }
+#market-stats .ms-history-legend small { color:var(--ms-muted); font-size:.72rem; }
+#market-stats .ms-history-swatch { display:block; flex:0 0 auto; }
+#market-stats .ms-history-detail { max-width:100%; min-width:0; margin:10px 0 0; padding:0 10px; border:1px solid var(--ms-line); border-radius:10px; }
+#market-stats .ms-history-detail summary { min-height:40px; padding:9px 0; color:var(--ms-ink); font-size:.875rem; font-weight:650; cursor:pointer; }
+#market-stats .ms-history-detail summary:focus-visible { outline:2px solid var(--ms-link); outline-offset:2px; }
+#market-stats .ms-history-detail > .ms-control { margin:0 0 8px; }
+#market-stats .ms-history-table-wrap { max-height:23rem; overflow:auto; margin-bottom:10px; }
+#market-stats .ms-table.ms-history-table { width:100%; min-width:0; }
+#market-stats .ms-table.ms-history-table :is(th,td) { padding:7px 5px; }
+#market-stats .ms-table.ms-history-table thead th { position:sticky; top:0; z-index:1; background:#fff; box-shadow:0 1px var(--ms-line); }
+#market-stats .ms-table.ms-history-table small { display:block; }
+@media (max-width:560px) {
+  #market-stats .ms-history-views button { padding-inline:9px; }
+  #market-stats .ms-history-legend :is(button,.ms-history-absent) { min-height:40px; }
+}
+@media (forced-colors:active) {
+  #market-stats :is(.ms-history-views,.ms-history-legend) button[aria-pressed=true] { border-color:Highlight; outline:1px solid Highlight; }
+  #market-stats :is(.ms-history-swatch,.ms-history-svg) { forced-color-adjust:none; background:#fff; }
+}
