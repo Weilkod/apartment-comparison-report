@@ -1,0 +1,56 @@
+name: probe-t01 (L-probe, 정비 데이터 해외 서버 접근 시험)
+# 코디네이터가 커밋→수동 실행→삭제. 비밀 값 사용 안 함(서울 API는 sample 키, 나머지는 공개 URL).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: runner ip / region
+        run: curl -s -m 15 https://ipinfo.io/json | grep -E '"(ip|country|region|org)"' || true
+      - name: P1 Seoul OpenAPI upisRebuild (sample key)
+        run: |
+          curl -s -m 30 -o p1.json -w 'status=%{http_code} size=%{size_download} time=%{time_total}\n' \
+            'http://openapi.seoul.go.kr:8088/sample/json/upisRebuild/1/5/' || echo 'curl failed'
+          head -c 400 p1.json; echo
+      - name: P2 Seoul OpenData CSV (OA-20281 upisRebuild 전체, POST)
+        run: |
+          curl -s -m 60 -o p2.csv -w 'status=%{http_code} size=%{size_download} type=%{content_type} time=%{time_total}\n' \
+            -X POST 'https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do' \
+            --data-urlencode 'srvType=S' --data-urlencode 'infId=OA-20281' --data-urlencode 'serviceKind=1' \
+            --data-urlencode 'pageNo=1' --data-urlencode 'gridTotalCnt=6809' --data-urlencode 'ssUserId=SAMPLE_VIEW' \
+            --data-urlencode 'strWhere=' --data-urlencode 'strOrderby=' --data-urlencode 'filterCol=필터선택' --data-urlencode 'txtFilter=' || echo 'curl failed'
+          head -n 3 p2.csv | iconv -f CP949 -t UTF-8 || head -c 300 p2.csv; echo; wc -l p2.csv || true
+      - name: P3 Seoul OpenData SHP zip (OA-20957 의제처리구역, POST seq=10)
+        run: |
+          curl -s -m 90 -o p3.zip -w 'status=%{http_code} size=%{size_download} type=%{content_type} time=%{time_total}\n' \
+            -X POST 'https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?&useCache=false' \
+            -d 'infId=OA-20957&seqNo=&seq=10&infSeq=1' || echo 'curl failed'
+          unzip -l p3.zip | head -n 15 || head -c 200 p3.zip
+      - name: P4 UPIS ArcGIS REST via urban.seoul.go.kr proxy (layer 64 count + 1 feature)
+        run: |
+          B='https://urban.seoul.go.kr/proxy/proxy.jsp?http://98.33.2.225:6080/arcgis/rest/services/UPIS/20200526_WFS/MapServer/64/query'
+          curl -s -m 30 -w '\nstatus=%{http_code} size=%{size_download} time=%{time_total}\n' "$B?where=1%3D1&returnCountOnly=true&f=json" || echo 'curl failed'
+          curl -s -m 30 -o p4.json -w 'status=%{http_code} size=%{size_download} time=%{time_total}\n' \
+            "$B?where=WTNNC_SN%3D%2711000AGZ201211160062%27&outFields=WTNNC_SN,DGM_NM&outSR=4326&geometryPrecision=5&f=geojson" || echo 'curl failed'
+          head -c 300 p4.json; echo
+      - name: P5 UPIS bulk (정비구역 전체, 단순화) size only
+        run: |
+          B='https://urban.seoul.go.kr/proxy/proxy.jsp?http://98.33.2.225:6080/arcgis/rest/services/UPIS/20200526_WFS/MapServer/64/query'
+          curl -s -m 120 -o p5.json -w 'status=%{http_code} size=%{size_download} time=%{time_total}\n' \
+            "$B?where=LCLAS_CL%3D%27UQ1200%27&outFields=WTNNC_SN,DGM_NM,ATRB_SE,DGM_AR&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.00002&f=geojson" || echo 'curl failed'
+          head -c 200 p5.json; echo
+      - name: P6 정비사업 정보몽땅 사업장 목록 HTML (GET, 전체 1페이지)
+        run: |
+          curl -s -m 60 -o p6.html -w 'status=%{http_code} size=%{size_download} time=%{time_total}\n' \
+            'https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?cpage=1&pageSize=2000' || echo 'curl failed'
+          echo "rows(cafeOpenPopup)=$(grep -o 'cafeOpenPopup(' p6.html | wc -l) agz=$(grep -o "mapOpenPopup('[0-9A-Z]*')" p6.html | wc -l)"
+      - name: P7 정비사업 정보몽땅 엑셀 (POST)
+        run: |
+          curl -s -m 60 -o p7.xls -w 'status=%{http_code} size=%{size_download} type=%{content_type} time=%{time_total}\n' \
+            -X POST 'https://cleanup.seoul.go.kr/cleanup/bsnssttus/lsubBsnsSttusExcel.do' \
+            -d 'bsnsSeCodeList=100&bsnsSeCodeList=101&bsnsSeCodeList=102&bsnsSeCodeList=103&bsnsSeCodeList=104&bsnsSeCodeList=105&bsnsSeCodeList=106&bsnsSeCodeList=107&bsnsEfctMthdList=1&bsnsEfctMthdList=2&bsnsEfctMthdList=3&bsnsEfctMthdList=4&operSeCodeList=100&operSeCodeList=101&operSeCodeList=102&operSeCodeList=103&cafeSttusCodeList=100&cafeSttusCodeList=110&scupBsnsSttus.bsnsProgrsSttusCode=&scupBsnsSttus.asscNm=&scupBsnsSttus.signguCode=&scupBsnsSttus.legaldongCode=&sortColumn=&orderValue=' || echo 'curl failed'
+          head -c 8 p7.xls | od -A n -t x1
