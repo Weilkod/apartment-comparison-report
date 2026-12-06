@@ -244,3 +244,40 @@
 @media (max-width: 560px) {
   #market-stats .ms-range-bar .ms-control { flex: 1 1 140px; }
 }
+
+
+/* Monthly-first navigation and aligned chart details */
+#market-stats .ms-market-tabs{margin:14px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--ms-line)}
+#market-stats .ms-market-tabs button[aria-selected=true]{border-color:#2457c5;background:#eaf1ff;color:#19469d;font-weight:750}
+#market-stats [role=tabpanel]{min-width:0}
+#market-stats [role=tabpanel][hidden],#market-stats .ms-period-top[hidden],#market-stats [hidden]{display:none!important}
+#market-stats .ms-period-top .ms-range-bar{margin-top:0}
+#market-stats .ms-gu-selection-status{margin:5px 0;color:var(--ms-muted);font-size:.8rem}
+#market-stats .ms-gu-selection-status:empty{display:none}
+#market-stats .ms-history-cursor{stroke:#516077;stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+#market-stats .ms-history-deal{opacity:.67}
+#market-stats .ms-history-deal-pending{opacity:.4;stroke:#8b5c19;stroke-dasharray:2 2}
+#market-stats .ms-history-plot{margin-top:8px}
+#market-stats .ms-history-plot:focus-visible{outline:2px solid var(--ms-link);outline-offset:2px}
+#market-stats .ms-month-readout{border:1px solid var(--ms-line);border-radius:8px;background:#f7f9fc;padding:8px 10px;font-variant-numeric:tabular-nums;font-size:.8rem}
+#market-stats .ms-month-readout ul{padding:0;margin:4px 0 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:4px 12px}
+#market-stats .ms-month-readout li{margin:0;min-width:0}
+#market-stats .ms-month-readout li b{margin-right:7px}
+#market-stats .ms-history-summary{margin-top:17px}
+#market-stats .ms-history-summary .ms-scroll{margin-top:8px;max-height:26rem;overflow:auto}
+#market-stats .ms-history-summary .ms-table{min-width:34rem}
+#market-stats .ms-history-summary thead th{position:sticky;top:0;z-index:1;background:#f4f7fa}
+#market-stats .ms-history-summary .ms-district-button[aria-pressed=true]{background:#eaf1ff;color:#19469d}
+#market-stats .ms-fixture-notice{margin-bottom:10px}
+@media(forced-colors:active){#market-stats .ms-market-tabs button[aria-selected=true]{outline:2px solid Highlight}}
+
+#market-stats .ms-history-volume{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+#market-stats .ms-history-volume select{width:auto;min-width:7rem}
+#market-stats .ms-help-inline{margin:4px 0 6px}
+@media(max-width:560px){
+  #market-stats .ms-history-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin-bottom:8px}
+  #market-stats .ms-history-controls .ms-control{min-width:0;width:100%}
+  #market-stats .ms-history-controls .ms-control select{width:100%;min-width:0;font-size:.78rem}
+  #market-stats .ms-history-controls .ms-control:nth-child(3){grid-column:1/-1}
+  #market-stats .ms-market-tabs{margin-bottom:9px}
+}
