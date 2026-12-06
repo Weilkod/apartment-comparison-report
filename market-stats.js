@@ -30,7 +30,6 @@
   ];
   const HISTORY_START = '2023-01';
   const HISTORY_LIMIT = 5;
-  const HISTORY_RANGES = [['since', '23.01~최신'], ['6', '6개월'], ['12', '1년'], ['24', '2년'], ['36', '3년'], ['60', '최근 5년'], ['custom', '직접 선택']];
   const HISTORY_COLORS = [
     '#6b3cc1', '#a02b53', '#1873b4', '#10846b', '#a65012', '#485dba', '#a32e22', '#7c4e14', '#426f17', '#b64374',
     '#245585', '#806100', '#5f397e', '#006d7e', '#946024', '#8b3563', '#1f6580', '#675028', '#8165bd', '#6a4856',
@@ -437,11 +436,6 @@
     return data.months.filter(entry => entry.month < data.asOf.slice(0, 7))
       .slice().sort((a, b) => a.month.localeCompare(b.month));
   }
-  function historyPreset(available, key) {
-    const end = available.at(-1).month;
-    const first = key === 'since' ? HISTORY_START : calendarMonth(monthNumber(end) - Number(key) + 1);
-    return { start: (available.find(entry => entry.month >= first) || available.at(-1)).month, end };
-  }
   function historyWindow(data, startMonth, endMonth, band) {
     const start = monthNumber(startMonth), end = monthNumber(endMonth);
     const byMonth = new Map(data.months.map(({ month, provisional }, index) => [month, { index, provisional }]));
@@ -644,16 +638,15 @@
     const title = el('h4', '월별 실거래 추이', { id: 'ms-gu-chart-title' });
     head.append(title);
     const indicator = selectControl('ms-gu-metric', '그래프 지표', chartMetrics, 'price');
-    const duration = selectControl('ms-history-range', '빠른 기간 선택', HISTORY_RANGES, 'since');
     const startMonth = selectControl('ms-history-start', '시작월', [], '');
     const endMonth = selectControl('ms-history-end', '종료월', [], '');
     const monthRange = el('div', null, { class: 'ms-history-month-range', role: 'group', 'aria-label': '월별 조회 기간' });
     monthRange.append(startMonth.group, el('span', '~', { 'aria-hidden': 'true' }), endMonth.group);
-    duration.input.disabled = startMonth.input.disabled = endMonth.input.disabled = true;
+    startMonth.input.disabled = endMonth.input.disabled = true;
     const historyMode = selectControl('ms-history-mode', '가격 그래프', [['relative', '기준월 대비 상승률(%)'], ['price', '평균 가격(억)']], 'relative');
     indicator.group.hidden = true;
     const chartControls = el('div', null, { class: 'ms-history-controls' });
-    chartControls.append(duration.group, monthRange, sizeControl, historyMode.group, indicator.group);
+    chartControls.append(monthRange, sizeControl, historyMode.group, indicator.group);
 
     const chooser = el('details', null, { class: 'ms-gu-choose' });
     const selection = el('span', '', { class: 'ms-gu-count' });
@@ -688,7 +681,6 @@
     let summarySort = 'price';
     let volumeCode = 'city';
     let history = null;
-    let availableMonths = [];
     let historyError = null;
     let historyPending = false;
     let historyKey = '';
@@ -791,20 +783,13 @@
       childNodes.push(list);
       result.replaceChildren(...childNodes);
     }
-    function applyHistoryPreset() {
-      if (!availableMonths.length || duration.input.value === 'custom') return;
-      const { start, end } = historyPreset(availableMonths, duration.input.value);
-      startMonth.input.value = start;
-      endMonth.input.value = end;
-    }
     function changeHistoryMonth(changed) {
-      if (!availableMonths.length) return;
+      if (!history) return;
       const start = startMonth.input, end = endMonth.input;
       if (start.value > end.value) {
         if (changed === start) end.value = start.value;
         else start.value = end.value;
       }
-      duration.input.value = 'custom';
       paint();
     }
     function paintHistory() {
@@ -951,14 +936,14 @@
       paint();
       try {
         history = await loadHistory();
-        availableMonths = historyCalendar(history.data);
+        const availableMonths = historyCalendar(history.data);
         for (const {input} of [startMonth, endMonth]) {
           input.replaceChildren(...availableMonths.map(({month, provisional}) =>
             el('option', `${month.slice(0, 4)}년 ${Number(month.slice(5))}월${provisional ? ' (잠정)' : ''}`, {value:month})));
           input.disabled = false;
         }
-        duration.input.disabled = false;
-        applyHistoryPreset();
+        startMonth.input.value = (availableMonths.find(entry => entry.month >= HISTORY_START) || availableMonths.at(-1)).month;
+        endMonth.input.value = availableMonths.at(-1).month;
       } catch (error) {
         historyError = error;
       } finally {
@@ -986,7 +971,7 @@
       pick = isHistory ? monthlyPick : periodPick;
       title.textContent = isHistory ? '월별 실거래 추이' : '구별 기간 비교 그래프';
       indicator.group.hidden = isHistory;
-      duration.group.hidden = monthRange.hidden = !isHistory;
+      monthRange.hidden = !isHistory;
       historyMode.group.hidden = !isHistory;
       pickAll.hidden = isHistory;
       for (const [code, input] of optionInputs) input.checked = pick.has(code);
@@ -1021,7 +1006,6 @@
     pickAll.addEventListener('click', () => { if (view === 'compare' && pick.size < DISTRICTS.length) setAll(true); });
     clear.addEventListener('click', () => { if (pick.size) setAll(false); });
     indicator.input.addEventListener('change', paint);
-    duration.input.addEventListener('change', () => { applyHistoryPreset(); paint(); });
     startMonth.input.addEventListener('change', () => changeHistoryMonth(startMonth.input));
     endMonth.input.addEventListener('change', () => changeHistoryMonth(endMonth.input));
     historyMode.input.addEventListener('change', paint);
