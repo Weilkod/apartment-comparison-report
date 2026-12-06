@@ -1,15 +1,16 @@
 # 동북권 아파트 매수 비교 리포트
 
-중화한신 · 묵동아이파크 · 이문현대 · 이문동대우 1차 4개 단지의 실거래, 통근, 단지 정보, 자금 계획을 비교하는 단일 HTML 리포트입니다. v4부터 서울 전체에서 내 조건에 맞는 후보 단지를 매일 자동으로 찾는 `서울 후보 단지` 섹션이 있습니다.
+중화한신 · 묵동아이파크 · 이문현대 · 이문동대우 1차 4개 단지에서 출발해 실거래, 통근, 단지 정보, 자금 계획을 비교하는 단일 HTML 리포트입니다. v4부터 서울 전체에서 내 조건에 맞는 후보 단지를 매일 자동으로 찾는 `서울 후보 단지` 섹션이 있고, v5부터는 그 후보 중 최대 6개를 골라 집중 비교할 수 있습니다(기본: 기존 4개 단지).
 
 - 페이지: https://weilkod.github.io/apartment-comparison-report/ (후보 섹션: `#seoul`)
-- 메뉴(v4.2): 상위 6개 · 하위 메뉴. 1 4개 단지 집중 비교(`#explore` `#recommend` `#evaluate` `#summary`) · 2 가격·입지(`#price` `#map` `#life` `#childcare`) · 3 미래가치(`#projects` `#rebuild` `#history` `#future`) · 4 자금·결정(`#money` `#upgrade` `#inspection` `#decision`) · 5 서울 후보 단지(`#seoul` `#sdResult` `#sdMethod`) · 6 자료(`#sources` `#data`). 페이지의 섹션 순서도 메뉴 순서와 같습니다.
+- 메뉴(v4.2): 상위 6개 · 하위 메뉴. 1 선택 단지 집중 비교(`#explore` `#recommend` `#evaluate` `#summary`) · 2 가격·입지(`#price` `#map` `#life` `#childcare`) · 3 미래가치(`#projects` `#rebuild` `#history` `#future`) · 4 자금·결정(`#money` `#upgrade` `#inspection` `#decision`) · 5 서울 후보 단지(`#seoul` `#sdResult` `#sdMethod`) · 6 자료(`#sources` `#data`). 페이지의 섹션 순서도 메뉴 순서와 같습니다.
 
 ## 편집하는 파일
-- `index.html` — 현재 운영본(v4.2). CSS·JS가 모두 이 파일 안에 있습니다. `#seoul` 섹션만 `data/seoul/*.json`을 읽습니다.
+- `index.html` — 현재 운영본(v5). CSS·JS가 모두 이 파일 안에 있습니다. `data/seoul/*.json`은 `#seoul` 섹션과 비교 단지 선택(`window.CMP`)이 읽습니다.
+- 비교 단지 선택(v5-B): `window.CMP` — `ids`, `items()`, `add(id)`, `remove(id)`, `set(ids)`, `has(id)`, `reset()`, `onChange(fn)`, `ready`(Promise), 문서 이벤트 `cmp:change`. 선택은 localStorage `house-cmp-v1`과 주소 `?c=id1,id2`에 저장됩니다(최대 6개, 최소 1개). `#recommend` `#evaluate` `#summary`가 선택을 따라 바뀝니다.
 - `scripts/seoul_score.mjs` — 후보 점수·필터 계산. **index.html의 `#seoul` 스크립트에 같은 코드가 들어 있으니 한쪽을 고치면 다른 쪽도 고칩니다.**
 - `scripts/update_data.mjs` — 매일 데이터 갱신 스크립트(GitHub Actions에서 실행)
-- `data/seoul/config.json` — 수집 범위·기준(가격 상한 11억, 300세대, 통근 목적지 등)
+- `data/seoul/config.json` — 수집 범위·기준(면적대 중위가 9억~12억 `priceFloorManwon`·`priceCeilingManwon`, 300세대, 통근 목적지 등)
 
 ## 폴더
 | 폴더 | 내용 |
@@ -19,7 +20,7 @@
 | `scripts/` | 데이터 갱신·점수 계산 코드 |
 | `.github/workflows/` | 매일 자동 갱신 워크플로 |
 | `docs/` | 변경 기록(changelog), 디자인 근거, 데이터 요약 |
-| `archive/` | 이전 버전 (v0 원본 → v1 내용 수정 → v2 토스 스타일 디자인) |
+| `archive/` | 이전 버전 (v0 원본 → v1 내용 수정 → v2 토스 스타일 디자인 → v4.2 `report_v4_2.html`) |
 
 ## 자동 갱신
 | 무엇 | 언제 | 누가 | 결과 파일 |
@@ -35,7 +36,7 @@
 ## `data/seoul/` 파일
 | 파일 | 내용 |
 |---|---|
-| `candidates.json` | 페이지가 읽는 후보 단지(가격 11억 이하 면적대가 있고 300세대 이상) |
+| `candidates.json` | 페이지가 읽는 후보 단지(거래 2건 이상 면적대 중 6개월 중위가 9억~12억인 면적대가 하나라도 있고 300세대 이상). 면적대마다 `inRange`(범위 안 여부)가 있고, 범위 밖 면적대는 화면 계산에서 뺍니다 |
 | `meta.json` | 갱신 시각, 거래 기간, 건수, 오류 |
 | `commute_queue.json` | 기본 조건 통과 단지 중 TMAP 미확인, 점수 순 대기열 |
 | `commute_tmap.json` | TMAP 확인 결과 |
@@ -56,5 +57,6 @@
 | v4 | 서울 후보 단지 섹션(매일 자동 갱신, 조건 필터, 자동 점수, TMAP 통근 확인) |
 | v4.1 | 예비자금을 쓸 수 있는 돈에 더하도록 자금 계산 변경 |
 | v4.2 | 상위·하위 2단 메뉴, '내 조건 추천' → '4개 단지 집중 비교', 서울 후보 단지 구 선택 |
+| v5 | 후보 DB 가격범위 9억~12억(면적대 중위가), 비교 단지 선택(서울 후보에서 최대 6개, `window.CMP`) · 메뉴 '선택 단지 집중 비교'. 이전 화면은 `archive/report_v4_2.html` |
 
 API 키와 인증 정보는 이 저장소에 넣지 않습니다.
