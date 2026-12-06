@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '20 20 * * *' # 매일 05:20 KST
   workflow_dispatch:
+    inputs:
+      periods_max_jobs:
+        description: '기간 집계 최대 구·월 수집 수(백필은 4000)'
+        required: false
+        default: '4000'
 
 permissions:
   contents: write
@@ -23,8 +28,8 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 장기 집계 회귀 테스트
-        run: node --test scripts/market_history.test.mjs
+      - name: 장기·기간 집계 회귀 테스트
+        run: node --test scripts/market_history.test.mjs scripts/market_periods.test.mjs
 
       - name: 단기 시장의 과거 거래 캐시 재사용
         uses: actions/cache/restore@v4
@@ -34,24 +39,43 @@ jobs:
           restore-keys: seoul-market-v1-
 
       - name: 서울 전 구 월별 실거래가·거래 건수 집계
+        id: history
+        continue-on-error: true
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY_DECODING }}
           MARKET_HISTORY_CACHE_DIR: ${{ runner.temp }}/market-trade-cache
           MARKET_HISTORY_ALLOW_PARTIAL: '1' # 미수집 구·월을 표시하고 다음 갱신에서 재시도
         run: node scripts/market_history.mjs
 
-      - name: 장기 공개 집계만 커밋
+      - name: 기간별 변동 집계(일별 캐시·최근 30일~5년)
+        id: periods
+        continue-on-error: true
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY_DECODING }}
+          MARKET_PERIODS_MAX_JOBS: ${{ github.event.inputs.periods_max_jobs || '400' }}
+        run: node scripts/market_periods.mjs
+
+      - name: 장기·기간 공개 집계 커밋
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/seoul/market-history.json
+          if [ -e data/seoul/market-periods.json ]; then git add data/seoul/market-periods.json; fi
+          if [ -d data/seoul/market-daily ]; then git add data/seoul/market-daily; fi
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0
           fi
-          git commit -m "data: 서울 시장 장기 가격 추이 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git commit -m "data: 서울 시장 장기·기간 집계 $(TZ=Asia/Seoul date +%Y-%m-%d)"
           for i in 1 2 3; do
             git pull --rebase origin main && git push && exit 0
             sleep 10
           done
+          exit 1
+
+      - name: 수집 단계 결과 확인
+        if: ${{ !cancelled() && (steps.history.outcome == 'failure' || steps.periods.outcome == 'failure') }}
+        run: |
+          echo "장기 집계: ${{ steps.history.outcome }}, 기간 집계: ${{ steps.periods.outcome }}"
           exit 1
