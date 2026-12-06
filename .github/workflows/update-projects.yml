@@ -1,0 +1,53 @@
+name: 정비구역 데이터 갱신
+
+on:
+  schedule:
+    - cron: '30 20 * * *'   # 매일 05:30 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-projects-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 키 불필요(UPIS 지도 프록시·서울 열린데이터 파일·정비사업 정보몽땅 공개 목록).
+      # 소스마다 재시도 3회, 실패하면 이전 파일 유지 + data/projects/meta.json errors 기록(스크립트는 항상 exit 0).
+      - name: 정비구역 경계·목록·진행단계 받기
+        continue-on-error: true
+        run: node scripts/update_projects.mjs
+
+      - name: 결과 요약
+        if: always()
+        run: |
+          if [ -f data/projects/meta.json ]; then
+            node -e "const m=require('./data/projects/meta.json');console.log(JSON.stringify(m.stats));m.sources.forEach(s=>console.log((s.ok?'ok  ':'FAIL')+' '+s.count+' '+s.name));m.errors.forEach(e=>console.log('::warning::'+e.source+': '+e.message))"
+          fi
+
+      - name: 바뀐 데이터 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/projects
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "data: 정비구역 자동 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
