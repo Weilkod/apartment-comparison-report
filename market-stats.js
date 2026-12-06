@@ -29,8 +29,8 @@
     ['11620', '관악구'], ['11650', '서초구'], ['11680', '강남구'], ['11710', '송파구'], ['11740', '강동구'],
   ];
   const HISTORY_START = '2023-01';
-  const HISTORY_LIMIT = 3;
-  const HISTORY_RANGES = [['since', '23.01~최신'], ['6', '6개월'], ['12', '1년'], ['24', '2년'], ['36', '3년'], ['60', '최근 5년']];
+  const HISTORY_LIMIT = 5;
+  const HISTORY_RANGES = [['since', '23.01~최신'], ['6', '6개월'], ['12', '1년'], ['24', '2년'], ['36', '3년'], ['60', '최근 5년'], ['custom', '직접 선택']];
   const HISTORY_COLORS = [
     '#6b3cc1', '#a02b53', '#1873b4', '#10846b', '#a65012', '#485dba', '#a32e22', '#7c4e14', '#426f17', '#b64374',
     '#245585', '#806100', '#5f397e', '#006d7e', '#946024', '#8b3563', '#1f6580', '#675028', '#8165bd', '#6a4856',
@@ -395,7 +395,8 @@
           !monthPattern.test(data.asOf.slice(0, 7)) || typeof data.source !== 'string' ||
           !Array.isArray(data.months) || !data.months.length ||
           !data.months.every(m => typeof m?.month === 'string' && monthPattern.test(m.month) && typeof m.provisional === 'boolean') ||
-          new Set(data.months.map(m => m.month)).size !== data.months.length || !isObject(data.city) ||
+          new Set(data.months.map(m => m.month)).size !== data.months.length ||
+          !data.months.some(m => m.month < data.asOf.slice(0, 7)) || !isObject(data.city) ||
           !Array.isArray(data.districts) || !isObject(data.coverage) || !Array.isArray(data.coverage.missing) ||
           !Number.isInteger(data.coverage.expected) || data.coverage.expected < 0) {
         throw new Error('unsupported history data');
@@ -432,13 +433,20 @@
   function relative(now, before) { return valid(now) && valid(before) && before > 0 ? (now / before - 1) * 100 : null; }
   function historyPercent(value) { return valid(value) ? `${historyPctFormat.format(Math.round(value * 10) / 10)}%` : '비교 불가'; }
   function historyPrice(point) { return valid(point?.avg) ? `${historyPriceFormat.format(point.avg / 10000)}억` : point?.n === 0 ? '거래 없음' : '미집계'; }
-  function historyWindow(data, rangeKey, band) {
-    const lastMonth = monthNumber(data.asOf.slice(0, 7)) - 1;
+  function historyCalendar(data) {
+    return data.months.filter(entry => entry.month < data.asOf.slice(0, 7))
+      .slice().sort((a, b) => a.month.localeCompare(b.month));
+  }
+  function historyPreset(available, key) {
+    const end = available.at(-1).month;
+    const first = key === 'since' ? HISTORY_START : calendarMonth(monthNumber(end) - Number(key) + 1);
+    return { start: (available.find(entry => entry.month >= first) || available.at(-1)).month, end };
+  }
+  function historyWindow(data, startMonth, endMonth, band) {
+    const start = monthNumber(startMonth), end = monthNumber(endMonth);
     const byMonth = new Map(data.months.map(({ month, provisional }, index) => [month, { index, provisional }]));
-    const firstAvailable = Math.min(...data.months.map(m => monthNumber(m.month)));
-    const start = rangeKey === 'since' ? Math.max(monthNumber(HISTORY_START), firstAvailable) : lastMonth - Number(rangeKey) + 1;
-    const months = Array.from({ length: Math.max(1, lastMonth - start + 1) }, (_, index) => {
-      const month = calendarMonth(Math.min(lastMonth, start) + index);
+    const months = Array.from({ length: end - start + 1 }, (_, index) => {
+      const month = calendarMonth(start + index);
       return { month, ...byMonth.get(month) };
     });
     const byDistrict = new Map(data.districts.filter(isObject).map(d => [String(d.code), d]));
@@ -636,11 +644,16 @@
     const title = el('h4', '월별 실거래 추이', { id: 'ms-gu-chart-title' });
     head.append(title);
     const indicator = selectControl('ms-gu-metric', '그래프 지표', chartMetrics, 'price');
-    const duration = selectControl('ms-history-range', '조회 기간', HISTORY_RANGES, 'since');
+    const duration = selectControl('ms-history-range', '빠른 기간 선택', HISTORY_RANGES, 'since');
+    const startMonth = selectControl('ms-history-start', '시작월', [], '');
+    const endMonth = selectControl('ms-history-end', '종료월', [], '');
+    const monthRange = el('div', null, { class: 'ms-history-month-range', role: 'group', 'aria-label': '월별 조회 기간' });
+    monthRange.append(startMonth.group, el('span', '~', { 'aria-hidden': 'true' }), endMonth.group);
+    duration.input.disabled = startMonth.input.disabled = endMonth.input.disabled = true;
     const historyMode = selectControl('ms-history-mode', '가격 그래프', [['relative', '기준월 대비 상승률(%)'], ['price', '평균 가격(억)']], 'relative');
     indicator.group.hidden = true;
     const chartControls = el('div', null, { class: 'ms-history-controls' });
-    chartControls.append(duration.group, sizeControl, historyMode.group, indicator.group);
+    chartControls.append(duration.group, monthRange, sizeControl, historyMode.group, indicator.group);
 
     const chooser = el('details', null, { class: 'ms-gu-choose' });
     const selection = el('span', '', { class: 'ms-gu-count' });
@@ -675,6 +688,7 @@
     let summarySort = 'price';
     let volumeCode = 'city';
     let history = null;
+    let availableMonths = [];
     let historyError = null;
     let historyPending = false;
     let historyKey = '';
@@ -777,10 +791,26 @@
       childNodes.push(list);
       result.replaceChildren(...childNodes);
     }
+    function applyHistoryPreset() {
+      if (!availableMonths.length || duration.input.value === 'custom') return;
+      const { start, end } = historyPreset(availableMonths, duration.input.value);
+      startMonth.input.value = start;
+      endMonth.input.value = end;
+    }
+    function changeHistoryMonth(changed) {
+      if (!availableMonths.length) return;
+      const start = startMonth.input, end = endMonth.input;
+      if (start.value > end.value) {
+        if (changed === start) end.value = start.value;
+        else start.value = end.value;
+      }
+      duration.input.value = 'custom';
+      paint();
+    }
     function paintHistory() {
-      const rangeKey = duration.input.value, mode = historyMode.input.value;
+      const start = startMonth.input.value, end = endMonth.input.value, mode = historyMode.input.value;
       const { band } = filters();
-      const nextKey = `${history ? 'ready' : historyPending ? 'loading' : historyError ? 'error' : 'idle'}:${rangeKey}:${band}:${mode}:${Array.from(pick).join(',')}`;
+      const nextKey = `${history ? 'ready' : historyPending ? 'loading' : historyError ? 'error' : 'idle'}:${start}:${end}:${band}:${mode}:${Array.from(pick).join(',')}`;
       if (nextKey === historyKey) return;
       historyKey = nextKey;
       redraw = null;
@@ -792,12 +822,12 @@
           return;
         }
         const retry = el('button', '월별 데이터 다시 불러오기', { type: 'button', class: 'ms-retry' });
-        retry.addEventListener('click', () => { duration.input.focus({preventScroll:true}); requestHistory(); });
+        retry.addEventListener('click', () => { historyMode.input.focus({preventScroll:true}); requestHistory(); });
         result.replaceChildren(info('월별 집계를 불러오지 못했습니다. 다시 시도해 주세요.'), retry);
         return;
       }
       const { data, fallback } = history;
-      const { months, districts, city, latest } = historyWindow(data, rangeKey, band);
+      const { months, districts, city, latest } = historyWindow(data, start, end, band);
       const shown = [city, ...districts.filter(d => pick.has(d.code))];
       const bandLabel = BANDS.find(([id]) => id === band)[1];
       const first = shortMonth(months[0].month), last = shortMonth(months.at(-1).month, months.at(-1).provisional);
@@ -882,7 +912,10 @@
         const item = el('li');
         const button = el(hasLine ? 'button' : 'span', null, hasLine ? {type:'button', 'aria-pressed':String(focusedCode === district.code)} : {class:'ms-history-absent'});
         const delta = relative(district.values[latest]?.avg, district.values[0]?.avg);
-        button.append(historySwatch(district), district.name, el('small', !hasLine ? '비교 자료 없음' : valid(delta) ? historyPercent(delta) : '기간 비교 불가'));
+        const changeLabel = !hasLine && mode === 'relative' && !valid(district.values[0]?.avg)
+          ? '기준월 가격 없음 · 비교 불가'
+          : !hasLine ? '비교 자료 없음' : valid(delta) ? historyPercent(delta) : '기간 비교 불가';
+        button.append(historySwatch(district), district.name, el('small', changeLabel));
         if (hasLine) {
           legendButtons.set(district.code, button);
           button.addEventListener('click', () => {
@@ -918,6 +951,14 @@
       paint();
       try {
         history = await loadHistory();
+        availableMonths = historyCalendar(history.data);
+        for (const {input} of [startMonth, endMonth]) {
+          input.replaceChildren(...availableMonths.map(({month, provisional}) =>
+            el('option', `${month.slice(0, 4)}년 ${Number(month.slice(5))}월${provisional ? ' (잠정)' : ''}`, {value:month})));
+          input.disabled = false;
+        }
+        duration.input.disabled = false;
+        applyHistoryPreset();
       } catch (error) {
         historyError = error;
       } finally {
@@ -926,7 +967,7 @@
       }
     }
     function paint() {
-      selection.textContent = ` ${pick.size}/${DISTRICTS.length}개`;
+      selection.textContent = ` ${pick.size}/${view === 'history' ? HISTORY_LIMIT : DISTRICTS.length}개`;
       pickAll.setAttribute('aria-disabled', String(pick.size === DISTRICTS.length));
       clear.setAttribute('aria-disabled', String(pick.size === 0));
       if (view === 'history') paintHistory();
@@ -945,7 +986,7 @@
       pick = isHistory ? monthlyPick : periodPick;
       title.textContent = isHistory ? '월별 실거래 추이' : '구별 기간 비교 그래프';
       indicator.group.hidden = isHistory;
-      duration.group.hidden = !isHistory;
+      duration.group.hidden = monthRange.hidden = !isHistory;
       historyMode.group.hidden = !isHistory;
       pickAll.hidden = isHistory;
       for (const [code, input] of optionInputs) input.checked = pick.has(code);
@@ -980,7 +1021,9 @@
     pickAll.addEventListener('click', () => { if (view === 'compare' && pick.size < DISTRICTS.length) setAll(true); });
     clear.addEventListener('click', () => { if (pick.size) setAll(false); });
     indicator.input.addEventListener('change', paint);
-    duration.input.addEventListener('change', paint);
+    duration.input.addEventListener('change', () => { applyHistoryPreset(); paint(); });
+    startMonth.input.addEventListener('change', () => changeHistoryMonth(startMonth.input));
+    endMonth.input.addEventListener('change', () => changeHistoryMonth(endMonth.input));
     historyMode.input.addEventListener('change', paint);
     return { box, paint, setView };
   }
