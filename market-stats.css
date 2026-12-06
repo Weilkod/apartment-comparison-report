@@ -224,3 +224,23 @@
   #market-stats :is(.ms-history-views,.ms-history-legend) button[aria-pressed=true] { border-color:Highlight; outline:1px solid Highlight; }
   #market-stats :is(.ms-history-swatch,.ms-history-svg) { forced-color-adjust:none; background:#fff; }
 }
+
+/* 기준일 기준 기간 비교 (market-periods.json) */
+#market-stats .ms-range-bar { padding: 10px 12px; margin: 4px 0 14px; border: 1px solid var(--ms-line); border-radius: 14px; background: var(--ms-bg, #fff); }
+#market-stats .ms-compare-hint { align-self: center; margin: 0; }
+#market-stats .ms-compare-hint:empty { display: none; }
+#market-stats .ms-window { margin: 0 0 8px; }
+#market-stats .ms-window .ms-summary-ranges { margin: 0 0 2px; column-gap: 20px; }
+#market-stats .ms-window-metric { min-width: 0; }
+#market-stats .ms-window-pair { display: flex; flex-wrap: wrap; column-gap: 10px; }
+#market-stats .ms-window-pair > span { white-space: nowrap; }
+#market-stats .ms-window-phase { color: var(--ms-ink); }
+#market-stats .ms-window .ms-summary-ranges b { font-weight: 700; margin-right: 4px; }
+#market-stats .ms-why { font-size: .75rem; color: var(--ms-muted); }
+#market-stats .ms-why > summary { cursor: pointer; width: max-content; max-width: 100%; }
+#market-stats .ms-why > p { margin: 4px 0 0; max-width: 72ch; }
+#market-stats .ms-tag-low { background: #eef1f5; color: #4e5968; }
+#market-stats .ms-gu-name .ms-tag-low { font-weight: 600; }
+@media (max-width: 560px) {
+  #market-stats .ms-range-bar .ms-control { flex: 1 1 140px; }
+}
