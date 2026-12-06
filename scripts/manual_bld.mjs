@@ -8,13 +8,14 @@
 //  { updatedAt, items: { <id>: { nm, vlRat:{v,src,url,at}, parking:{total,perHh,perHhBase?,src,url,at,alt?}, note? } }, notFound:[...] }
 export const PK_MIN = 0.2;
 export const VL_MIN = 50; // 기존 update_data.mjs와 같은 하한(50% 이하는 잘못된 값으로 보고 빈칸 처리)
+export const VL_MAX = 2000; // 상한: 대장 입력 오류(예: 장안힐스테이트 249,024.6%)는 빈칸으로 보고 조사값으로 채운다
 export const LEDGER_SRC = '건축물대장';
 
 const num = v => (v == null || v === '' || !Number.isFinite(+v)) ? null : +v;
 
 // 대장 원값(기존 update_data.mjs 식 그대로). pkRaw는 반올림 전 값(이상값 판정용)
 export function ledgerVals(bl) {
-  const vlRat = bl && bl.vlRat && bl.vlRat > VL_MIN ? +(+bl.vlRat).toFixed(1) : null;
+  const vlRat = bl && bl.vlRat && bl.vlRat > VL_MIN && bl.vlRat <= VL_MAX ? +(+bl.vlRat).toFixed(1) : null;
   const pkRaw = bl && bl.pk && bl.hhld ? bl.pk / bl.hhld : null;
   return { vlRat, pkRaw };
 }
@@ -65,7 +66,7 @@ export function mergeBld(bl, man, st) {
   let vlRat = lv, vlRatRef = lv != null ? { src: LEDGER_SRC } : null;
   if (lv == null && man && man.vlRat) {
     const v = num(man.vlRat.v);
-    if (v != null && v > VL_MIN) { vlRat = +v.toFixed(1); vlRatRef = refOf(man.vlRat, notes.vl); if (st) st.vlRat++; }
+    if (v != null && v > VL_MIN && v <= VL_MAX) { vlRat = +v.toFixed(1); vlRatRef = refOf(man.vlRat, notes.vl); if (st) st.vlRat++; }
   }
   let pkPerHh = null, pkRef = null;
   const anomaly = pkRaw != null && pkRaw < PK_MIN;
