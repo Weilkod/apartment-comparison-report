@@ -124,3 +124,55 @@
   #market-stats .ms-chart text { fill: CanvasText; }
   #market-stats .ms-district-button[aria-pressed="true"] { border-color: Highlight; color: LinkText; }
 }
+
+/* 서울 25개 구 선택형 비교 그래프 */
+#market-stats .ms-gu-chart { --ms-gu-current:#2457c5; --ms-gu-prior:#7f8999; --ms-gu-positive:#b91c43; --ms-gu-negative:#2059bc; min-width:0; margin: 12px 0 18px; padding: 16px; border: 1px solid var(--ms-line); border-radius: 14px; background: #fff; }
+#market-stats .ms-gu-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:8px 18px; margin-bottom:12px; }
+#market-stats .ms-gu-head h4 { margin:0 0 3px; }
+#market-stats .ms-gu-head .ms-note { margin:0; }
+#market-stats .ms-gu-choose { margin:0 0 10px; border:1px solid var(--ms-line); border-radius:10px; background:#f8fafc; }
+#market-stats .ms-gu-choose summary { margin:0; padding:9px 11px; cursor:pointer; color:var(--ms-ink); font-size:.875rem; font-weight:680; }
+#market-stats .ms-gu-count { margin-inline-start:5px; font-size:.81rem; font-weight:600; color:var(--ms-muted); }
+#market-stats .ms-gu-fieldset { min-width:0; padding:0 10px 10px; margin:0; border:0; }
+#market-stats .ms-gu-actions { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px; }
+#market-stats .ms-gu-pick { min-height:34px; padding:4px 10px; border:1px solid #aebbd0; border-radius:8px; background:#fff; color:var(--ms-ink); font:inherit; font-size:.8125rem; cursor:pointer; }
+#market-stats .ms-gu-pick[aria-disabled=true] { opacity:.65; cursor:default; }
+#market-stats .ms-gu-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(91px,1fr)); gap:5px; }
+#market-stats .ms-gu-option { display:flex; gap:5px; align-items:center; min-width:0; min-height:37px; padding:4px 6px; border:1px solid var(--ms-line); border-radius:8px; background:#fff; font-size:.81rem; cursor:pointer; }
+#market-stats .ms-gu-option:has(input:checked) { border-color:#8eacf6; background:#eaf1ff; }
+#market-stats .ms-gu-option input { appearance:auto; flex:0 0 auto; width:15px; height:15px; margin:0; accent-color:var(--ms-gu-current); }
+#market-stats .ms-gu-choose :is(summary,button,input):focus-visible { outline:2px solid #2457c5; outline-offset:2px; }
+#market-stats .ms-gu-result { --ms-gu-label:76px; --ms-gu-numbers:120px; --ms-gu-gap:9px; min-width:0; }
+#market-stats .ms-gu-caption { margin:7px 0 3px; font-size:.8125rem; font-weight:650; color:var(--ms-ink); }
+#market-stats .ms-gu-legend { display:flex; align-items:center; flex-wrap:wrap; gap:4px 13px; margin:0 0 5px; color:var(--ms-muted); font-size:.75rem; }
+#market-stats .ms-gu-legend > span { display:inline-flex; gap:4px; align-items:center; }
+#market-stats .ms-gu-legend i { width:11px; height:7px; border-radius:2px; }
+#market-stats :is(.ms-gu-axis,.ms-gu-row) { display:grid; grid-template-columns:var(--ms-gu-label) minmax(0,1fr); gap:var(--ms-gu-gap); align-items:center; }
+#market-stats .ms-gu-axis { grid-template-columns:var(--ms-gu-label) minmax(0,1fr) var(--ms-gu-numbers); color:var(--ms-muted); font-size:.7rem; font-variant-numeric:tabular-nums; }
+#market-stats .ms-gu-axis-labels { position:relative; display:flex; justify-content:space-between; }
+#market-stats .ms-gu-axis-labels span:nth-child(2):nth-last-child(2) { position:absolute; left:50%; transform:translateX(-50%); }
+#market-stats ul.ms-gu-bars { display:grid; list-style:none; margin:3px 0 0; padding:0; }
+#market-stats .ms-gu-row { min-height:37px; padding:5px 0; border-top:1px solid #e6ecf4; margin:0; }
+#market-stats .ms-gu-name { color:var(--ms-ink); font-size:.82rem; }
+#market-stats .ms-gu-bar-row { display:grid; grid-template-columns:minmax(0,1fr) var(--ms-gu-numbers); gap:var(--ms-gu-gap); align-items:center; min-height:15px; }
+#market-stats .ms-gu-track { position:relative; display:block; block-size:8px; border-radius:3px; background:#edf1f6; }
+#market-stats .ms-gu-track-change::before { position:absolute; content:''; left:50%; top:-3px; bottom:-3px; width:1px; background:#53627c; z-index:1; }
+#market-stats .ms-gu-track-zero::after { position:absolute; content:''; left:0; top:0; bottom:0; width:2px; background:#53627c; z-index:2; }
+#market-stats .ms-gu-track-zero.ms-gu-track-change::after { left:50%; }
+#market-stats .ms-gu-bar { display:block; position:absolute; top:0; height:100%; border-radius:inherit; }
+#market-stats .ms-gu-current { background:var(--ms-gu-current); }
+#market-stats .ms-gu-prior { background:var(--ms-gu-prior); }
+#market-stats .ms-gu-positive { background:var(--ms-gu-positive); }
+#market-stats .ms-gu-negative { background:var(--ms-gu-negative); }
+#market-stats .ms-gu-val { font-size:.76rem; line-height:1.2; text-align:right; overflow-wrap:anywhere; color:var(--ms-ink); font-weight:630; font-variant-numeric:tabular-nums; }
+#market-stats .ms-gu-val.ms-missing { font-size:.68rem; color:var(--ms-muted); font-weight:500; }
+@media (max-width:560px) {
+  #market-stats .ms-gu-chart { padding:10px; }
+  #market-stats .ms-gu-result { --ms-gu-label:58px; --ms-gu-numbers:76px; --ms-gu-gap:5px; }
+  #market-stats .ms-gu-options { grid-template-columns:repeat(auto-fit,minmax(74px,1fr)); }
+  #market-stats .ms-gu-option { min-height:39px; padding-inline:4px; }
+}
+@media (forced-colors:active) {
+  #market-stats :is(.ms-gu-bar,.ms-gu-legend i,.ms-gu-track) { border:1px solid CanvasText; }
+  #market-stats .ms-gu-prior { border-style:dashed; }
+}

@@ -314,6 +314,145 @@
     return panel;
   }
 
+  function districtChart(districtData, filters) {
+    const chartMetrics = [
+      ['price', '평균 매매가'], ['pricePct', '평균 매매가 증감률'],
+      ['deals', '거래량'], ['countPct', '거래량 증감률'],
+    ];
+    const pick = new Set(['11170', '11200', '11680']); // 용산구·성동구·강남구를 기본 비교
+    const box = el('section', null, { class: 'ms-gu-chart', 'aria-labelledby': 'ms-gu-chart-title' });
+    const head = el('div', null, { class: 'ms-gu-head' });
+    const title = el('div');
+    title.append(el('h4', '구별 비교 그래프', { id: 'ms-gu-chart-title' }), el('p', '비교할 구를 체크하세요. 위의 비교 기준과 면적이 그래프와 표에 함께 적용됩니다.', { class: 'ms-note' }));
+    const indicator = selectControl('ms-gu-metric', '그래프 지표', chartMetrics, 'price');
+    head.append(title, indicator.group);
+
+    const chooser = el('details', null, { class: 'ms-gu-choose' });
+    const selection = el('span', '', { class: 'ms-gu-count' });
+    const disclosure = el('summary', '비교할 구 선택');
+    disclosure.append(selection);
+    const choices = el('fieldset', null, { class: 'ms-gu-fieldset' });
+    choices.append(el('legend', '그래프에 표시할 자치구', { class: 'ms-sr-only' }));
+    const optionGrid = el('div', null, { class: 'ms-gu-options' });
+    const optionInputs = new Map();
+    const pickAll = el('button', '전체 선택', { type: 'button', class: 'ms-gu-pick' });
+    const clear = el('button', '선택 해제', { type: 'button', class: 'ms-gu-pick' });
+    const actions = el('div', null, { class: 'ms-gu-actions' });
+    actions.append(pickAll, clear);
+    for (const [code, name] of DISTRICTS) {
+      const label = el('label', null, { class: 'ms-gu-option' });
+      const check = el('input', null, { type: 'checkbox', value: code });
+      check.checked = pick.has(code);
+      optionInputs.set(code, check);
+      check.addEventListener('change', () => {
+        if (check.checked) pick.add(code); else pick.delete(code);
+        reportSelection();
+      });
+      label.append(check, el('span', name));
+      optionGrid.append(label);
+    }
+    choices.append(actions, optionGrid);
+    chooser.append(disclosure, choices);
+    const status = el('p', '', { class: 'ms-sr-only', role: 'status' });
+    const result = el('div', null, { class: 'ms-gu-result' });
+    box.append(head, chooser, status, result);
+
+    const metricText = (key) => chartMetrics.find(([id]) => id === key)?.[1] ?? '';
+    function format(value, key) {
+      if (key === 'price') return `${numbers.format(value / 10000)}억`;
+      return key === 'deals' ? count(value) : `${signed.format(value)}%`;
+    }
+    function niceLimit(max, min) {
+      if (!valid(max) || max <= 0) return min;
+      const multiple = 10 ** Math.floor(Math.log10(max));
+      for (const digit of [1, 2, 2.5, 5, 10]) if (max <= digit * multiple) return Math.max(min, digit * multiple);
+      return max;
+    }
+    function getRow(metric, key) {
+      const field = key === 'price' || key === 'pricePct' ? 'avg' : 'n';
+      const current = metric?.current?.[field], previous = metric?.previous?.[field];
+      if (key === 'price' || key === 'deals') return { values: [current, previous], notes: [metric?.current, metric?.previous].map(p => field === 'avg' && p?.n === 0 ? '거래 없음' : '미집계') };
+      const pct = metric?.[key];
+      return { values: [valid(current) && valid(previous) && previous > 0 && valid(pct) ? pct : null], notes: [previous === 0 ? '비교 불가 (기준 0)' : '비교 불가'] };
+    }
+    function rowBar(value, missing, key, limit, changeMode, seriesIndex) {
+      const row = el('div', null, { class: 'ms-gu-bar-row' });
+      const track = el('span', null, { class: `ms-gu-track${changeMode ? ' ms-gu-track-change' : ''}`, 'aria-hidden': 'true' });
+      const val = el('span', valid(value) ? format(value, key) : missing, { class: `ms-gu-val${valid(value) ? '' : ' ms-missing'}` });
+      if (!changeMode) val.prepend(el('span', seriesIndex === 0 ? '집계 기간 ' : '비교 기간 ', { class: 'ms-sr-only' }));
+      if (valid(value)) {
+        if (key === 'price') val.title = price(value);
+        const kind = changeMode ? value >= 0 ? 'ms-gu-positive' : 'ms-gu-negative' : seriesIndex === 0 ? 'ms-gu-current' : 'ms-gu-prior';
+        const bar = el('span', null, { class: `ms-gu-bar ${kind}` });
+        const width = Math.min(100, Math.abs(value) / limit * (changeMode ? 50 : 100));
+        bar.style.width = `${width}%`;
+        bar.style.left = `${changeMode ? 50 - (value < 0 ? width : 0) : 0}%`;
+        track.append(bar);
+        if (value === 0) track.classList.add('ms-gu-track-zero');
+      }
+      row.append(track, val);
+      return row;
+    }
+    function paint() {
+      selection.textContent = ` ${pick.size}/${DISTRICTS.length}개`;
+      pickAll.setAttribute('aria-disabled', String(pick.size === DISTRICTS.length));
+      clear.setAttribute('aria-disabled', String(pick.size === 0));
+      const { period, band } = filters();
+      const key = indicator.input.value;
+      if (!pick.size) {
+        result.replaceChildren(info('그래프로 비교할 구를 하나 이상 선택하세요. 아래 표에서는 전체 25개 구를 볼 수 있습니다.'));
+        return;
+      }
+      const districts = DISTRICTS.filter(([code]) => pick.has(code)).map(([code, name]) => ({ name, ...getRow(getMetric(districtData.get(code), period, band), key) }));
+      const changeMode = key.endsWith('Pct');
+      const min = key === 'price' ? 10000 : key === 'deals' ? 1 : 0.1;
+      const max = Math.max(0, ...districts.flatMap(row => row.values.filter(valid).map(Math.abs)));
+      const limit = niceLimit(max, min);
+      const metricName = metricText(key);
+      const caption = el('p', `${PERIODS.find(([id]) => id === period)[1]} · ${BANDS.find(([id]) => id === band)[1]} · ${metricName}`, { class: 'ms-gu-caption' });
+      const legend = el('div', null, { class: 'ms-gu-legend' });
+      for (const [cls, text] of changeMode ? [['ms-gu-negative', '감소 (−)'], ['ms-gu-positive', '증가 (+)']] : [['ms-gu-current', '집계 기간'], ['ms-gu-prior', '비교 기간']]) {
+        const item = el('span');
+        item.append(el('i', null, { class: cls, 'aria-hidden': 'true' }), text);
+        legend.append(item);
+      }
+      const axis = el('div', null, { class: 'ms-gu-axis', 'aria-hidden': 'true' });
+      const zero = key === 'price' ? '0억' : key === 'deals' ? '0건' : '0%';
+      const labels = el('div', null, { class: 'ms-gu-axis-labels' });
+      for (const tick of changeMode ? [format(-limit, key), zero, format(limit, key)] : [zero, format(limit, key)]) labels.append(el('span', tick));
+      axis.append(el('span', ''), labels, el('span', ''));
+      const list = el('ul', null, { class: 'ms-gu-bars', 'aria-label': `${metricName} 구별 비교 값` });
+      for (const d of districts) {
+        const li = el('li', null, { class: 'ms-gu-row' });
+        const scores = el('div', null, { class: 'ms-gu-scores' });
+        d.values.forEach((value, i) => scores.append(rowBar(value, d.notes[i], key, limit, changeMode, i)));
+        li.append(el('strong', d.name, { class: 'ms-gu-name' }), scores);
+        list.append(li);
+      }
+      const childNodes = [caption, legend];
+      if (districts.some(d => d.values.some(valid))) childNodes.push(axis);
+      else childNodes.push(el('p', '선택한 구에 이 지표의 비교 가능한 수치가 없습니다.', { class: 'ms-note' }));
+      childNodes.push(list);
+      result.replaceChildren(...childNodes);
+    }
+    function reportSelection() {
+      paint();
+      status.textContent = `비교할 자치구 ${pick.size}개 선택`;
+    }
+    function setAll(on) {
+      pick.clear();
+      for (const [code, input] of optionInputs) {
+        if (on) pick.add(code);
+        input.checked = on;
+      }
+      reportSelection();
+    }
+    pickAll.addEventListener('click', () => { if (pick.size < DISTRICTS.length) setAll(true); });
+    clear.addEventListener('click', () => { if (pick.size) setAll(false); });
+    indicator.input.addEventListener('change', paint);
+    return { box, paint };
+  }
+
   function render(data, localFallback = false) {
     const city = el('div', null, { class: 'ms-block' });
     city.append(el('h3', '서울 전체'), metricTable(data, data.city, '서울 전체'));
@@ -327,7 +466,9 @@
     const sizeSelect = selectControl('ms-size', '비교 전용면적', bandControls(data, BANDS), 'all');
     summaryControls.append(periodSelect.group, sizeSelect.group);
     const summary = el('div');
-    comparison.append(summaryControls, summary);
+    const summaryRanges = el('div');
+    const districtPlot = districtChart(districtData, () => ({ period: periodSelect.input.value, band: sizeSelect.input.value }));
+    comparison.append(summaryControls, summaryRanges, districtPlot.box, summary);
     const detail = el('div', null, { class: 'ms-block', id: 'ms-detail' });
     const detailTitle = el('h3', '구별 상세', { id: 'ms-detail-title', tabindex: '-1' });
     const detailJump = el('a', '구별 상세 바로가기', { href: '#ms-detail-title', class: 'ms-detail-jump' });
@@ -382,7 +523,9 @@
         row.append(cell, deals, dealsChange, avg, avgChange);
         tbody.append(row);
       }
-      summary.replaceChildren(ranges, scrollable(wrap, label));
+      summaryRanges.replaceChildren(ranges);
+      summary.replaceChildren(scrollable(wrap, label));
+      districtPlot.paint();
     }
 
     function selectedName() { return DISTRICTS.find(([code]) => code === districtCode)[1]; }
