@@ -7,7 +7,7 @@
 
 ## 편집하는 파일
 - `index.html` — 현재 운영본(v5). CSS·JS가 모두 이 파일 안에 있습니다. `data/seoul/*.json`은 `#seoul` 섹션과 비교 단지 선택(`window.CMP`)이 읽습니다.
-- 비교 단지 선택(v5-B): `window.CMP` — `ids`, `items()`, `add(id)`, `remove(id)`, `set(ids)`, `has(id)`, `reset()`, `onChange(fn)`, `ready`(Promise), 문서 이벤트 `cmp:change`. 선택은 localStorage `house-cmp-v1`과 주소 `?c=id1,id2`에 저장됩니다(최대 6개, 최소 1개). `#recommend` `#evaluate` `#summary`가 선택을 따라 바뀝니다.
+- 비교 단지 선택(v5-B): `window.CMP` — `ids`, `items()`, `add(id)`, `remove(id)`, `set(ids)`, `has(id)`, `reset()`, `onChange(fn)`, `ready`(Promise), 문서 이벤트 `cmp:change`. 선택은 localStorage `house-cmp-v1`과 주소 `?c=id1,id2`에 저장됩니다(최대 6개, 최소 1개). `#recommend` `#evaluate` `#summary`가 선택을 따라 바뀝니다. v5-C부터 나머지 메뉴(`#price` ~ `#decision`)와 `#explore` 지도도 선택 단지 기준입니다. 지도는 단지 좌표로 그리는 SVG 개념 위치도(한강·뚝섬역·봉은사역 포함, 지도 타일 없음)이고, 기존 4개 단지의 수동 조사 내용은 기존 단지를 골랐을 때만 각 섹션의 '기존 4개 단지 조사'로 보입니다.
 - `scripts/seoul_score.mjs` — 후보 점수·필터 계산. **index.html의 `#seoul` 스크립트에 같은 코드가 들어 있으니 한쪽을 고치면 다른 쪽도 고칩니다.**
 - `scripts/update_data.mjs` — 매일 데이터 갱신 스크립트(GitHub Actions에서 실행)
 - `data/seoul/config.json` — 수집 범위·기준(면적대 중위가 9억~12억 `priceFloorManwon`·`priceCeilingManwon`, 300세대, 통근 목적지 등)
@@ -20,7 +20,7 @@
 | `scripts/` | 데이터 갱신·점수 계산 코드 |
 | `.github/workflows/` | 매일 자동 갱신 워크플로 |
 | `docs/` | 변경 기록(changelog), 디자인 근거, 데이터 요약 |
-| `archive/` | 이전 버전 (v0 원본 → v1 내용 수정 → v2 토스 스타일 디자인 → v4.2 `report_v4_2.html`) |
+| `archive/` | 이전 버전 (v0 원본 → v1 내용 수정 → v2 토스 스타일 디자인 → v4.2 `report_v4_2.html` → v5-B `report_v5_b.html`) |
 
 ## 자동 갱신
 | 무엇 | 언제 | 누가 | 결과 파일 |
@@ -57,6 +57,7 @@
 | v4 | 서울 후보 단지 섹션(매일 자동 갱신, 조건 필터, 자동 점수, TMAP 통근 확인) |
 | v4.1 | 예비자금을 쓸 수 있는 돈에 더하도록 자금 계산 변경 |
 | v4.2 | 상위·하위 2단 메뉴, '내 조건 추천' → '4개 단지 집중 비교', 서울 후보 단지 구 선택 |
+| v5-C | 나머지 메뉴·지도를 선택 단지 기준으로(자동 개념 위치도, 섹션별 자동 표, 기존 4개 단지 조사는 접어서). 이전 화면은 `archive/report_v5_b.html` |
 | v5 | 후보 DB 가격범위 9억~12억(면적대 중위가), 비교 단지 선택(서울 후보에서 최대 6개, `window.CMP`) · 메뉴 '선택 단지 집중 비교'. 이전 화면은 `archive/report_v4_2.html` |
 
 API 키와 인증 정보는 이 저장소에 넣지 않습니다.
