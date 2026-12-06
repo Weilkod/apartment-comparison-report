@@ -529,7 +529,7 @@ window.PREFS={get:copy,set,reset(){const changed=KEYS.filter(k=>!same(st[k],DEF[
 <div class="rc-row" role="group" aria-label="통근 상한"><span class="rc-label">통근</span><button type="button" class="filter" data-pf-opt="commuteMax" data-v="60">60분 이내</button><button type="button" class="filter" data-pf-opt="commuteMax" data-v="70">70분 이내</button><button type="button" class="filter" data-pf-opt="commuteMax" data-v="80">80분 이내</button></div>
 <div class="rc-row" role="group" aria-label="저층 거래"><span class="rc-label">저층</span><button type="button" class="filter" data-pf-opt="low" data-v="1">1~3층 포함</button><button type="button" class="filter" data-pf-opt="low" data-v="0">1~3층 제외</button></div>
 <div class="rc-row" role="group" aria-label="가격 기준"><span class="rc-label">가격 기준</span><button type="button" class="filter" data-pf-opt="basis" data-v="med">6개월 중위가</button><button type="button" class="filter" data-pf-opt="basis" data-v="recent">최근 실거래</button></div>
-<p class="small">통근 = 뚝섬역·봉은사역 중 먼 곳(TMAP 확인 단지는 실제값, 나머지는 추정). 1~3층·가격 기준은 평형별 집중 비교에 적용되고, 서울 후보 단지·자금계획 표는 6개월 중위가로 계산합니다.</p></div>
+<p class="small">통근 = 뚝섬역·봉은사역 중 먼 곳(네이버 평일 07:30 실측 → TMAP → 직선거리 추정 순, 추정은 회색). 1~3층·가격 기준은 비교표·평형별 집중 비교·서울 후보 단지·자금계획·갈아타기·점수에 모두 같이 적용됩니다.</p></div>
 <div class="pf-card" id="pfWeight"><h3><span class="pf-no">3</span>중요도</h3>
 <div class="rc-row" role="group" aria-label="중요도 프리셋"><span class="rc-label">프리셋</span><button type="button" class="filter" data-pf-preset="default">기본(맞벌이 육아)</button><button type="button" class="filter" data-pf-preset="commute">실거주 통근 중시</button><button type="button" class="filter" data-pf-preset="invest">투자·미래가치 중시</button></div>
 <div class="weights pf-w"><label>미래가치<input type="number" min="0" max="100" data-pf-w="0"></label><label>육아·학군<input type="number" min="0" max="100" data-pf-w="1"></label><label>가격·대출<input type="number" min="0" max="100" data-pf-w="2"></label><label>교통·통근<input type="number" min="0" max="100" data-pf-w="3"></label><label>생활·주차<input type="number" min="0" max="100" data-pf-w="4"></label></div>
@@ -562,7 +562,7 @@ window.PREFS={get:copy,set,reset(){const changed=KEYS.filter(k=>!same(st[k],DEF[
 <p class="small cmp-msg" id="cmpMsg" aria-live="polite"></p>
 <div class="cmp-results" id="cmpResults"><div class="rc-empty">후보 데이터를 불러오는 중입니다.</div></div></div></section>
 <section class="section" id="summary"><h2>핵심 결론</h2><div class="cmp-bar"></div><div id="ccBox" class="cc-box" aria-live="polite"></div><details class="cmp-memo" id="cmpMemo"><summary>기존 4개 단지 메모(2026-12-04 조사)</summary><div class="grid kpi"><div class="card"><span class="tag">가격 우선</span><span class="big">8.50억</span><span class="kpi-name"><i class="cx-dot cx-hyundai"></i>이문현대</span><small>전용 59.92㎡ · 2층</small></div><div class="card"><span class="tag">육아 우선</span><span class="big">10.35억</span><span class="kpi-name"><i class="cx-dot cx-ipark"></i>묵동아이파크</span><small>전용 84.94㎡</small></div><div class="card"><span class="tag">교통·미래가치</span><span class="big">9.90억</span><span class="kpi-name"><i class="cx-dot cx-hanshin"></i>중화한신</span><small>전용 84.69㎡ · 1층</small></div><div class="card"><span class="tag">균형형</span><span class="big">9.70억</span><span class="kpi-name"><i class="cx-dot cx-daewoo"></i>이문동대우(1차)</span><small>전용 84.89㎡ · 2층</small></div></div><div class="note"><b>현재 6억원으로는 이문현대 26평 저층 거래가 가장 현실적인 후보.</b> 전용 84㎡를 원하면 이문동대우(1차) 9.7억원(2층)이 가장 낮고, 일반 LTV 40%와 매수비용 4%를 반영하면 보유자금 6억원과 예비자금 0.3억원으로 약 0.09억원이 남아 빠듯하게 가능하다. 현대 34평급은 9.9억원으로 대우와 비교할 가치가 있다. GTX-B 직접 수혜 입지를 우선하면 중화한신, 어린 자녀의 통학·주차를 최우선하면 묵동아이파크가 강점이다.</div></details></section>
-<section class="section mx-sec" id="matrixSec"><h2>한눈에 비교 · 비교표</h2><div class="cmp-bar"></div><div id="matrix" class="mx-box" aria-live="polite"></div></section><section class="hero nv-map" id="nvMap"><div class="herotop"><h2>지도 · 선택 단지 위치와 카드</h2><p>선택 단지의 대략적 위치 · 가격은 9억~12억 범위 안 대표 면적대 6개월 중위가 · 핀이나 카드를 눌러 단지 선택</p></div><div class="filters"><button class="filter on" data-filter="all">전체 <span id="amAll">4</span>개</button><button class="filter" data-filter="59">전용 59㎡</button><button class="filter" data-filter="84">전용 84㎡</button><button class="filter" data-filter="large">대형 평형</button><button class="filter" id="projectToggle" aria-pressed="false">정비사업 지도 보기</button></div><div class="map-layout"><div class="map-panel"><svg class="map" id="autoMap" viewBox="0 0 720 510" role="group" aria-label="선택 단지 개념 위치도"></svg><div class="legend" id="amLegend"></div><div class="maphint" id="amHint">개념 위치도(대략적 위치, 축척·도로 아님)</div><details class="cmp-cur cmp-memo old-map keep-closed" id="oldMapWrap"><summary>기존 4개 단지 개념도(2026-12-04) · 정비사업 위치</summary><svg class="map" viewBox="0 0 720 510" role="img" aria-label="상봉 먹골 신이문 아파트 위치 개념도"><rect x="0" y="0" width="720" height="510" fill="#f9fafb"/><path d="M350 -10 Q290 100 332 195 T365 350 Q395 430 350 520" fill="none" stroke="#dcebfd" stroke-width="45"/><text x="372" y="185" fill="#6b7684" font-size="13" transform="rotate(70 372 185)">중랑천</text><path d="M550 25 L510 130 L510 300 L625 440" fill="none" stroke="#78872f" stroke-width="8"/><path d="M150 15 L170 170 L190 450" fill="none" stroke="#2856a4" stroke-width="8"/><path d="M25 436 L690 436" fill="none" stroke="#42a4ae" stroke-width="6" stroke-dasharray="13 5"/><g fill="white" stroke-width="4"><circle cx="510" cy="130" r="11" stroke="#78872f"/><circle cx="510" cy="300" r="11" stroke="#78872f"/><circle cx="625" cy="440" r="12" stroke="#78872f"/><circle cx="170" cy="170" r="11" stroke="#2856a4"/></g><g font-size="15" font-weight="700" fill="#333d4b"><text x="526" y="125">먹골역</text><text x="525" y="295">중화역</text><text x="622" y="475">상봉역</text><text x="26" y="195">신이문역</text></g><g stroke="#b0b8c1" stroke-dasharray="4 4" stroke-width="2"><path d="M510 130 L434 109"/><path d="M625 440 L538 391"/><path d="M170 170 L246 152"/><path d="M170 170 L239 235"/></g><g font-size="15" font-weight="800"><g class="map-pin cx-ipark" data-key="ipark" tabindex="0" role="button" aria-label="묵동아이파크 선택"><rect x="390" y="48" width="132" height="53" rx="11" fill="#f56d24"/><path d="M449 99l10 11 10-11" fill="#f56d24"/><text x="403" y="69" fill="white">묵동아이파크</text><text x="403" y="89" fill="white">10.35억</text></g><g class="map-pin cx-hanshin" data-key="hanshin" tabindex="0" role="button" aria-label="중화한신 선택"><rect x="438" y="347" width="134" height="53" rx="11" fill="#f56d24"/><path d="M499 398l10 11 10-11" fill="#f56d24"/><text x="449" y="369" fill="white">중화한신</text><text x="449" y="389" fill="white">9.90억</text></g><g class="map-pin cx-hyundai" data-key="hyundai" tabindex="0" role="button" aria-label="이문현대 선택"><rect x="190" y="224" width="132" height="53" rx="11" fill="#f56d24"/><path d="M246 222l10-11 10 11" fill="#f56d24"/><text x="202" y="246" fill="white">이문현대</text><text x="202" y="266" fill="white">9.90억</text></g><g class="map-pin cx-daewoo" data-key="daewoo" tabindex="0" role="button" aria-label="이문동대우 1차 선택"><rect x="196" y="99" width="143" height="53" rx="11" fill="#f56d24"/><path d="M246 150l10 11 10-11" fill="#f56d24"/><text x="207" y="121" fill="white">이문대우 1차</text><text x="207" y="141" fill="white">9.70억</text></g></g><g font-size="12" fill="#6b7684"><text x="20" y="24">↑ 북</text><text x="23" y="490">1호선</text><text x="120" y="490">7호선</text><text x="236" y="490">경의중앙·경춘선</text><text x="490" y="490">개념도 · 직선거리 기준</text></g><circle cx="13" cy="486" r="5" fill="#2856a4"/><circle cx="110" cy="486" r="5" fill="#78872f"/><circle cx="226" cy="486" r="5" fill="#42a4ae"/><g class="project-pin" data-project="moa" role="button" tabindex="0" aria-label="묵2동 모아타운"><circle cx="445" cy="165" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="445" y="170" fill="white" font-size="14" text-anchor="middle" font-weight="800">1</text></g><g class="project-pin" data-project="sinimun" role="button" tabindex="0" aria-label="신이문역세권 재개발"><circle cx="42" cy="76" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="42" y="81" fill="white" font-size="14" text-anchor="middle" font-weight="800">2</text></g><g class="project-pin" data-project="imun4" role="button" tabindex="0" aria-label="이문4구역"><circle cx="37" cy="308" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="37" y="313" fill="white" font-size="14" text-anchor="middle" font-weight="800">3</text></g><g class="project-pin" data-project="jung1" role="button" tabindex="0" aria-label="중화1구역 리버센"><circle cx="388" cy="252" r="16" fill="#028450" stroke="white" stroke-width="3"/><text x="388" y="257" fill="white" font-size="14" text-anchor="middle" font-weight="800">4</text></g><g class="project-pin" data-project="jung2" role="button" tabindex="0" aria-label="중화2구역"><circle cx="395" cy="311" r="16" fill="#ffc342" stroke="white" stroke-width="3"/><text x="395" y="316" fill="#191f28" font-size="14" text-anchor="middle" font-weight="800">5</text></g><g class="project-pin" data-project="sb7" role="button" tabindex="0" aria-label="상봉7구역"><circle cx="592" cy="372" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="592" y="377" fill="white" font-size="14" text-anchor="middle" font-weight="800">6</text></g><g class="project-pin" data-project="jungre" role="button" tabindex="0" aria-label="중화동 324번지 재건축"><circle cx="552" cy="204" r="16" fill="#ffc342" stroke="white" stroke-width="3"/><text x="552" y="209" fill="#191f28" font-size="14" text-anchor="middle" font-weight="800">7</text></g><g class="project-pin" data-project="gtx" role="button" tabindex="0"><circle cx="625" cy="440" r="19" fill="none" stroke="#1b64da" stroke-width="4" stroke-dasharray="4 3"/><text x="605" y="408" font-size="13" font-weight="800" fill="#1b64da">GTX-B</text></g></svg><div class="legend"><span><i class="dot dot-quad"></i>아파트</span><span><i class="dot" style="background:#333d4b"></i>정비사업</span><span><i class="dot" style="background:#028450"></i>완료</span><span><i class="dot" style="background:#ffc342"></i>일시중단</span><span><i class="dot" style="background:#1b64da"></i>GTX-B</span></div><div class="maphint" style="padding:0 0 4px">개념도 · 핀 위치 및 구역은 축척·실제 경계가 아닌 근사 배치입니다.</div></details></div><div class="listpane"><div class="listhead"><b id="resultCount">아파트 4개</b><select id="sortSelect" aria-label="정렬"><option value="default">추천순</option><option value="price">가격 낮은순</option><option value="distance">역거리 가까운순</option></select></div><div id="propertyList"></div><div class="selected-details" id="selectedDetails" aria-live="polite"></div></div></div></section><section class="section" id="recommend"><div class="rc-head"><h2>선택 단지 집중 비교 · 평형별 매수 가능 분류 <span class="tag b-blue" id="rcCount">4개</span></h2><span class="tag">실거래 기준</span></div><div class="cmp-bar"></div><p>맨 위 <a href="#cmpPick">비교할 단지 고르기</a>에서 담은 단지(기본: 중화한신 · 묵동아이파크 · 이문현대 · 이문동대우 1차, 최대 6개)를 면적대별로 나란히 놓고 집중 비교합니다. 서울 후보 DB의 <b>6개월 중위가 9억~12억 범위 안 면적대</b>마다 최근 실거래가 또는 중위가로 <b>① 바로 매수 가능 · ② 조금 부족 · ③ 예산 초과</b>를 나눕니다. 계산식은 아래 매수 평가·자금계획과 같고 입력값도 서로 연결돼 있습니다. 다른 단지는 위 검색이나 <a href="#seoul">서울 후보 단지</a>의 '비교 담기'로 넣습니다.</p><p class="small rc-disc">실거래 기준 후보이며 실제 매물이 아닙니다 · 대출은 비율 가정(DSR·스트레스 DSR·담보평가 미반영) · 부대비용은 매매가의 4% 일괄 가정 · 점수는 정성 점수입니다.</p>
+<section class="section mx-sec" id="matrixSec"><h2>한눈에 비교 · 비교표</h2><div class="cmp-bar"></div><div id="matrix" class="mx-box" aria-live="polite"></div></section><section class="hero nv-map" id="nvMap"><div class="herotop"><h2>지도 · 선택 단지 위치와 카드</h2><p>선택 단지의 대략적 위치 · 가격은 9억~12억 범위 안 대표 면적대 6개월 중위가 · 핀이나 카드를 눌러 단지 선택</p></div><div class="filters"><button class="filter on" data-filter="all">전체 <span id="amAll">4</span>개</button><button class="filter" data-filter="59">전용 59㎡</button><button class="filter" data-filter="84">전용 84㎡</button><button class="filter" data-filter="large">대형 평형</button><button class="filter" id="projectToggle" aria-pressed="false">정비사업 지도 보기</button></div><div class="map-layout"><div class="map-panel"><svg class="map" id="autoMap" viewBox="0 0 720 510" role="group" aria-label="선택 단지 개념 위치도"></svg><div class="legend" id="amLegend"></div><div class="pj-legend" id="pjLegend" hidden></div><div class="pj-info" id="pjInfo" hidden aria-live="polite"></div><div class="maphint" id="amHint">개념 위치도(대략적 위치, 축척·도로 아님)</div><details class="cmp-cur cmp-memo old-map keep-closed" id="oldMapWrap"><summary>기존 4개 단지 개념도(2026-12-04) · 정비사업 위치</summary><svg class="map" viewBox="0 0 720 510" role="img" aria-label="상봉 먹골 신이문 아파트 위치 개념도"><rect x="0" y="0" width="720" height="510" fill="#f9fafb"/><path d="M350 -10 Q290 100 332 195 T365 350 Q395 430 350 520" fill="none" stroke="#dcebfd" stroke-width="45"/><text x="372" y="185" fill="#6b7684" font-size="13" transform="rotate(70 372 185)">중랑천</text><path d="M550 25 L510 130 L510 300 L625 440" fill="none" stroke="#78872f" stroke-width="8"/><path d="M150 15 L170 170 L190 450" fill="none" stroke="#2856a4" stroke-width="8"/><path d="M25 436 L690 436" fill="none" stroke="#42a4ae" stroke-width="6" stroke-dasharray="13 5"/><g fill="white" stroke-width="4"><circle cx="510" cy="130" r="11" stroke="#78872f"/><circle cx="510" cy="300" r="11" stroke="#78872f"/><circle cx="625" cy="440" r="12" stroke="#78872f"/><circle cx="170" cy="170" r="11" stroke="#2856a4"/></g><g font-size="15" font-weight="700" fill="#333d4b"><text x="526" y="125">먹골역</text><text x="525" y="295">중화역</text><text x="622" y="475">상봉역</text><text x="26" y="195">신이문역</text></g><g stroke="#b0b8c1" stroke-dasharray="4 4" stroke-width="2"><path d="M510 130 L434 109"/><path d="M625 440 L538 391"/><path d="M170 170 L246 152"/><path d="M170 170 L239 235"/></g><g font-size="15" font-weight="800"><g class="map-pin cx-ipark" data-key="ipark" tabindex="0" role="button" aria-label="묵동아이파크 선택"><rect x="390" y="48" width="132" height="53" rx="11" fill="#f56d24"/><path d="M449 99l10 11 10-11" fill="#f56d24"/><text x="403" y="69" fill="white">묵동아이파크</text><text x="403" y="89" fill="white">10.35억</text></g><g class="map-pin cx-hanshin" data-key="hanshin" tabindex="0" role="button" aria-label="중화한신 선택"><rect x="438" y="347" width="134" height="53" rx="11" fill="#f56d24"/><path d="M499 398l10 11 10-11" fill="#f56d24"/><text x="449" y="369" fill="white">중화한신</text><text x="449" y="389" fill="white">9.90억</text></g><g class="map-pin cx-hyundai" data-key="hyundai" tabindex="0" role="button" aria-label="이문현대 선택"><rect x="190" y="224" width="132" height="53" rx="11" fill="#f56d24"/><path d="M246 222l10-11 10 11" fill="#f56d24"/><text x="202" y="246" fill="white">이문현대</text><text x="202" y="266" fill="white">9.90억</text></g><g class="map-pin cx-daewoo" data-key="daewoo" tabindex="0" role="button" aria-label="이문동대우 1차 선택"><rect x="196" y="99" width="143" height="53" rx="11" fill="#f56d24"/><path d="M246 150l10 11 10-11" fill="#f56d24"/><text x="207" y="121" fill="white">이문대우 1차</text><text x="207" y="141" fill="white">9.70억</text></g></g><g font-size="12" fill="#6b7684"><text x="20" y="24">↑ 북</text><text x="23" y="490">1호선</text><text x="120" y="490">7호선</text><text x="236" y="490">경의중앙·경춘선</text><text x="490" y="490">개념도 · 직선거리 기준</text></g><circle cx="13" cy="486" r="5" fill="#2856a4"/><circle cx="110" cy="486" r="5" fill="#78872f"/><circle cx="226" cy="486" r="5" fill="#42a4ae"/><g class="project-pin" data-project="moa" role="button" tabindex="0" aria-label="묵2동 모아타운"><circle cx="445" cy="165" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="445" y="170" fill="white" font-size="14" text-anchor="middle" font-weight="800">1</text></g><g class="project-pin" data-project="sinimun" role="button" tabindex="0" aria-label="신이문역세권 재개발"><circle cx="42" cy="76" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="42" y="81" fill="white" font-size="14" text-anchor="middle" font-weight="800">2</text></g><g class="project-pin" data-project="imun4" role="button" tabindex="0" aria-label="이문4구역"><circle cx="37" cy="308" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="37" y="313" fill="white" font-size="14" text-anchor="middle" font-weight="800">3</text></g><g class="project-pin" data-project="jung1" role="button" tabindex="0" aria-label="중화1구역 리버센"><circle cx="388" cy="252" r="16" fill="#028450" stroke="white" stroke-width="3"/><text x="388" y="257" fill="white" font-size="14" text-anchor="middle" font-weight="800">4</text></g><g class="project-pin" data-project="jung2" role="button" tabindex="0" aria-label="중화2구역"><circle cx="395" cy="311" r="16" fill="#ffc342" stroke="white" stroke-width="3"/><text x="395" y="316" fill="#191f28" font-size="14" text-anchor="middle" font-weight="800">5</text></g><g class="project-pin" data-project="sb7" role="button" tabindex="0" aria-label="상봉7구역"><circle cx="592" cy="372" r="16" fill="#333d4b" stroke="white" stroke-width="3"/><text x="592" y="377" fill="white" font-size="14" text-anchor="middle" font-weight="800">6</text></g><g class="project-pin" data-project="jungre" role="button" tabindex="0" aria-label="중화동 324번지 재건축"><circle cx="552" cy="204" r="16" fill="#ffc342" stroke="white" stroke-width="3"/><text x="552" y="209" fill="#191f28" font-size="14" text-anchor="middle" font-weight="800">7</text></g><g class="project-pin" data-project="gtx" role="button" tabindex="0"><circle cx="625" cy="440" r="19" fill="none" stroke="#1b64da" stroke-width="4" stroke-dasharray="4 3"/><text x="605" y="408" font-size="13" font-weight="800" fill="#1b64da">GTX-B</text></g></svg><div class="legend"><span><i class="dot dot-quad"></i>아파트</span><span><i class="dot" style="background:#333d4b"></i>정비사업</span><span><i class="dot" style="background:#028450"></i>완료</span><span><i class="dot" style="background:#ffc342"></i>일시중단</span><span><i class="dot" style="background:#1b64da"></i>GTX-B</span></div><div class="maphint" style="padding:0 0 4px">개념도 · 핀 위치 및 구역은 축척·실제 경계가 아닌 근사 배치입니다.</div></details></div><div class="listpane"><div class="listhead"><b id="resultCount">아파트 4개</b><select id="sortSelect" aria-label="정렬"><option value="default">추천순</option><option value="price">가격 낮은순</option><option value="distance">역거리 가까운순</option></select></div><div id="propertyList"></div><div class="selected-details" id="selectedDetails" aria-live="polite"></div></div></div></section><section class="section" id="recommend"><div class="rc-head"><h2>선택 단지 집중 비교 · 평형별 매수 가능 분류 <span class="tag b-blue" id="rcCount">4개</span></h2><span class="tag">실거래 기준</span></div><div class="cmp-bar"></div><p>맨 위 <a href="#cmpPick">비교할 단지 고르기</a>에서 담은 단지(기본: 중화한신 · 묵동아이파크 · 이문현대 · 이문동대우 1차, 최대 6개)를 면적대별로 나란히 놓고 집중 비교합니다. 서울 후보 DB의 <b>6개월 중위가 9억~12억 범위 안 면적대</b>마다 최근 실거래가 또는 중위가로 <b>① 바로 매수 가능 · ② 조금 부족 · ③ 예산 초과</b>를 나눕니다. 계산식은 아래 매수 평가·자금계획과 같고 입력값도 서로 연결돼 있습니다. 다른 단지는 위 검색이나 <a href="#seoul">서울 후보 단지</a>의 '비교 담기'로 넣습니다.</p><p class="small rc-disc">실거래 기준 후보이며 실제 매물이 아닙니다 · 대출은 비율 가정(DSR·스트레스 DSR·담보평가 미반영) · 부대비용은 매매가의 4% 일괄 가정 · 점수는 정성 점수입니다.</p>
 <div class="rc-panel" id="rcPick"><div class="rc-money"><label>보유자금 (억)<input id="rcCash" type="number" step="0.1" min="0" value="6"></label><label>대출비율 가정 (%)<input id="rcLtv" type="number" step="1" min="0" max="90" value="40"></label><label>금리 가정 (%)<input id="rcRate" type="number" step="0.1" min="0" value="4.3"></label><label>예비자금 (억)<input id="rcReserve" type="number" step="0.1" min="0" value="0.3"></label></div>
 <div class="rc-row" role="group" aria-label="가중치 프리셋"><span class="rc-label">가중치</span><button type="button" class="filter" data-rc-preset="base" aria-pressed="false">기본(맞벌이 육아)</button><button type="button" class="filter" data-rc-preset="commute" aria-pressed="false">실거주 통근 중시</button><button type="button" class="filter" data-rc-preset="invest" aria-pressed="false">투자·미래가치 중시</button><span class="small" id="rcPresetNote"></span></div>
 <details class="rc-weights"><summary>가중치 직접 조정 <span class="small" id="rcWeightSum"></span></summary><div class="weights"><label>미래가치<input type="number" min="0" max="100" value="30" data-rcw></label><label>육아·학군<input type="number" min="0" max="100" value="25" data-rcw></label><label>가격·대출<input type="number" min="0" max="100" value="20" data-rcw></label><label>교통·통근<input type="number" min="0" max="100" value="15" data-rcw></label><label>생활·주차<input type="number" min="0" max="100" value="10" data-rcw></label></div><p class="small">매수 평가 섹션의 가중치와 같은 값입니다. 합계가 100이 아니어도 100점 환산.</p></details>
@@ -575,12 +575,12 @@ window.PREFS={get:copy,set,reset(){const changed=KEYS.filter(k=>!same(st[k],DEF[
 <div id="rcGroups"></div>
 <div class="rc-mine" id="rcMine"><h3>내가 본 매물 추가</h3><p class="small">호가는 직접 확인한 값. 실거래·호가는 다를 수 있음. 이 브라우저에만 저장되며 외부 수집·자동 조회는 하지 않습니다.</p><form class="rc-form" id="rcForm" novalidate><label>단지<select id="rcMCx"></select></label><label>평형 (평)<input id="rcMPy" type="text" placeholder="예: 32"></label><label>전용 (㎡)<input id="rcMArea" type="number" step="0.01" min="0" placeholder="예: 84.94"></label><label>층<input id="rcMFloor" type="number" step="1" min="1" placeholder="예: 10"></label><label>호가 (억)<input id="rcMPrice" type="number" step="0.01" min="0" placeholder="예: 9.8"></label><label>확인일<input id="rcMDate" type="date"></label><label class="span2">메모<input id="rcMMemo" type="text" maxlength="60" placeholder="예: 남향, 수리 필요"></label><button type="submit" class="rc-btn">매물 추가</button></form><p class="small rc-msg" id="rcMsg" aria-live="polite"></p><div id="rcMineList"></div></div></section>
 
-<section class="section" id="price"><h2>실거래·거래량·추세 · 평형별 실거래가</h2><div class="cmp-bar"></div><div id="cmpPrice" class="am-gen"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사(2026-12-04 조회 · 고정 자료)<span class="cur-n"></span></summary><p class="small">공급평형을 기준으로 표시하고 전용면적을 병기. 24평형에 가까운 전용 59㎡, 32~35평형에 해당하는 전용 84㎡, 더 큰 평형까지 포함했다. 사이트마다 평형 표기와 반올림이 달라 실제 계약 시 면적 확인 필요.</p><h3 style="margin-top:22px">비교 가능한 거래 · 84㎡급(전용 80~90㎡) / 59㎡급(55~62㎡)</h3><p class="small">국토교통부 실거래 API 집계 · 2026.12.04 조회 · 6개월=2026.06.04 이후 계약, 최근 3개월=2026.09.04 이후, 12개월=2025.12.04 이후 · 해제 거래 제외 · 금액은 억 단위 소수 둘째 자리 반올림</p><div class="scroll"><table class="tbl t-cmp"><thead><tr><th>단지</th><th>면적대</th><th>6개월 중위가(건수)</th><th>최신 거래(계약일·층·금액)</th><th>12개월 건수</th><th>최근 3개월 건수</th><th>전세 6개월 중위(건수)</th><th>전세가율</th><th>84㎡ 상대비율</th></tr></thead><tbody><tr><td>중화한신</td><td>84㎡급</td><td><b>9.95억</b> (10건)</td><td>2026.09.12 · 1층 · 9.90억</td><td>25</td><td>1</td><td>5.30억 (7건)</td><td>53.3%</td><td>96.1</td></tr><tr><td>묵동아이파크</td><td>84㎡급</td><td><b>10.35억</b> (3건)</td><td>2026.09.08 · 12층 · 10.35억</td><td>10</td><td>1</td><td>5.80억 (3건)</td><td>56%</td><td>100</td></tr><tr><td>이문현대</td><td>84㎡급</td><td><b>9.90억</b> (1건)</td><td>2026.06.27 · 25층 · 9.90억</td><td>9</td><td>0</td><td>5.11억 (2건)</td><td><span class="tag warn">표본 부족</span></td><td>95.7</td></tr><tr><td>이문동대우 1차</td><td>84㎡급</td><td><b>9.70억</b> (3건)</td><td>2026.08.12 · 2층 · 9.70억</td><td>10</td><td>0</td><td>5.25억 (7건)</td><td>54.1%</td><td>93.7</td></tr><tr><td>중화한신</td><td>59㎡급</td><td><b>8.85억</b> (15건)</td><td>2026.11.09 · 16층 · 10.00억</td><td>47</td><td>2</td><td>4.60억 (19건)</td><td>52%</td><td>-</td></tr><tr><td>묵동아이파크</td><td>59㎡급</td><td>12개월 거래 없음</td><td>-</td><td>0</td><td>0</td><td>- (0건)</td><td><span class="tag warn">표본 부족</span></td><td>-</td></tr><tr><td>이문현대</td><td>59㎡급</td><td><b>9.14억</b> (4건)</td><td>2026.10.31 · 2층 · 8.50억</td><td>8</td><td>1</td><td>4.35억 (6건)</td><td>47.6%</td><td>-</td></tr><tr><td>이문동대우 1차</td><td>59㎡급</td><td>12개월 거래 없음</td><td>-</td><td>0</td><td>0</td><td>- (0건)</td><td><span class="tag warn">표본 부족</span></td><td>-</td></tr></tbody></table></div><p class="small">* 84㎡ 상대비율 = 단지별 6개월 중위가 ÷ 최고 단지(묵동아이파크 10.35억) × 100. 전세는 월세 0원 계약만 집계했고 신규·갱신 구분은 불가. 전세 또는 매매 6개월 표본이 3건 미만이면 전세가율을 '표본 부족'으로 표시(이문현대 84㎡: 전세 2건·매매 1건). 이문현대 59㎡ 중위 9억 1,350만원은 9.14억으로 표시. <b>최근 1~2개월(2026.10~12) 거래는 신고기한(계약 후 30일)과 공개 지연으로 아직 미완성</b>이라 3개월·6개월 건수는 늘어날 수 있다. 84㎡ 6개월 표본이 아이파크 3건·이문현대 1건·대우 3건으로 작아 중위가의 대표성이 낮다.</p><h3 style="margin-top:22px">평형별 최근 확인 거래 (참고 · 평형별 1건)</h3><div class="scroll"><table class="tbl t-rows"><thead><tr><th>단지</th><th>공급 평형</th><th>전용 ㎡</th><th>최근 확인 매매</th><th>계약일 / 층</th><th>공급평당가(약)</th></tr></thead><tbody id="priceRows"></tbody></table></div><p class="small">* 평당가 = 최근 매매가 ÷ 표기 공급평수. 공급 평형은 대표 타입의 통상 표기이며 정밀 공급면적 환산이 아니다. 해제 거래는 제외 가능한 자료를 우선 사용. 오래된 거래는 현재 매수 가능 가격이 아님.</p><h3 style="margin-top:22px">전용 84㎡급 가격 비교 (6개월 중위가 · 건수·거래 층 병기)</h3><div id="bars"></div><div class="note">6개월 중위가 기준 전용 84㎡급 최저 이문동대우(1차) 9.70억과 최고 묵동아이파크 10.35억의 차이는 <b>6,500만원</b>(표본 각 3건). 이문현대는 59㎡ 최근 거래가 8.5억이지만 이전 14층 거래는 9.67억이므로 저층 가격을 일반 시세로 해석하지 말 것. 한신 32평 고층 거래는 10.95억원도 확인되므로 한신 33평 1층의 9.9억원을 일반적인 중고층 시세로 보면 안 된다.</div><h3>최근 확인된 KB 일반가와 매물평균가 <span class="tag b-grey">참고</span></h3><div class="scroll"><table class="tbl t-kb"><tr><th>전용 84㎡급</th><th>KB 일반가</th><th>매물평균가</th><th>자료 기준</th></tr><tr><td>중화한신</td><td><span class="tag b-grey">미확인</span></td><td><span class="tag b-grey">미확인</span></td><td>리치고 32평 매물 범위 10~12.5억 (별도 출처)</td></tr><tr><td>묵동아이파크</td><td>10.00억</td><td>11.33억</td><td>26.11.20 KB 시세</td></tr><tr><td>이문현대</td><td>전용 84㎡ 미확인</td><td><span class="tag b-grey">미확인</span></td><td>59㎡ KB 일반가 9.30억 / 매물평균 9.85억 (26.11.13)</td></tr><tr><td>이문동대우(1차)</td><td>10.00억</td><td>11.20억</td><td>26.10.23 KB 시세</td></tr></table></div><p class="small">KB 시세·매물평균(호가)은 국토부 실거래 집계와 별개 자료로, 위 실거래 표와 직접 비교하지 말 것. 이 표는 기존 출처·기준일 그대로 유지했다(2026.12.04 갱신 때 재조회하지 않음). 매물평균은 체결가가 아니며, 매물 집계 시점과 타입 구성이 다를 수 있다. 실제 매수 협상가·담보 평가액은 은행과 중개사에서 확인.</p></details><div id="history" class="nv-merged"><h3 class="nv-h3">거래량·추세</h3><details class="nv-fold"><summary>단지별 6개월 거래 수 · 범위 밖 평형 포함 중위가 · 가장 최근 거래</summary><div id="cmpHistory" class="am-gen"></div></details><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사 · 반기 추세·주변 신축(2026-11 조회)<span class="cur-n"></span></summary><p>전용 84㎡ 반기 중간값(등기거래 기반, 리치고 2026.11 조회). 현대의 2026년 하반기 자료는 없어 연결하지 않았습니다. 한신은 동일 집계 미확인으로 제외했습니다.</p><svg id="historyChart" class="history-chart" viewBox="0 0 640 310" role="img" aria-label="2024년부터 2026년까지 전용 84㎡ 반기 중간값"></svg><div class="chart-legend"><span><i style="background:#ed6700"></i>묵동아이파크</span><span><i style="background:#a234c7"></i>이문대우</span><span><i style="background:#109595"></i>이문현대</span></div><p class="small">출처 <a href="https://m.richgo.ai/realty/danji/a9ZYMRt?priceType=meme&pyeongType=32">리치고 반기 비교</a>. 10년 전체 동등 집계는 미확보(임의 가격 생성하지 않음). <a href="https://rt.molit.go.kr/">국토부 실거래가</a>에서 연도별 원자료 조회 가능. 참고: 아이파크 84㎡ 2021.11.20 9.62억, 2023.03.06 7.30억(<a href="https://www.ayo.pe.kr/apt/detail/14225">거래 이력</a>), 한신 84.03㎡ 2016.08 4.10억(<a href="https://www.aptbong.com/apt/110000000/112600000/112601030?page=2&year=2016">거래 이력</a>).</p><div class="scroll"><table class="tbl t-new"><tr><th>신축 비교 단지</th><th>전용 84㎡ 실거래</th><th>현재 호가 참고</th><th>주의</th></tr><tr><td>래미안라그란데</td><td>13.90억 (2025.10.11)</td><td>18.20억 최저 등록 호가(2026.11.25)</td><td>실거래와 호가 차이 큼</td></tr><tr><td>리버센SK뷰롯데캐슬</td><td>84㎡ 확인 거래 없음(조회 자료)</td><td><span class="tag b-grey">미확인</span></td><td>13억은 100㎡ 거래로 직접 비교 불가</td></tr></table></div><p class="small">출처 <a href="https://theibtime.com/apt/c/2278">라그란데 실거래</a> · <a href="https://realfifty.lantertainer.com/apt/163360">라그란데 호가</a> · <a href="https://realestateticker.kr/kr/apt/TFqQw-SzTj?a=39">리버센 면적별 확인</a>. 신축 가격의 상승을 보장하지 않음.</p></details></div></section>
+<section class="section" id="price"><h2>실거래·거래량·추세 · 평형별 실거래가</h2><div class="cmp-bar"></div><div id="cmpPrice" class="am-gen"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사(2026-12-04 조회 · 고정 자료)<span class="cur-n"></span></summary><p class="small">공급평형을 기준으로 표시하고 전용면적을 병기. 24평형에 가까운 전용 59㎡, 32~35평형에 해당하는 전용 84㎡, 더 큰 평형까지 포함했다. 사이트마다 평형 표기와 반올림이 달라 실제 계약 시 면적 확인 필요.</p><h3 style="margin-top:22px">비교 가능한 거래 · 84㎡급(전용 80~90㎡) / 59㎡급(55~62㎡)</h3><p class="small">국토교통부 실거래 API 집계 · 2026.12.04 조회 · 6개월=2026.06.04 이후 계약, 최근 3개월=2026.09.04 이후, 12개월=2025.12.04 이후 · 해제 거래 제외 · 금액은 억 단위 소수 둘째 자리 반올림</p><div class="scroll"><table class="tbl t-cmp"><thead><tr><th>단지</th><th>면적대</th><th>6개월 중위가(건수)</th><th>최신 거래(계약일·층·금액)</th><th>12개월 건수</th><th>최근 3개월 건수</th><th>전세 6개월 중위(건수)</th><th>전세가율</th><th>84㎡ 상대비율</th></tr></thead><tbody><tr><td>중화한신</td><td>84㎡급</td><td><b>9.95억</b> (10건)</td><td>2026.09.12 · 1층 · 9.90억</td><td>25</td><td>1</td><td>5.30억 (7건)</td><td>53.3%</td><td>96.1</td></tr><tr><td>묵동아이파크</td><td>84㎡급</td><td><b>10.35억</b> (3건)</td><td>2026.09.08 · 12층 · 10.35억</td><td>10</td><td>1</td><td>5.80억 (3건)</td><td>56%</td><td>100</td></tr><tr><td>이문현대</td><td>84㎡급</td><td><b>9.90억</b> (1건)</td><td>2026.06.27 · 25층 · 9.90억</td><td>9</td><td>0</td><td>5.11억 (2건)</td><td><span class="tag warn">표본 부족</span></td><td>95.7</td></tr><tr><td>이문동대우 1차</td><td>84㎡급</td><td><b>9.70억</b> (3건)</td><td>2026.08.12 · 2층 · 9.70억</td><td>10</td><td>0</td><td>5.25억 (7건)</td><td>54.1%</td><td>93.7</td></tr><tr><td>중화한신</td><td>59㎡급</td><td><b>8.85억</b> (15건)</td><td>2026.11.09 · 16층 · 10.00억</td><td>47</td><td>2</td><td>4.60억 (19건)</td><td>52%</td><td>-</td></tr><tr><td>묵동아이파크</td><td>59㎡급</td><td>12개월 거래 없음</td><td>-</td><td>0</td><td>0</td><td>- (0건)</td><td><span class="tag warn">표본 부족</span></td><td>-</td></tr><tr><td>이문현대</td><td>59㎡급</td><td><b>9.14억</b> (4건)</td><td>2026.10.31 · 2층 · 8.50억</td><td>8</td><td>1</td><td>4.35억 (6건)</td><td>47.6%</td><td>-</td></tr><tr><td>이문동대우 1차</td><td>59㎡급</td><td>12개월 거래 없음</td><td>-</td><td>0</td><td>0</td><td>- (0건)</td><td><span class="tag warn">표본 부족</span></td><td>-</td></tr></tbody></table></div><p class="small">* 84㎡ 상대비율 = 단지별 6개월 중위가 ÷ 최고 단지(묵동아이파크 10.35억) × 100. 전세는 월세 0원 계약만 집계했고 신규·갱신 구분은 불가. 전세 또는 매매 6개월 표본이 3건 미만이면 전세가율을 '표본 부족'으로 표시(이문현대 84㎡: 전세 2건·매매 1건). 이문현대 59㎡ 중위 9억 1,350만원은 9.14억으로 표시. <b>최근 1~2개월(2026.10~12) 거래는 신고기한(계약 후 30일)과 공개 지연으로 아직 미완성</b>이라 3개월·6개월 건수는 늘어날 수 있다. 84㎡ 6개월 표본이 아이파크 3건·이문현대 1건·대우 3건으로 작아 중위가의 대표성이 낮다.</p><h3 style="margin-top:22px">평형별 최근 확인 거래 (참고 · 평형별 1건)</h3><div class="scroll"><table class="tbl t-rows"><thead><tr><th>단지</th><th>공급 평형</th><th>전용 ㎡</th><th>최근 확인 매매</th><th>계약일 / 층</th><th>공급평당가(약)</th></tr></thead><tbody id="priceRows"></tbody></table></div><p class="small">* 평당가 = 최근 매매가 ÷ 표기 공급평수. 공급 평형은 대표 타입의 통상 표기이며 정밀 공급면적 환산이 아니다. 해제 거래는 제외 가능한 자료를 우선 사용. 오래된 거래는 현재 매수 가능 가격이 아님.</p><h3 style="margin-top:22px">전용 84㎡급 가격 비교 (6개월 중위가 · 건수·거래 층 병기)</h3><div id="bars"></div><div class="note">6개월 중위가 기준 전용 84㎡급 최저 이문동대우(1차) 9.70억과 최고 묵동아이파크 10.35억의 차이는 <b>6,500만원</b>(표본 각 3건). 이문현대는 59㎡ 최근 거래가 8.5억이지만 이전 14층 거래는 9.67억이므로 저층 가격을 일반 시세로 해석하지 말 것. 한신 32평 고층 거래는 10.95억원도 확인되므로 한신 33평 1층의 9.9억원을 일반적인 중고층 시세로 보면 안 된다.</div><h3>최근 확인된 KB 일반가와 매물평균가 <span class="tag b-grey">참고</span></h3><div class="scroll"><table class="tbl t-kb"><tr><th>전용 84㎡급</th><th>KB 일반가</th><th>매물평균가</th><th>자료 기준</th></tr><tr><td>중화한신</td><td><span class="tag b-grey">미확인</span></td><td><span class="tag b-grey">미확인</span></td><td>리치고 32평 매물 범위 10~12.5억 (별도 출처)</td></tr><tr><td>묵동아이파크</td><td>10.00억</td><td>11.33억</td><td>26.11.20 KB 시세</td></tr><tr><td>이문현대</td><td>전용 84㎡ 미확인</td><td><span class="tag b-grey">미확인</span></td><td>59㎡ KB 일반가 9.30억 / 매물평균 9.85억 (26.11.13)</td></tr><tr><td>이문동대우(1차)</td><td>10.00억</td><td>11.20억</td><td>26.10.23 KB 시세</td></tr></table></div><p class="small">KB 시세·매물평균(호가)은 국토부 실거래 집계와 별개 자료로, 위 실거래 표와 직접 비교하지 말 것. 이 표는 기존 출처·기준일 그대로 유지했다(2026.12.04 갱신 때 재조회하지 않음). 매물평균은 체결가가 아니며, 매물 집계 시점과 타입 구성이 다를 수 있다. 실제 매수 협상가·담보 평가액은 은행과 중개사에서 확인.</p></details><div id="trendChart" class="tr-box" aria-live="polite"></div><div id="history" class="nv-merged"><h3 class="nv-h3">거래량·추세</h3><details class="nv-fold"><summary>단지별 6개월 거래 수 · 범위 밖 평형 포함 중위가 · 가장 최근 거래</summary><div id="cmpHistory" class="am-gen"></div></details><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사 · 반기 추세·주변 신축(2026-11 조회)<span class="cur-n"></span></summary><p>전용 84㎡ 반기 중간값(등기거래 기반, 리치고 2026.11 조회). 현대의 2026년 하반기 자료는 없어 연결하지 않았습니다. 한신은 동일 집계 미확인으로 제외했습니다.</p><svg id="historyChart" class="history-chart" viewBox="0 0 640 310" role="img" aria-label="2024년부터 2026년까지 전용 84㎡ 반기 중간값"></svg><div class="chart-legend"><span><i style="background:#ed6700"></i>묵동아이파크</span><span><i style="background:#a234c7"></i>이문대우</span><span><i style="background:#109595"></i>이문현대</span></div><p class="small">출처 <a href="https://m.richgo.ai/realty/danji/a9ZYMRt?priceType=meme&pyeongType=32">리치고 반기 비교</a>. 10년 전체 동등 집계는 미확보(임의 가격 생성하지 않음). <a href="https://rt.molit.go.kr/">국토부 실거래가</a>에서 연도별 원자료 조회 가능. 참고: 아이파크 84㎡ 2021.11.20 9.62억, 2023.03.06 7.30억(<a href="https://www.ayo.pe.kr/apt/detail/14225">거래 이력</a>), 한신 84.03㎡ 2016.08 4.10억(<a href="https://www.aptbong.com/apt/110000000/112600000/112601030?page=2&year=2016">거래 이력</a>).</p><div class="scroll"><table class="tbl t-new"><tr><th>신축 비교 단지</th><th>전용 84㎡ 실거래</th><th>현재 호가 참고</th><th>주의</th></tr><tr><td>래미안라그란데</td><td>13.90억 (2025.10.11)</td><td>18.20억 최저 등록 호가(2026.11.25)</td><td>실거래와 호가 차이 큼</td></tr><tr><td>리버센SK뷰롯데캐슬</td><td>84㎡ 확인 거래 없음(조회 자료)</td><td><span class="tag b-grey">미확인</span></td><td>13억은 100㎡ 거래로 직접 비교 불가</td></tr></table></div><p class="small">출처 <a href="https://theibtime.com/apt/c/2278">라그란데 실거래</a> · <a href="https://realfifty.lantertainer.com/apt/163360">라그란데 호가</a> · <a href="https://realestateticker.kr/kr/apt/TFqQw-SzTj?a=39">리버센 면적별 확인</a>. 신축 가격의 상승을 보장하지 않음.</p></details></div></section>
 <section class="section" id="money"><h2>자금·월 부담 · 자기자금 <span class="nv-cash">6억원</span> 매수 시뮬레이션</h2><div class="cmp-bar"></div><p>기존 주택 매도 이력이 있어 생애최초 혜택은 가정하지 않았다. 규제지역 일반 무주택자 LTV 40% 적용을 기본으로, 담보평가·DSR 및 은행 심사에 따라 한도는 더 낮아질 수 있다. 전세보증금 등 회수 가능한 자산 전액이 잔금일에 현금화된다는 가정.</p><div class="grid"><div><label>보유자금 (억)<input id="cash" type="number" value="6" step="0.1" min="0"></label></div><div><label>대출비율 가정 (%)<input id="ltv" type="number" value="40" step="1" min="0" max="90"></label></div><div><label>금리 가정 (%)<input id="rate" type="number" value="4.3" step="0.1" min="0"></label></div><div><label>예비자금 (억)<input id="reserve" type="number" value="0.3" step="0.1" min="0"></label></div></div><p class="small">30년 원리금 균등상환 가정 · 매수 부대비용 총 매매가의 4% 일괄 예산(취득세·중개·등기·이사 등 실제 세액 아님). 수리비 별도 발생 가능. 대출 상한 예시 6억(15억 이하), 대출비율 입력값은 규제 예외를 의미하지 않음.</p><div class="note" id="budget"></div><p class="small" id="cmpMoneyNote"></p><div class="scroll"><table class="tbl t-fin"><thead><tr><th>단지/면적대</th><th>매매가(6개월 중위)</th><th>대출 가정</th><th>필요 자기자금¹</th><th>부족/잔여</th><th>월 원리금</th></tr></thead><tbody id="financeRows"></tbody></table></div><p class="small">¹ 매매가−대출+부대비용. 부족/잔여 = 보유자금 + 예비자금 − 필요 자기자금(예비자금은 쓸 수 있는 돈에 더함). 원리금은 가정금리와 기간으로 계산한 값이며 실제 DSR과 다르다. 수도권 스트레스 DSR은 가산금리 3% 이상을 적용할 수 있어 실제 대출 심사 한도는 축소 가능. 실제 담보가치가 계약가 아래이면 필요 현금은 증가한다.</p><div class="note"><b>권장 자금 전략:</b> 보유자금 6억원과 예비자금 0.3억원을 모두 쓰면 약 9.84억원이 상한(대출 40%·부대비용 4% 가정). 여유 현금을 남기려면 그보다 낮은 가격을 협상 목표로 설정. 실제 호가가 최근 거래보다 높으면 무리한 신용대출보다 추가 저축과 현금 확보가 우선. 부부 소득, 휴직·복직, 기타대출, 전세 만기, 실제 가용현금 확인 후 은행 DSR 사전 상담 필수. 토지거래허가·실거주 요건도 계약 전 관할 구청 확인.</div></section>
 <section class="section" id="map"><h2>역·통근 · 위치와 역세권</h2><div class="cmp-bar"></div><div id="cmpStation" class="am-gen"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사 · 역 도보 안내·TMAP 경로(2026-12-04)<span class="cur-n"></span></summary><p class="small">방향과 인접 관계를 보여주는 개념 위치도 (축척·실제 도로 경로 아님). 각 단지의 상세지도 링크로 실제 위치와 도보 길찾기 확인.</p><p><a href="#explore">상단의 지도에서 단지·정비사업 확인하기</a></p><div class="scroll"><table class="tbl t-st"><tr><th>단지</th><th>주요 역</th><th>직선 거리</th><th>도보 안내</th><th>실제 지도</th></tr><tr><td>중화한신</td><td>상봉역 7·경의중앙·경춘선</td><td>약 360m</td><td>5~6분</td><td><a href="https://map.naver.com/p/search/중화한신아파트" target="_blank">지도 열기 ↗</a></td></tr><tr><td>묵동아이파크</td><td>먹골역 7호선</td><td>약 362m</td><td>6~10분</td><td><a href="https://map.naver.com/p/search/묵동아이파크아파트" target="_blank">지도 열기 ↗</a></td></tr><tr><td>이문현대</td><td>신이문역 1호선 / 중화역 7호선 보조</td><td>약 251m</td><td>4~5분 / 중화역 약 14분</td><td><a href="https://map.naver.com/p/search/이문현대아파트" target="_blank">지도 열기 ↗</a></td></tr><tr><td>이문동대우(1차)</td><td>신이문역 1호선</td><td>약 257m</td><td>약 4분</td><td><a href="https://map.naver.com/p/search/이문동대우아파트" target="_blank">지도 열기 ↗</a></td></tr></table></div><p class="small">직선거리는 단지 중심·역 위치에 따라 수십 m 차이. 도보 분은 지도·부동산 서비스 표시값이라 동·출입구·횡단보도에 따라 달라진다.</p><h3 style="margin-top:22px">대중교통 예상 경로 (TMAP)</h3><p class="small">출발점: 카카오 로컬의 단지 대표 좌표(실제 동·출입구와 다를 수 있음) · 도착: 카카오 역 좌표 · 조회: 2026.12.04(금) 낮 12시 54분경, 출발시각 미지정 · <b>출퇴근 혼잡·배차 대기 미반영</b> · TMAP 추천 3개 경로 중 최단과 대안 표시</p><div class="scroll"><table class="tbl t-tmap"><thead><tr><th>단지</th><th>목적지</th><th>최단 소요</th><th>환승 / 도보</th><th>최단 경로 노선 요약</th><th>출퇴근 시간 대안(같은 조회 결과)</th></tr></thead><tbody><tr><td>중화한신</td><td>뚝섬역(2호선)</td><td><b>25분</b></td><td>1회 / 10분</td><td>경의중앙선(급행) 상봉→왕십리 > 2호선 왕십리→뚝섬</td><td>최단 경로 이용 가능</td></tr><tr><td>중화한신</td><td>봉은사역(9호선)</td><td>46분 <span class="tag warn b-red">시간대 제한</span></td><td>0회 / 7분</td><td>간선 8146 국민은행중화동지점→봉은사.삼성1파출소앞</td><td><b>46분</b> · 환승 1 · 도보 24분: 7호선 상봉→강남구청 > 9호선(급행) 선정릉→봉은사<br>47분 · 환승 2 · 도보 20분: 7호선 상봉→건대입구 > 2호선 →종합운동장 > 9호선 →봉은사</td></tr><tr><td>묵동아이파크</td><td>뚝섬역(2호선)</td><td>42분 <span class="tag warn b-red">시간대 제한</span></td><td>1회 / 12분</td><td>간선 8146 먹골역5번출구→성수사거리.성수초등학교 > 지선 2016 →뚝섬역2번출구</td><td><b>52분</b> · 환승 1 · 도보 25분: 7호선 먹골→강남구청 > 수인분당선 강남구청→서울숲<br>56분 · 환승 1 · 도보 34분: 6호선 석계→신당 > 2호선 신당→뚝섬</td></tr><tr><td>묵동아이파크</td><td>봉은사역(9호선)</td><td>53분 <span class="tag warn b-red">시간대 제한</span></td><td>0회 / 11분</td><td>간선 8146 먹골역5번출구→봉은사.삼성1파출소앞</td><td><b>54분</b> · 환승 2 · 도보 23분: 7호선 먹골→건대입구 > 2호선 →종합운동장 > 9호선 →봉은사<br>54분 · 환승 1 · 도보 28분: 7호선 먹골→강남구청 > 9호선(급행) 선정릉→봉은사</td></tr><tr><td>이문현대</td><td>뚝섬역(2호선)</td><td><b>31분</b></td><td>2회 / 16분</td><td>1호선 신이문→회기 > 경의중앙선(급행) 회기→왕십리 > 2호선 왕십리→뚝섬</td><td>최단 경로 이용 가능</td></tr><tr><td>이문현대</td><td>봉은사역(9호선)</td><td>50분 <span class="tag warn b-red">시간대 제한</span></td><td>1회 / 7분</td><td>간선 273 이문동현대아파트→중화역3번출구 > 간선 8146 중화역→봉은사.삼성1파출소앞</td><td><b>51분</b> · 환승 3 · 도보 27분: 1호선 신이문→회기 > 경의중앙선(급행) →왕십리 > 수인분당선 →선릉 > 2호선 선릉→삼성<br>56분 · 환승 3 · 도보 30분: 1호선 신이문→회기 > 경의중앙선(급행) →왕십리 > 수인분당선 →선정릉 > 9호선 언주→봉은사</td></tr><tr><td>이문동대우 1차</td><td>뚝섬역(2호선)</td><td><b>33분</b></td><td>2회 / 19분</td><td>1호선 신이문→회기 > 경의중앙선(급행) 회기→왕십리 > 2호선 왕십리→뚝섬</td><td>최단 경로 이용 가능</td></tr><tr><td>이문동대우 1차</td><td>봉은사역(9호선)</td><td>53분 <span class="tag warn b-red">시간대 제한</span></td><td>1회 / 9분</td><td>간선 273 이문동현대아파트→중화역3번출구 > 간선 8146 중화역→봉은사.삼성1파출소앞</td><td><b>53분</b> · 환승 3 · 도보 30분: 1호선 신이문→회기 > 경의중앙선(급행) →왕십리 > 수인분당선 →선릉 > 2호선 선릉→삼성<br>58분 · 환승 3 · 도보 32분: 1호선 신이문→회기 > 경의중앙선(급행) →왕십리 > 수인분당선 →선정릉 > 9호선 언주→봉은사</td></tr></tbody></table></div><p class="small"><span class="tag warn b-red">시간대 제한</span> 8146번은 146번과 같은 경로를 다니는 서울 새벽 전용 맞춤버스로, 평일 새벽 상계동 기점 03:50~04:00 출발분만 운행하고 주말에는 다니지 않는다. TMAP 결과에는 포함됐지만 일반 출퇴근 시간에는 탈 수 없어 같은 조회의 다른 추천 경로를 대안으로 함께 적었다. 같은 정류장을 지나는 일반 146번은 출퇴근 시간에도 운행하지만 이번 TMAP 결과에 나오지 않아 소요시간은 확인하지 않았다.</p><div class="note"><b>맞벌이 통근(TMAP 낮 시간 조회, 8146 경로 제외):</b> 뚝섬은 중화한신 25분(경의중앙선 급행→왕십리 2호선)이 가장 짧고, 이문현대 31분·이문동대우 33분(신이문→회기→왕십리, 환승 2회), 묵동아이파크 52분(7호선 먹골→강남구청 수인분당선, 서울숲 하차 후 도보) 순. 봉은사는 한신 46분, 이문현대 51분, 이문동대우 53분, 아이파크 54분으로 차이가 작지만 모두 환승 1~3회와 도보 20분 이상이 포함된다. 낮 시간 예상치이므로 평일 오전 실제 출근 시간대에 환승·혼잡을 포함해 직접 테스트 권장.</div></details></section>
 <section class="section" id="life"><h2>학교·보육·생활</h2><div class="cmp-bar"></div><div id="childcare" class="nv-merged"><div id="cmpChild" class="am-gen"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사 · 어린이집·유치원 공시(2026-12-04)<span class="cur-n"></span></summary><p>서은이의 유치원 진학과 도현이의 어린이집을 동시에 고려한 동선 비교입니다. 아래 공시 현원은 실시간 입소 가능 인원이 아니므로 반별 대기 및 다음 학년도 모집을 반드시 확인하세요.</p><div class="child-grid"><article class="child-box"><h3><i class="cx-dot cx-hanshin"></i>중화한신 <span class="tag">단지 내 보육</span></h3><div class="child-info"><b>아이누리어린이집</b> 국공립 · 107동 · 정원 20명 / 현원 20명(공시 재가공)</div><div class="child-info"><b>한신키즈</b> 가정형 · 102동 · 19/19명</div><div class="child-info"><b>은성유치원</b> 사립 · 동일로 752(단지와 동일 주소) · 정원 220 / 현원 194 · 07:30~20:00 · 차량 운영<small>2026년 1차 공시 · <a href="https://e-childschoolinfo.moe.go.kr/presch/preschSumry.do?pPresch=B100001526">공식 정보</a> · 02-2208-6601</small></div><div class="child-info"><b>서울상봉초</b> 직선 약 145m · 기존 도보 안내 약 7분</div><div class="positive">두 아이 등·하원 동선을 한 단지에서 해결할 가능성이 큼. 국공립 어린이집 충원 상태는 확인 필요.</div></article><article class="child-box"><h3><i class="cx-dot cx-ipark"></i>묵동아이파크 <span class="tag">초등 접근성</span></h3><div class="child-info"><b>보림어린이집</b> 국공립 · 약 80m · 정원 20명</div><div class="child-info"><b>아이파크어린이집</b> 민간 · 약 60m · 정원 30명(기존 조사)</div><div class="child-info"><b>서울묵현초 병설유치원</b> 공립 · 동일로157길 75 · 07:30~19:30(2026.10 공시) · 통학차량 미운영(기존 공시)<small>정원 38 / 현원 19 등록자료 · <a href="https://e-childschoolinfo.moe.go.kr/kinderMt/kinderSummary.do?ittId=1ecec08c-fa6b-b044-e053-0a32095ab044">공식 정보</a> · 02-977-9105</small></div><div class="child-info"><b>서울묵현초</b> 직선 약 160m · 도보 약 3분</div><div class="positive">병설유치원→초등으로 생활권 유지 가능. 새 학년 입학 및 운영 여부 문의.</div></article><article class="child-box"><h3><i class="cx-dot cx-daewoo"></i>이문대우 1차</h3><div class="child-info"><b>사랑해어린이집</b> 가정형 · 약 10m</div><div class="child-info"><b>이문현대어린이집</b> 국공립 · 약 230m / 대림 국공립 약 350m</div><div class="child-info"><b>서울이문유치원</b> 공립 단설 · 약 440m 직선 · 07:20~19:20 · 차량 미운영<small>2026.10 공시 · <a href="https://e-childschoolinfo.moe.go.kr/kinderMt/kinderSummary.do?ittId=51d03296-c765-4e9c-900f-217f6a1d50f3">공식 정보</a> · 02-959-2023</small></div><div class="child-info"><b>서울석계초</b> 약 690m · 도보 약 11분</div><div class="negative">가까운 이문초와 배정교가 다를 수 있어 실제 보행 동선 확인 권장.</div></article><article class="child-box"><h3><i class="cx-dot cx-hyundai"></i>이문현대</h3><div class="child-info"><b>이문현대어린이집</b> 국공립 · 약 90m / 꿈쟁이 국공립 약 240m</div><div class="child-info"><b>사랑해어린이집</b> 가정형 약 140m</div><div class="child-info"><b>서울이문유치원</b> 공립 단설 · 약 476m 직선 · 07:20~19:20 · 차량 미운영<small><a href="https://e-childschoolinfo.moe.go.kr/kinderMt/kinderSummary.do?ittId=51d03296-c765-4e9c-900f-217f6a1d50f3">공식 정보</a> · 수산유치원 사립 약 649m(별도 확인)</small></div><div class="child-info"><b>서울석계초</b> 직선 약 820m · 도보 약 13분</div><div class="negative">어린이집 근접성은 좋으나 장래 초등학교 통학거리가 상대적으로 길다.</div></article></div><p class="small">거리 자료: 기존 단지 조사 및 <a href="https://home.114.ai.kr/apt/11800">대우 생활권</a>, <a href="https://home.114.ai.kr/apt/11846">현대 생활권</a>. 공시: <a href="https://e-childschoolinfo.moe.go.kr/main.do">유치원알리미</a>, <a href="https://info.childcare.go.kr/">어린이집 정보공개포털</a>, <a href="https://daitso.co.kr/daycare/f/jungnang-gu-ainurieorinijip">아이누리 포함 한신 주변 공시 재가공</a>. 실제 대기순번·모집은 시설에 문의.</p></details></div><h3 class="nv-h3">마트·주차·세대수</h3><div id="cmpLife" class="am-gen nv-life"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사 · 상권·어린이집·K-apt(2026-12-04)<span class="cur-n"></span></summary><div class="grid2"><div class="card"><h3><i class="cx-dot cx-hanshin"></i>중화한신 <span class="tag">상권·대단지</span></h3><p>상봉·망우 상업축 접근, 코스트코 상봉점(한신 일부 동 기준 약 730m), 식당·카페·생활서비스 이용 편리. 1,544세대 자체 수요가 장점.</p><p><b>서울상봉초</b> · 단지 중심 직선 약 145m, 도보 안내 약 7분(395m). 동별 출입구 확인.</p><p><b>어린이집:</b> 단지 내 한신키즈(가정형, 정원 19명), 인근 아이누리·에코맘·영재스쿨 등. 2026.09 공시상 한신키즈 현원 19명이라 입소 여유 확인 필요.</p><small>주의: 대단지 노후 주차·차량 동선, 상봉역·대로 주변 소음.</small></div><div class="card"><h3><i class="cx-dot cx-ipark"></i>묵동아이파크 <span class="tag">초등 통학 우수</span></h3><p>먹골역 생활상권, 이마트 묵동점 약 500m 직선, 중랑천 산책·운동 접근 강점.</p><p><b>서울묵현초</b> · 직선 약 160m, 도보 안내 약 3분. 병설유치원도 인근.</p><p><b>어린이집:</b> 아이파크어린이집(민간, 약 60m, 정원 30), 보림(국공립, 약 80m, 정원 20), 아이어린이집(민간, 약 160m). 11.27 집계 기준.</p><small>주의: 대형 상업시설 다양성은 상봉보다 제한적. 강변·간선도로 소음은 동별 확인.</small></div><div class="card"><h3><i class="cx-dot cx-hyundai"></i>이문현대 <span class="tag">국공립 보육</span></h3><p>신이문역 생활상권, 하나로마트 외대역점 약 670m, 이마트 묵동점 약 1.5km 직선. 601세대·세대당 주차 1.03대(지상 192·지하 430대, K-apt 2026.12.04 조회).</p><p><b>서울석계초</b> · 약 820m 직선, 도보 안내 약 13분. 가까운 이문초와 배정교가 다를 수 있음.</p><p><b>어린이집:</b> 이문현대(국공립, 90m), 사랑해(가정, 140m), 규현(가정, 210m), 꿈쟁이(국공립, 240m). 반경 1km 어린이집 30곳·유치원 4곳.</p><small>주의: 학교 통학 거리, 철도 소음·주차와 구축 관리 상태 확인.</small></div><div class="card"><h3><i class="cx-dot cx-daewoo"></i>이문동대우(1차) <span class="tag">역·육아 균형</span></h3><p>신이문역 초근접 생활권. 하나로마트 외대역점 약 720m, 이마트 묵동점 약 1.4km 직선. 대형 쇼핑은 이동 필요.</p><p><b>서울석계초</b> · 직선 약 690m, 도보 안내 약 11분. 더 가까운 이문초가 배정교라는 보장은 없음.</p><p><b>어린이집:</b> 사랑해(가정, 10m), 이문현대(국공립, 230m), 대림(국공립, 350m). 반경 1km 어린이집 28곳·유치원 4곳(집계 서비스).</p><small>주의: 철도 소음과 실제 학교 보행 안전성 확인.</small></div></div><h3 style="margin-top:22px">단지 기본정보 · 주차 · 공용관리비 (K-apt)</h3><div class="scroll"><table class="tbl t-kapt"><thead><tr><th>단지</th><th>세대수</th><th>사용승인</th><th>주차 지상 / 지하</th><th>세대당 주차</th><th>공용관리비 세대당<br>(2026년 10월분)</th><th>공용관리비 ㎡당</th></tr></thead><tbody><tr><td>중화한신</td><td>1,544</td><td>1997.10.11</td><td>475 / 1,024대 (계 1,499)</td><td><b>0.97대</b></td><td><b>98,297원</b></td><td>1,052원</td></tr><tr><td>묵동아이파크</td><td>601</td><td>2002.06.21</td><td>80 / 705대 (계 785)</td><td><b>1.31대</b></td><td><b>113,587원</b></td><td>920원</td></tr><tr><td>이문현대</td><td>601</td><td>2000.05.03</td><td>192 / 430대 (계 622)</td><td><b>1.03대</b></td><td><b>89,705원</b></td><td>833원</td></tr><tr><td>이문동대우 1차</td><td>490<br><small>기존 리포트 수치, K-apt 미확인</small></td><td>2001<br><small>실거래 건축년도</small></td><td colspan="4"><span class="tag warn b-grey">미확인</span> K-apt 미등록(이문동 등록 단지 17곳 중 한천로58길 139 단지 없음). 다른 명칭으로 등록됐을 가능성이 있어 단지명 확인 필요</td></tr></tbody></table></div><p class="small">K-apt(공동주택관리정보시스템) 공개 API, 2026.12.04 조회. 공용관리비는 인건비·청소비·경비비·수선비 등 17개 공용 항목 합계(2026년 10월 부과분)로, 난방·전기·수도 등 개별사용료와 장기수선충당금은 제외. 세대당 = 합계 ÷ 세대수, ㎡당 = 합계 ÷ 관리비부과면적. 평형 구성이 달라 단순 비교에 한계가 있고 실제 고지서 금액과 다르다. 주차는 K-apt 지상·지하 주차대수 기준이며 실제 야간 주차 여건은 현장 확인.</p><p class="small">학구도 기반 배정 참고: 한신·아이파크 동부3학교군, 이문현대·대우 동부1학교군. 중학교는 추첨·배정 규칙에 따름. 초등 학군의 질을 시험성적 등으로 서열화하지 않고 통학 접근성을 우선 비교했다. 어린이집 거리는 직선 기준, 현원/입소대기는 변동하므로 아이사랑에서 연령반별 확인. 최종 학구는 동부교육지원청 고시 확인.</p><div class="note"><b>서은이·도현이 실거주 관점:</b> 주차 여유와 초등학교, 어린이집 근접성을 모두 본다면 아이파크가 가장 매력적. 한신은 학교·상권·교통이 강하나 노후도를 감안해야 한다. 이문권은 어린이집 선택지가 있지만 실제 초등 통학길 횡단·철도 주변 동선을 꼭 걸어볼 것.</div></details></section>
 <section class="section" id="rebuild"><h2>재건축 기초·점수 · 신축 입주 가능성</h2><div class="cmp-bar"></div><div id="future" class="nv-merged"><div id="cmpFuture" class="am-gen"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사 · 주변 개발·자체 재건축 평가(2026-12-04)<span class="cur-n"></span></summary><div class="scroll"><table class="tbl t-fut"><tr><th>단지</th><th>준공 / 세대수</th><th>용적률</th><th>주변 개발 기회</th><th>자체 재건축 평가</th></tr><tr><td><b>중화한신</b></td><td>1997 / 1,544</td><td>376%</td><td>GTX-B 상봉 직접 접근, 중화1구역 신축 생활권</td><td>연식은 가장 오래됐지만 높은 용적률로 사업성 제약 큼</td></tr><tr><td><b>묵동아이파크</b></td><td>2002 / 601</td><td>296%</td><td>묵2동 모아타운 1,851세대 계획, 보행축·통학환경 개선 기대</td><td>높은 기존 용적률로 추가 일반분양 여지가 제한적일 수 있음</td></tr><tr><td><b>이문현대</b></td><td>2000 / 601</td><td>338~339%</td><td>신이문 역세권 재개발 및 이문·휘경 정비사업</td><td>기존 용적률 높음. 대지지분·추가분담금 확인 전 재건축 기대 신중</td></tr><tr><td><b>이문동대우(1차)</b></td><td>2001 / 490</td><td>314~315%</td><td>신이문역 재개발 및 이문·휘경 뉴타운 생활 인프라</td><td>동일하게 기존 용적률이 높고 추가분담금 불확실</td></tr></table></div><div class="grid2" style="margin-top:16px"><div class="card"><h3>상봉: GTX-B</h3><p>국가철도공단 2026.9 기준 민자구간 공정률 9.5%, 사업기간 2021~2031년. 실제 개통 시점은 변경 가능. 한신은 네 단지 중 직접 역세권 프리미엄을 기대할 후보.</p></div><div class="card"><h3>신이문: 역세권 재개발</h3><p>대우건설은 2026.2 신이문역 인근 1,200세대 도시정비형 재개발 시공사 선정 발표. 이문4구역도 정비사업 진행 중. 생활환경 개선과 신축 가격 비교 효과 가능, 입주 시 공급 경쟁도 존재.</p></div><div class="card"><h3>먹골: 묵2동 모아타운</h3><p>서울시 2026.9 공개 계획 기준 묵2동 243-7 일대 4개 구역 약 1,851세대, 먹골역~중랑천 보행축과 통학안전 개선 계획. 아이파크 자체 재개발과는 별개.</p></div><div class="card"><h3>재건축과 주변 개발은 다르다</h3><p>네 단지의 자체 재건축 정비구역 지정·조합설립 등 확정 추진 현황은 이번 조사에서 확인되지 않았다. 주변 정비사업이 해당 아파트의 입주권으로 연결되는 것은 아니다. 대지지분·용도지역·사업비·분담금 확인 전 재건축 가격을 선반영하지 말 것.</p></div></div><div class="note">미래가치 관점에서는 <b>한신(직접 교통 호재) → 대우·현대(신이문역 접근+정비사업) → 아이파크(실거주·생활환경 개선)</b> 순으로 우선 검토. 이는 정성적 비교이고 가격 상승률 예측이나 수익 보장이 아니다.</div></details></div><div id="cmpRebuild" class="am-gen nv-rb"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 조사 · 용적률·대지지분(2026-12-04)<span class="cur-n"></span></summary><div class="scroll"><table class="tbl t-rb"><tr><th>단지</th><th>30년 경과(참고)</th><th>기존 용적률</th><th>전용별 대지지분 대표값</th><th>판단</th></tr><tr><td>중화한신</td><td>2027년</td><td>376%</td><td>등기부 확인 필요</td><td>노후 대단지, 용적률 제약 매우 큼</td></tr><tr><td>묵동아이파크</td><td>2032년</td><td>296%</td><td>등기부 확인 필요</td><td>네 단지 중 용적률 최저, 사업성 확정 아님</td></tr><tr><td>이문대우 1차</td><td>2031년</td><td>314~315%</td><td>84㎡ 10.2평 / 114㎡ 13.7평</td><td>현대보다 84㎡ 대표 대지지분 큼</td></tr><tr><td>이문현대</td><td>2030년</td><td>338~339%</td><td>59㎡ 6.9평 / 84㎡ 8.7평 / 114㎡ 11.3평</td><td>높은 용적률·작은 지분은 부담</td></tr></table></div><p class="small">대지지분: 등기부 대지권 기반 재가공 <a href="https://www.sezipgogo.com/complex/2544-동대문구-이문1차푸르지오/">대우</a> · <a href="https://www.sezipgogo.com/complex/2545-동대문구-이문현대/">현대</a>. 개별 동·호수의 등기부 대지권, 용도지역·지구단위계획 확인 필요. 30년은 준공년도 단순 합산으로 정비사업 자격·착공일을 보장하지 않음.</p></details><details class="nv-fold" id="nvContrib"><summary>재건축 분담금 계산(가정 입력)</summary><p>분담금 공식은 <b>조합원 분양가 − 권리가액</b>이며 권리가액은 종전자산평가액×비례율입니다. 현재 사업계획·권리가액·조합원 분양가 미확정이므로 선택 단지의 실제 분담금 산정은 불가능합니다.</p><div class="scenario-grid"><label>가정 조합원 분양가(억)<input id="memberPrice" type="number" min="0" step=".1" value="13"></label><label>가정 종전자산 평가액(억)<input id="oldValue" type="number" min="0" step=".1" value="8"></label><label>가정 비례율(%)<input id="ratioValue" type="number" min="0" step="1" value="100"></label><label>이주·기타 예산(억)<input id="moveValue" type="number" min="0" step=".1" value=".3"></label></div><div class="note" id="contributionOut"></div><p class="small">위 입력은 재건축 계약·사업성 예측이 아닌 단순 가정 계산입니다. 실제 추가분담금·환급금·이주비 대출 및 세금과 다를 수 있습니다.</p></details></section>
-<section class="section" id="projects"><h2>주변 재개발·재건축 진행 현황</h2><div class="cmp-bar"></div><div id="cmpProjects" class="am-gen"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 주변 정비사업 조사(2026-12-04)<span class="cur-n"></span></summary><p class="small">지도 번호와 일치합니다. 아래 사업지는 선정 단지의 주변 개발이며, 단지 자체 재건축 진행 여부와 구분했습니다. 사업 단계는 최신 확인 공개자료에 따르며 일정·규모 변경 가능.</p><div class="projects"><article id="project-moa" class="project"><span class="status ">관리계획 승인</span><h3>1. 묵2동 모아타운</h3><p><b>약 1,851세대</b> · 2026.05.14</p><p>묵2동 243-7 일대</p><p>먹골역~중랑천 보행축 개선 계획. 아이파크 자체 재개발과 별개.</p><a href="https://news.seoul.go.kr/citybuild/archives/542152?listPage=1" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EB%AC%B52%EB%8F%99%20%EB%AA%A8%EC%95%84%ED%83%80%EC%9A%B4%20%EB%AC%B52%EB%8F%99%20243-7%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-sinimun" class="project"><span class="status ">시공사 선정·정비계획 변경</span><h3>2. 신이문역세권 재개발</h3><p><b>약 1,200세대</b> · 2026.02 / 10월</p><p>이문동 168-1 일대</p><p>대우건설 시공사 선정. 대우·현대 주변 생활환경 개선 기대. 착공·입주 미확정.</p><a href="https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645437" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%8B%A0%EC%9D%B4%EB%AC%B8%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%9E%AC%EA%B0%9C%EB%B0%9C%20%EC%9D%B4%EB%AC%B8%EB%8F%99%20168-1%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-imun4" class="project"><span class="status ">관리처분 이후 변경 검토</span><h3>3. 이문4구역</h3><p><b>약 3,500세대 계획</b> · 2026.11.20</p><p>이문동 86-1 일대</p><p>관리처분 변경 관련 문서 공개. 이문·휘경 뉴타운의 공급 확대 요인.</p><a href="https://cleanup.seoul.go.kr/assc/scrin-bbs/execute.do?cafeId=230100006044g95" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%9D%B4%EB%AC%B84%EA%B5%AC%EC%97%AD%20%EC%9D%B4%EB%AC%B8%EB%8F%99%2086-1%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-jung1" class="project"><span class="status complete">준공·입주 단지</span><h3>4. 중화1구역 리버센</h3><p><b>신축 생활권</b> · 2025년</p><p>중화동 331-1 일대</p><p>완료 사업으로 신규 정비사업과 구분. 주변 신축 가격과 상권 비교 기준.</p><a href="https://cleanup.seoul.go.kr/cleanup/bidpblanc/vscr.do?othbcListSn=1004339" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%A4%91%ED%99%941%EA%B5%AC%EC%97%AD%20%EB%A6%AC%EB%B2%84%EC%84%BC%20%EC%A4%91%ED%99%94%EB%8F%99%20331-1%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-jung2" class="project"><span class="status pause">정비구역 지정·일시중단</span><h3>5. 중화2구역</h3><p><b>일정 미확정</b> · 2026.11 조회</p><p>중화동 329-38</p><p>서울시 공개 목록상 일시중단. 확정 개발 호재로 평가하지 않음.</p><a href="https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?bsnsSeCodeList=100&bsnsSeCodeList=101&bsnsSeCodeList=102&cpage=82&operSeCodeList=100&operSeCodeList=101&operSeCodeList=102&pageSize=10" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%A4%91%ED%99%942%EA%B5%AC%EC%97%AD%20%EC%A4%91%ED%99%94%EB%8F%99%20329-38" target="_blank" rel="noopener">실제 지도</a></article><article id="project-sb7" class="project"><span class="status ">사업시행 변경인가</span><h3>6. 상봉7구역</h3><p><b>841세대 계획</b> · 2026.07.02</p><p>상봉동 88 일대</p><p>최고 49층 주상복합 계획. 상봉 상업·주거 환경 개선 가능성.</p><a href="https://www.yna.co.kr/view/AKR20260706114200004" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%83%81%EB%B4%897%EA%B5%AC%EC%97%AD%20%EC%83%81%EB%B4%89%EB%8F%99%2088%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-jungre" class="project"><span class="status pause">추진위 승인·일시중단</span><h3>7. 중화동 324번지 재건축</h3><p><b>일정 미확정</b> · 2026.11 조회</p><p>중화동 324번지</p><p>서울시 공개 목록상 일시중단. 한신 자체 재건축 사업과 별개.</p><a href="https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?bsnsSeCodeList=100&bsnsSeCodeList=101&bsnsSeCodeList=102&cpage=82&operSeCodeList=100&operSeCodeList=101&operSeCodeList=102&pageSize=10" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%A4%91%ED%99%94%EB%8F%99%20324%EB%B2%88%EC%A7%80%20%EC%9E%AC%EA%B1%B4%EC%B6%95%20%EC%A4%91%ED%99%94%EB%8F%99%20324%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-gtx" class="project"><span class="status">공사 중</span><h3>GTX-B 상봉역</h3><p>민자구간 2026.09 공정률 9.5%</p><p>광역교통 호재 · 정비사업은 아님</p><a href="https://www.kr.or.kr/sub/info.do?m=05010402" target="_blank">국가철도공단</a></article></div><div class="note"><b>자체 재건축 여부:</b> 중화한신, 묵동아이파크, 이문대우 1차, 이문현대는 이번 조사에서 확정된 자체 정비구역 지정 또는 조합설립을 확인하지 못했습니다. 주변 개발과 구분해 판단해야 합니다.</div></details></section>
+<section class="section" id="projects"><h2>주변 재개발·재건축 진행 현황</h2><div class="cmp-bar"></div><div id="cmpProjects" class="am-gen"></div><div id="pjMapBox" class="pj-mapbox"></div><div id="pjTable" class="pj-gen"></div><details class="cmp-cur cmp-memo sec-cur" open><summary>기존 4개 단지 주변 정비사업 조사(2026-12-04)<span class="cur-n"></span></summary><p class="small">지도 번호와 일치합니다. 아래 사업지는 선정 단지의 주변 개발이며, 단지 자체 재건축 진행 여부와 구분했습니다. 사업 단계는 최신 확인 공개자료에 따르며 일정·규모 변경 가능.</p><div class="projects"><article id="project-moa" class="project"><span class="status ">관리계획 승인</span><h3>1. 묵2동 모아타운</h3><p><b>약 1,851세대</b> · 2026.05.14</p><p>묵2동 243-7 일대</p><p>먹골역~중랑천 보행축 개선 계획. 아이파크 자체 재개발과 별개.</p><a href="https://news.seoul.go.kr/citybuild/archives/542152?listPage=1" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EB%AC%B52%EB%8F%99%20%EB%AA%A8%EC%95%84%ED%83%80%EC%9A%B4%20%EB%AC%B52%EB%8F%99%20243-7%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-sinimun" class="project"><span class="status ">시공사 선정·정비계획 변경</span><h3>2. 신이문역세권 재개발</h3><p><b>약 1,200세대</b> · 2026.02 / 10월</p><p>이문동 168-1 일대</p><p>대우건설 시공사 선정. 대우·현대 주변 생활환경 개선 기대. 착공·입주 미확정.</p><a href="https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645437" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%8B%A0%EC%9D%B4%EB%AC%B8%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%9E%AC%EA%B0%9C%EB%B0%9C%20%EC%9D%B4%EB%AC%B8%EB%8F%99%20168-1%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-imun4" class="project"><span class="status ">관리처분 이후 변경 검토</span><h3>3. 이문4구역</h3><p><b>약 3,500세대 계획</b> · 2026.11.20</p><p>이문동 86-1 일대</p><p>관리처분 변경 관련 문서 공개. 이문·휘경 뉴타운의 공급 확대 요인.</p><a href="https://cleanup.seoul.go.kr/assc/scrin-bbs/execute.do?cafeId=230100006044g95" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%9D%B4%EB%AC%B84%EA%B5%AC%EC%97%AD%20%EC%9D%B4%EB%AC%B8%EB%8F%99%2086-1%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-jung1" class="project"><span class="status complete">준공·입주 단지</span><h3>4. 중화1구역 리버센</h3><p><b>신축 생활권</b> · 2025년</p><p>중화동 331-1 일대</p><p>완료 사업으로 신규 정비사업과 구분. 주변 신축 가격과 상권 비교 기준.</p><a href="https://cleanup.seoul.go.kr/cleanup/bidpblanc/vscr.do?othbcListSn=1004339" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%A4%91%ED%99%941%EA%B5%AC%EC%97%AD%20%EB%A6%AC%EB%B2%84%EC%84%BC%20%EC%A4%91%ED%99%94%EB%8F%99%20331-1%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-jung2" class="project"><span class="status pause">정비구역 지정·일시중단</span><h3>5. 중화2구역</h3><p><b>일정 미확정</b> · 2026.11 조회</p><p>중화동 329-38</p><p>서울시 공개 목록상 일시중단. 확정 개발 호재로 평가하지 않음.</p><a href="https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?bsnsSeCodeList=100&bsnsSeCodeList=101&bsnsSeCodeList=102&cpage=82&operSeCodeList=100&operSeCodeList=101&operSeCodeList=102&pageSize=10" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%A4%91%ED%99%942%EA%B5%AC%EC%97%AD%20%EC%A4%91%ED%99%94%EB%8F%99%20329-38" target="_blank" rel="noopener">실제 지도</a></article><article id="project-sb7" class="project"><span class="status ">사업시행 변경인가</span><h3>6. 상봉7구역</h3><p><b>841세대 계획</b> · 2026.07.02</p><p>상봉동 88 일대</p><p>최고 49층 주상복합 계획. 상봉 상업·주거 환경 개선 가능성.</p><a href="https://www.yna.co.kr/view/AKR20260706114200004" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%83%81%EB%B4%897%EA%B5%AC%EC%97%AD%20%EC%83%81%EB%B4%89%EB%8F%99%2088%20%EC%9D%BC%EB%8C%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-jungre" class="project"><span class="status pause">추진위 승인·일시중단</span><h3>7. 중화동 324번지 재건축</h3><p><b>일정 미확정</b> · 2026.11 조회</p><p>중화동 324번지</p><p>서울시 공개 목록상 일시중단. 한신 자체 재건축 사업과 별개.</p><a href="https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do?bsnsSeCodeList=100&bsnsSeCodeList=101&bsnsSeCodeList=102&cpage=82&operSeCodeList=100&operSeCodeList=101&operSeCodeList=102&pageSize=10" target="_blank" rel="noopener">사업 현황</a> · <a href="https://map.naver.com/p/search/%EC%A4%91%ED%99%94%EB%8F%99%20324%EB%B2%88%EC%A7%80%20%EC%9E%AC%EA%B1%B4%EC%B6%95%20%EC%A4%91%ED%99%94%EB%8F%99%20324%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">실제 지도</a></article><article id="project-gtx" class="project"><span class="status">공사 중</span><h3>GTX-B 상봉역</h3><p>민자구간 2026.09 공정률 9.5%</p><p>광역교통 호재 · 정비사업은 아님</p><a href="https://www.kr.or.kr/sub/info.do?m=05010402" target="_blank">국가철도공단</a></article></div><div class="note"><b>자체 재건축 여부:</b> 중화한신, 묵동아이파크, 이문대우 1차, 이문현대는 이번 조사에서 확정된 자체 정비구역 지정 또는 조합설립을 확인하지 못했습니다. 주변 개발과 구분해 판단해야 합니다.</div></details></section>
 <section class="section" id="upgrade"><h2>갈아타기·보유 비용 · 2030 · 2035 신축</h2><p>2026년 말 6억원으로 구축을 매수할 때, 향후 매도하고 신축을 사는 경우와 계속 저축해 직접 매수하는 경우를 비교합니다. 연 상승률은 예측이 아닌 변경 가능한 가정입니다.</p><div class="scenario-grid"><label>매수 후보<select id="upChoice"></select></label><label>현재 가용자금(억)<input id="upCash" type="number" min="0" step=".1" value="6"></label><label>현재 대출 실행액(억)<input id="upLoan" type="number" min="0" step=".1" value="3.4"></label><label>대출 금리(%)<input id="upRate" type="number" min="0" step=".1" value="4.3"></label><label>구축 연 상승률(%)<input id="upGrowth" type="number" step=".5" value="3"></label><label>신축 현재 목표가(억)<input id="upTarget" type="number" min="0" step=".1" value="15"></label><label>신축 연 상승률(%)<input id="upTargetGrowth" type="number" step=".5" value="3"></label><label>매수 후 월 순저축(만원)<input id="upSave" type="number" min="0" step="10" value="200"></label><label>전세 유지 시 월 순저축(만원)<input id="upWaitSave" type="number" min="0" step="10" value="300"></label><label>초기 수리비(만원)<input id="upRepair" type="number" min="0" step="100" value="1000"></label><label>연 보유 비용(만원)<input id="upAnnual" type="number" min="0" step="10" value="150"></label><label>최종 예비자금(억)<input id="upReserve" type="number" min="0" step=".1" value=".3"></label></div><div id="upWarning" class="note"></div><div class="scroll"><table class="tbl t-up"><thead><tr><th>목표연도</th><th>구축 매각가<br>잔여 대출</th><th>구축 매도 후 자금</th><th>전세 유지 자금</th><th>목표 신축 가격</th><th>필요 현금¹</th><th>갈아타기 부족</th><th>전세 유지 부족</th></tr></thead><tbody id="upgradeRows"></tbody></table></div><p class="small">¹ 목표가 + 매수 부대비용 4% + 예비자금 − 신규 대출(현행 규제 예시: LTV 40%, 15억 이하 6억 · 15억 초과~25억 4억 · 25억 초과 2억 상한). 정책과 DSR은 미래에 변동 가능. 매도 비용 1%, 최초 취득·이사 4%, 수리비 별도, 매매 후 월 저축은 원리금·생활비·연 보유비를 제외하고 실제 남는 돈으로 입력. 전세 유지 저축은 주거비·생활비 차감 후 금액. 양도세·투자 수익·임대료 변동 제외.</p><h3>구축 5년 · 10년 보유 비용</h3><div class="scroll"><table class="tbl t-hold"><thead><tr><th>보유</th><th>납부 원리금</th><th>그중 이자</th><th>수리·보유비</th><th>취득 부대비용</th><th>비회수 비용 합계²</th></tr></thead><tbody id="holdingRows"></tbody></table></div><p class="small">² 원금 상환은 자산 형성이므로 비회수 비용에서 제외. 매도비·세금·대체 투자 수익 제외. <a href="https://fsc.go.kr/po020201/85518">금융위 규제 안내</a>.</p></section>
 <section class="section" id="evaluate"><div class="judge-head"><h2>매수 판단 · 나에게 맞는 단지</h2><span class="tag">맞벌이 4인 가족</span></div><div class="cmp-bar"></div><p>위에서 고른 단지를 <b>자동 점수</b>(서울 후보 DB의 공개 데이터 5개 항목 × <a href="#pfWeight">내 조건 중요도</a>, <a href="#seoul">서울 후보 단지</a>와 같은 식)로 줄 세웁니다. 기존 4개 단지는 2026-12-04에 직접 조사한 <b>수동 평가</b> 점수와 장단점을 함께 보여줍니다. 둘 다 공식 감정평가나 가격 상승 확률이 아닙니다.</p><div class="weights" id="weightControls"><label>미래가치<input type="number" min="0" max="100" value="30" data-weight></label><label>육아·학군<input type="number" min="0" max="100" value="25" data-weight></label><label>가격·대출<input type="number" min="0" max="100" value="20" data-weight></label><label>교통·통근<input type="number" min="0" max="100" value="15" data-weight></label><label>생활·주차<input type="number" min="0" max="100" value="10" data-weight></label></div><p class="small">배점은 직접 조정 가능하며 합계가 100이 아니어도 100점 환산됩니다. 실제 확인되지 않은 자체 재건축 사업은 가점을 주지 않았습니다.</p><div id="judgeCards" class="judge-grid"></div><div class="note"><b>신축 선호가 강하다면:</b> 기존 4개 단지 모두 확정된 자체 재건축 정비구역·조합설립을 이번 조사에서 확인하지 못했습니다. 준공 후 30년 경과는 절차 시작 가능성의 한 요소일 뿐, 신축 입주 시점을 뜻하지 않습니다. 주변 개발 수혜를 받으면서 갈아타는 계획과 현재 전세 유지 후 신축 직접 매수를 모두 비교하세요.</div></section>
 <section class="section" id="inspection"><h2>임장 체크</h2><div class="cmp-bar"></div><div id="cmpInspect" class="am-gen"></div><p class="small">현장에서 확인한 항목을 표시하세요. 현재 기기의 브라우저에만 저장됩니다.</p><div class="checks" id="checkRows"></div><p id="checkProgress" class="tag"></p></section>
@@ -590,7 +590,7 @@ window.PREFS={get:copy,set,reset(){const changed=KEYS.filter(k=>!same(st[k],DEF[
 const rows=[['중화한신','25~26',59.76,10,'26.11.09','16층',26],['중화한신','32',84.03,10.95,'26.08.28','22층',32],['중화한신','33',84.69,9.9,'26.09.12','1층',33],['중화한신','35',84.87,10,'26.08.10','26층',35],['묵동아이파크','32',84.94,10.35,'26.09.08','12층',32],['묵동아이파크','38~39',101.4,9.45,'25.09.27','8층 · 오래된 거래',39],['묵동아이파크','51',134.99,11.5,'26.04.04','10층',51],['이문현대','26 (24평급)',59.92,8.5,'26.10.31','2층',26],['이문현대','32~34',84.56,9.9,'26.06.27','25층',33],['이문현대','43~44',114.6,10.7,'26.06.29','25층',43],['이문동대우(1차)','35 (34평급)',84.89,9.7,'26.08.12','2층',35],['이문동대우(1차)','45',114.52,11.5,'26.11.04','22층',45]];const fmt=n=>n.toFixed(2)+'억';const CXK={'중화한신':'hanshin','묵동아이파크':'ipark','이문현대':'hyundai','이문동대우(1차)':'daewoo','이문대우 1차':'daewoo'};document.getElementById('priceRows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}평</td><td>${r[2]}</td><td><b>${fmt(r[3])}</b></td><td>${r[4]} / ${r[5]}</td><td>${Math.round(r[3]*10000/r[6]).toLocaleString()}만원</td></tr>`).join('');const med84=[['이문동대우(1차)',9.70,'3건 · 2·3·7층'],['이문현대',9.90,'1건 · 25층'],['중화한신',9.95,'10건 · 고층7·저층2·중층1'],['묵동아이파크',10.35,'3건 · 12·14·19층']];document.getElementById('bars').innerHTML=med84.map(r=>`<div class="barrow cx-${CXK[r[0]]}"><span><i class="cx-dot"></i><b>${r[0]}</b><br><small>${r[2]}</small></span><div class="track"><div class="fill" style="width:${r[1]/12*100}%"></div></div><b>${fmt(r[1])}</b></div>`).join('');function update(){let c=+cash.value,l=Math.max(0,Math.min(.9,+ltv.value/100)),i=Math.max(0,+rate.value/1200),s=+reserve.value;let budget=window.PREFS?PREFS.budget():(c+s)/(1-l+.04);document.getElementById('budget').innerHTML=`현재 가정 기준 추천 상한: <b>${fmt(Math.max(0,budget))}</b> ${window.PREFS&&PREFS.get().firstHome?'(생애최초 LTV 70%·대출 최대 6억 기준)':'(대출비율·주택가격별 대출 상한 반영)'}`;if(!(window.CMP_MONEY&&window.CMP_MONEY()))document.getElementById('financeRows').innerHTML=rows.map(r=>{let p=r[3],M=window.PREFS?PREFS.money(p):null,loan=M?M.loan:Math.min(p*l,6),need=M?M.need:p-loan+p*.04,d=M?M.margin:c+s-need,pmt=M?M.pmt:(i?loan*10000*i/(1-Math.pow(1+i,-360)):loan*10000/360);return `<tr><td>${r[0]} ${r[1]}평</td><td>${fmt(p)}</td><td>${fmt(loan)}</td><td>${fmt(need)}</td><td class="${d<0?'val-minus':'val-plus'}"><span class="sign">${d<0?'부족':'잔여'}</span> ${fmt(Math.abs(d))}</td><td>${Math.round(pmt).toLocaleString()}만원</td></tr>`}).join('')};['cash','ltv','rate','reserve'].forEach(x=>document.getElementById(x).addEventListener('input',update));update();
 /* v5-C: #explore 지도·목록은 맨 아래 v5-C 스크립트가 선택 단지(window.CMP) 기준으로 그림 */
 
-(()=>{const $=id=>document.getElementById(id),num=id=>Number($(id).value)||0,fmt=x=>(Number.isFinite(x)?x.toFixed(2):'—')+'억';const factors=['미래가치','육아·학군','가격·대출','교통·통근','생활·주차'];const assess=[{name:'중화한신',s:[8.5,9.5,5.5,9.5,7.5],plus:['상봉 GTX-B 직접 수혜·환승 편리','단지 내 유치원·어린이집·상봉초','1,544세대 규모'],minus:['용적률 376% 재건축 사업성 부담','1997년식 수리·세대당 주차 0.97대(K-apt)','84㎡ 저층과 고층 가격 격차']},{name:'묵동아이파크',s:[7.5,9.5,5,8.5,9],plus:['묵현초·병설유치원·보육시설 근접','세대당 주차 약 1.31대','모아타운 보행환경 개선 기대'],minus:['84㎡ 10.35억으로 자금 부담','준공 2002년·용적률 296%','먹골역 실제 도보 동별 차이']},{name:'이문대우 1차',s:[8,7.5,6.5,8,7.5],plus:['신이문역 약 257m','84㎡ 대표 지분 10.2평','신이문 재개발·생활인프라'],minus:['초등 통학 약 11분','24평급 없음·84㎡ 저층거래 기준','높은 용적률·재건축 미확정']},{name:'이문현대',s:[7.5,7.5,8,8,7],plus:['59㎡ 8.5억 저층 거래·진입가','국공립 어린이집 약 90m','신이문역 근접·601세대'],minus:['84㎡ 9.9억은 예산 초과','초등 통학 약 13분','용적률 338%대·84㎡ 지분 약 8.7평']}];window.REPORT_ASSESS=assess;function judge(){if(window.CMP_EVAL)return window.CMP_EVAL();let w=[...document.querySelectorAll('[data-weight]')].map(x=>Math.max(0,+x.value||0));let sum=w.reduce((a,b)=>a+b,0);let list=assess.map(x=>({...x,score:sum?x.s.reduce((a,b,i)=>a+b*w[i]/10,0)*100/sum:0})).sort((a,b)=>b.score-a.score);$('judgeCards').innerHTML=list.map((x,i)=>'<article class="judge-card cx-'+CXK[x.name]+'"><div class="judge-head"><h3><i class="cx-dot"></i>'+x.name+'</h3><span class="judge-rank">'+(i+1)+'위</span></div><div class="judge-score">'+x.score.toFixed(1)+'<small> / 100점</small></div>'+x.s.map((v,j)=>'<div class="judge-line"><span>'+factors[j]+'</span><div class="track"><div class="fill" style="width:'+v*10+'%"></div></div><b>'+v.toFixed(1)+'</b></div>').join('')+'<div class="procon"><div><b>장점</b><ul>'+x.plus.map(y=>'<li>'+y+'</li>').join('')+'</ul></div><div><b>단점</b><ul>'+x.minus.map(y=>'<li>'+y+'</li>').join('')+'</ul></div></div></article>').join('')};document.querySelectorAll('[data-weight]').forEach(e=>e.addEventListener('input',judge));judge();function contribution(){let n=num('memberPrice')-num('oldValue')*num('ratioValue')/100; $('contributionOut').innerHTML='가정 권리가액 <b>'+fmt(num('oldValue')*num('ratioValue')/100)+'</b> · '+(n>=0?'추가분담금 ':'환급 가정 ')+'<b>'+fmt(Math.abs(n))+'</b> · 기타 이주비 포함 순부담 '+fmt(n+num('moveValue'))};['memberPrice','oldValue','ratioValue','moveValue'].forEach(x=>$(x).addEventListener('input',contribution));contribution();const series=[[[8.016,8.25,8.4125,8.95,9.0125,10.35],'#ed6700'],[[7.55,8.13,7.7,8.1,8.99,10.05],'#a234c7'],[[7.35,7.8,8.215,8.2,9.65,null],'#109595']];const X=i=>70+i*106,Y=v=>265-(v-7)*65;let chart='';for(let v=7;v<=11;v++){chart+='<path d="M65 '+Y(v)+'H610" stroke="#e5e8eb"/><text x="56" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#6b7684">'+v+'억</text>'}['24상','24하','25상','25하','26상','26하'].forEach((v,i)=>chart+='<text x="'+X(i)+'" y="291" text-anchor="middle" font-size="12" fill="#6b7684">'+v+'</text>');series.forEach(([a,c])=>{let pts=a.map((v,i)=>v===null?null:X(i)+','+Y(v)).filter(Boolean);chart+='<polyline points="'+pts.join(' ')+'" stroke="'+c+'" stroke-width="3" fill="none"/>';a.forEach((v,i)=>{if(v!==null)chart+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="'+c+'"><title>'+v+'억</title></circle>'})});$('historyChart').innerHTML=chart;const choices=rows.filter(r=>r[2]>=59);$('upChoice').innerHTML=choices.map((r,i)=>'<option value="'+i+'">'+r[0]+' '+r[1]+'평 · '+r[3].toFixed(2)+'억</option>').join('');$('upChoice').value=String(choices.findIndex(r=>r[0]==='이문현대'&&r[2]<60));function loanStats(loan,rate,years){let i=rate/1200,n=360,m=years*12;let pm=i?loan*i/(1-Math.pow(1+i,-n)):loan/n;let b=i?loan*Math.pow(1+i,m)-pm*(Math.pow(1+i,m)-1)/i:loan-pm*m;return {pm,b:Math.max(0,b),paid:pm*m,interest:pm*m-(loan-Math.max(0,b))}}function maxLoan(p){return Math.min(p*.4,p<=15?6:p<=25?4:2)}function upgrade(){let p=choices[+$('upChoice').value][3],cash=num('upCash'),loan=Math.max(0,num('upLoan')),rate=Math.max(0,num('upRate')),repair=num('upRepair')/10000,annual=num('upAnnual')/10000,save=num('upSave')/10000,waitSave=num('upWaitSave')/10000,res=num('upReserve'),available=cash-(p-loan)-p*.04-repair;let warn=[];if(loan>maxLoan(p)+.00001)warn.push('대출 가정이 현행 LTV·가격별 한도를 초과합니다.');if(available<0)warn.push('최초 매수 자금 '+fmt(-available)+' 부족. 아래는 추가 자금 조달을 가정한 비교입니다.');if(available<res)warn.push('초기 예비자금이 부족합니다.');$('upWarning').innerHTML='<b>최초 매수 후 잔여 현금 '+fmt(available)+'</b> · 월 원리금 약 '+Math.round(loanStats(loan,rate,1).pm*10000)+'만원<br>'+(warn.length?'<span class="warn-text">'+warn.join(' ')+'</span>':'DSR·은행 담보평가 등은 별도 확인 필요.');$('upgradeRows').innerHTML=[4,9].map(y=>{let st=loanStats(loan,rate,y),sale=p*Math.pow(Math.max(0,1+num('upGrowth')/100),y),target=num('upTarget')*Math.pow(Math.max(0,1+num('upTargetGrowth')/100),y),fund=available+save*y*12+sale*.99-st.b,wait=cash+waitSave*y*12,need=target*1.04+res-maxLoan(target),gap=need-fund,wgap=need-wait;return '<tr><td><b>'+(2026+y)+'년</b></td><td>'+fmt(sale)+'<br><small>잔액 '+fmt(st.b)+'</small></td><td>'+fmt(fund)+'</td><td>'+fmt(wait)+'</td><td>'+fmt(target)+'</td><td>'+fmt(need)+'</td><td class="'+(gap>0?'val-minus':'val-plus')+'"><span class="sign">'+(gap>0?'부족':'여유')+'</span> '+fmt(Math.abs(gap))+'</td><td class="'+(wgap>0?'val-minus':'val-plus')+'"><span class="sign">'+(wgap>0?'부족':'여유')+'</span> '+fmt(Math.abs(wgap))+'</td></tr>'}).join('');$('holdingRows').innerHTML=[5,10].map(y=>{let st=loanStats(loan,rate,y),other=repair+annual*y,acq=p*.04;return '<tr><td>'+y+'년</td><td>'+fmt(st.paid)+'</td><td>'+fmt(st.interest)+'</td><td>'+fmt(other)+'</td><td>'+fmt(acq)+'</td><td><b>'+fmt(st.interest+other+acq)+'</b></td></tr>'}).join('')};document.querySelectorAll('#upgrade input,#upgrade select').forEach(e=>e.addEventListener('input',upgrade));$('upChoice').addEventListener('change',()=>{$('upLoan').value=(choices[+$('upChoice').value][3]*.4).toFixed(2);upgrade()});upgrade();const checks=['출근시간에 현관→역 직접 걷기(유모차 동행) · 뚝섬·봉은사 환승 시간 확인','어린이집 0~2세반 및 형제 동시입소 문의','유치원 모집 및 방과후·차량 확인','초등학교 정문까지 횡단보도·보행로 확인','평면도: 방3·화2, 확장 여부·수납공간','밤 9시 실제 주차 및 지하 연결 확인','엘리베이터·배관·누수·결로·층간소음 · 동별 일조·철도/대로 소음 확인','인테리어 견적 및 장기수선충당금 확인','등기부 대지권, 용도지역, 정비사업 공고(정보몽땅 자체 정비구역) · 실거래 취소 여부 확인','희망 동·층 최근 거래·매물 가격 확인','은행 DSR 사전 상담 및 잔금일 현금화 계획'];$('checkRows').innerHTML=checks.map((c,i)=>'<label><input type="checkbox" data-check="'+i+'">'+c+'</label>').join('');function progress(){let vals=[...document.querySelectorAll('[data-check]')].map(e=>e.checked);$('checkProgress').textContent=vals.filter(Boolean).length+' / '+vals.length+' 항목 확인';try{localStorage.setItem('house-inspection-v1',JSON.stringify(vals))}catch{}}try{let saved=JSON.parse(localStorage.getItem('house-inspection-v1')||'[]');document.querySelectorAll('[data-check]').forEach((e,i)=>e.checked=!!saved[i])}catch{}document.querySelectorAll('[data-check]').forEach(e=>e.addEventListener('change',progress));progress();})();
+(()=>{const $=id=>document.getElementById(id),num=id=>Number($(id).value)||0,fmt=x=>(Number.isFinite(x)?x.toFixed(2):'—')+'억';const factors=['미래가치','육아·학군','가격·대출','교통·통근','생활·주차'];const assess=[{name:'중화한신',s:[8.5,9.5,5.5,9.5,7.5],plus:['상봉 GTX-B 직접 수혜·환승 편리','단지 내 유치원·어린이집·상봉초','1,544세대 규모'],minus:['용적률 376% 재건축 사업성 부담','1997년식 수리·세대당 주차 0.97대(K-apt)','84㎡ 저층과 고층 가격 격차']},{name:'묵동아이파크',s:[7.5,9.5,5,8.5,9],plus:['묵현초·병설유치원·보육시설 근접','세대당 주차 약 1.31대','모아타운 보행환경 개선 기대'],minus:['84㎡ 10.35억으로 자금 부담','준공 2002년·용적률 296%','먹골역 실제 도보 동별 차이']},{name:'이문대우 1차',s:[8,7.5,6.5,8,7.5],plus:['신이문역 약 257m','84㎡ 대표 지분 10.2평','신이문 재개발·생활인프라'],minus:['초등 통학 약 11분','24평급 없음·84㎡ 저층거래 기준','높은 용적률·재건축 미확정']},{name:'이문현대',s:[7.5,7.5,8,8,7],plus:['59㎡ 8.5억 저층 거래·진입가','국공립 어린이집 약 90m','신이문역 근접·601세대'],minus:['84㎡ 9.9억은 예산 초과','초등 통학 약 13분','용적률 338%대·84㎡ 지분 약 8.7평']}];window.REPORT_ASSESS=assess;function judge(){if(window.CMP_EVAL)return window.CMP_EVAL();let w=[...document.querySelectorAll('[data-weight]')].map(x=>Math.max(0,+x.value||0));let sum=w.reduce((a,b)=>a+b,0);let list=assess.map(x=>({...x,score:sum?x.s.reduce((a,b,i)=>a+b*w[i]/10,0)*100/sum:0})).sort((a,b)=>b.score-a.score);$('judgeCards').innerHTML=list.map((x,i)=>'<article class="judge-card cx-'+CXK[x.name]+'"><div class="judge-head"><h3><i class="cx-dot"></i>'+x.name+'</h3><span class="judge-rank">'+(i+1)+'위</span></div><div class="judge-score">'+x.score.toFixed(1)+'<small> / 100점</small></div>'+x.s.map((v,j)=>'<div class="judge-line"><span>'+factors[j]+'</span><div class="track"><div class="fill" style="width:'+v*10+'%"></div></div><b>'+v.toFixed(1)+'</b></div>').join('')+'<div class="procon"><div><b>장점</b><ul>'+x.plus.map(y=>'<li>'+y+'</li>').join('')+'</ul></div><div><b>단점</b><ul>'+x.minus.map(y=>'<li>'+y+'</li>').join('')+'</ul></div></div></article>').join('')};document.querySelectorAll('[data-weight]').forEach(e=>e.addEventListener('input',judge));judge();function contribution(){let n=num('memberPrice')-num('oldValue')*num('ratioValue')/100; $('contributionOut').innerHTML='가정 권리가액 <b>'+fmt(num('oldValue')*num('ratioValue')/100)+'</b> · '+(n>=0?'추가분담금 ':'환급 가정 ')+'<b>'+fmt(Math.abs(n))+'</b> · 기타 이주비 포함 순부담 '+fmt(n+num('moveValue'))};['memberPrice','oldValue','ratioValue','moveValue'].forEach(x=>$(x).addEventListener('input',contribution));contribution();const series=[[[8.016,8.25,8.4125,8.95,9.0125,10.35],'#ed6700'],[[7.55,8.13,7.7,8.1,8.99,10.05],'#a234c7'],[[7.35,7.8,8.215,8.2,9.65,null],'#109595']];const X=i=>70+i*106,Y=v=>265-(v-7)*65;let chart='';for(let v=7;v<=11;v++){chart+='<path d="M65 '+Y(v)+'H610" stroke="#e5e8eb"/><text x="56" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#6b7684">'+v+'억</text>'}['24상','24하','25상','25하','26상','26하'].forEach((v,i)=>chart+='<text x="'+X(i)+'" y="291" text-anchor="middle" font-size="12" fill="#6b7684">'+v+'</text>');series.forEach(([a,c])=>{let pts=a.map((v,i)=>v===null?null:X(i)+','+Y(v)).filter(Boolean);chart+='<polyline points="'+pts.join(' ')+'" stroke="'+c+'" stroke-width="3" fill="none"/>';a.forEach((v,i)=>{if(v!==null)chart+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="'+c+'"><title>'+v+'억</title></circle>'})});$('historyChart').innerHTML=chart;const choices=rows.filter(r=>r[2]>=59);$('upChoice').innerHTML=choices.map((r,i)=>'<option value="'+i+'">'+r[0]+' '+r[1]+'평 · '+r[3].toFixed(2)+'억</option>').join('');$('upChoice').value=String(choices.findIndex(r=>r[0]==='이문현대'&&r[2]<60));function loanStats(loan,rate,years){let i=rate/1200,n=360,m=years*12;let pm=i?loan*i/(1-Math.pow(1+i,-n)):loan/n;let b=i?loan*Math.pow(1+i,m)-pm*(Math.pow(1+i,m)-1)/i:loan-pm*m;return {pm,b:Math.max(0,b),paid:pm*m,interest:pm*m-(loan-Math.max(0,b))}}function maxLoan(p){return Math.min(p*.4,p<=15?6:p<=25?4:2)}function upgrade(){let p=window.TSUP&&TSUP.ok()?TSUP.P():choices[+$('upChoice').value][3],cash=num('upCash'),loan=Math.max(0,num('upLoan')),rate=Math.max(0,num('upRate')),repair=num('upRepair')/10000,annual=num('upAnnual')/10000,save=num('upSave')/10000,waitSave=num('upWaitSave')/10000,res=num('upReserve'),available=cash-(p-loan)-p*.04-repair;let warn=[];if(loan>(window.TSUP&&TSUP.ok()?TSUP.maxLoan(p):maxLoan(p))+.00001)warn.push('대출 가정이 현행 LTV·가격별 한도를 초과합니다.');if(available<0)warn.push('최초 매수 자금 '+fmt(-available)+' 부족. 아래는 추가 자금 조달을 가정한 비교입니다.');if(available<res)warn.push('초기 예비자금이 부족합니다.');$('upWarning').innerHTML='<b>최초 매수 후 잔여 현금 '+fmt(available)+'</b> · 월 원리금 약 '+Math.round(loanStats(loan,rate,1).pm*10000)+'만원<br>'+(warn.length?'<span class="warn-text">'+warn.join(' ')+'</span>':'DSR·은행 담보평가 등은 별도 확인 필요.');$('upgradeRows').innerHTML=[4,9].map(y=>{let st=loanStats(loan,rate,y),sale=p*Math.pow(Math.max(0,1+num('upGrowth')/100),y),target=num('upTarget')*Math.pow(Math.max(0,1+num('upTargetGrowth')/100),y),fund=available+save*y*12+sale*.99-st.b,wait=cash+waitSave*y*12,need=target*1.04+res-maxLoan(target),gap=need-fund,wgap=need-wait;return '<tr><td><b>'+(2026+y)+'년</b></td><td>'+fmt(sale)+'<br><small>잔액 '+fmt(st.b)+'</small></td><td>'+fmt(fund)+'</td><td>'+fmt(wait)+'</td><td>'+fmt(target)+'</td><td>'+fmt(need)+'</td><td class="'+(gap>0?'val-minus':'val-plus')+'"><span class="sign">'+(gap>0?'부족':'여유')+'</span> '+fmt(Math.abs(gap))+'</td><td class="'+(wgap>0?'val-minus':'val-plus')+'"><span class="sign">'+(wgap>0?'부족':'여유')+'</span> '+fmt(Math.abs(wgap))+'</td></tr>'}).join('');$('holdingRows').innerHTML=[5,10].map(y=>{let st=loanStats(loan,rate,y),other=repair+annual*y,acq=p*.04;return '<tr><td>'+y+'년</td><td>'+fmt(st.paid)+'</td><td>'+fmt(st.interest)+'</td><td>'+fmt(other)+'</td><td>'+fmt(acq)+'</td><td><b>'+fmt(st.interest+other+acq)+'</b></td></tr>'}).join('')};document.querySelectorAll('#upgrade input,#upgrade select').forEach(e=>e.addEventListener('input',upgrade));$('upChoice').addEventListener('change',()=>{$('upLoan').value=window.TSUP&&TSUP.ok()?TSUP.loan():(choices[+$('upChoice').value][3]*.4).toFixed(2);upgrade()});upgrade();const checks=['출근시간에 현관→역 직접 걷기(유모차 동행) · 뚝섬·봉은사 환승 시간 확인','어린이집 0~2세반 및 형제 동시입소 문의','유치원 모집 및 방과후·차량 확인','초등학교 정문까지 횡단보도·보행로 확인','평면도: 방3·화2, 확장 여부·수납공간','밤 9시 실제 주차 및 지하 연결 확인','엘리베이터·배관·누수·결로·층간소음 · 동별 일조·철도/대로 소음 확인','인테리어 견적 및 장기수선충당금 확인','등기부 대지권, 용도지역, 정비사업 공고(정보몽땅 자체 정비구역) · 실거래 취소 여부 확인','희망 동·층 최근 거래·매물 가격 확인','은행 DSR 사전 상담 및 잔금일 현금화 계획'];$('checkRows').innerHTML=checks.map((c,i)=>'<label><input type="checkbox" data-check="'+i+'">'+c+'</label>').join('');function progress(){let vals=[...document.querySelectorAll('[data-check]')].map(e=>e.checked);$('checkProgress').textContent=vals.filter(Boolean).length+' / '+vals.length+' 항목 확인';try{localStorage.setItem('house-inspection-v1',JSON.stringify(vals))}catch{}}try{let saved=JSON.parse(localStorage.getItem('house-inspection-v1')||'[]');document.querySelectorAll('[data-check]').forEach((e,i)=>e.checked=!!saved[i])}catch{}document.querySelectorAll('[data-check]').forEach(e=>e.addEventListener('change',progress));progress();})();
 </script><script>
 /* v4.2: 2단 메뉴. 보이는 섹션의 하위 메뉴를 표시하고, 그 상위 메뉴를 펼친다 */
 (()=>{const nav=document.querySelector('.toc');if(!nav)return;const tops=[...nav.querySelectorAll('.toc-top')],subs=[...nav.querySelectorAll('.toc-sub')],bn=[...document.querySelectorAll('.bottomnav a[data-g]')];
@@ -605,6 +605,57 @@ if(openG!==best.g)setGroup(best.g);center(best.a.parentElement,best.a)}
 function go(e){const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&el.tagName==='DETAILS')el.open=true;if(a.dataset.g)setGroup(a.dataset.g)}
 nav.addEventListener('click',go);bn.forEach(a=>a.addEventListener('click',go));
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(pick)}},{passive:true});window.addEventListener('resize',()=>{cur=null;pick()});pick();})();
+</script><script>
+/* v6 L-trust 공용(일찍 로드: #recommend·#seoul 스크립트보다 앞). window.TS · window.COMMUTE
+   - TS.P(s): 내 조건 기준가(PREFS.basis) - 'recent'면 최근 실거래(1~3층 제외인데 최근이 저층이면 6개월 중위), 아니면 6개월 중위. #recommend·비교표(MX.priceOf)와 같은 규칙
+   - TS.nb(n)/TS.nt(n): 가격 옆 '거래 n건' 배지(html/글자), 3건 미만 ⚠
+   - COMMUTE.get(it) → {min, src:'naver'|'tmap'|'est', date, qdate, at, ttuk, bong, far, tr} : 네이버 07:30 실측 → TMAP → 직선거리 추정. 시간대 제한 경로(N○○ 심야, 8○○○ 새벽·맞춤) 제외 */
+(()=>{
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pf=()=>{try{return window.PREFS&&PREFS.get?PREFS.get():{}}catch(e){return {}}};
+const TS=window.TS=window.TS||{};
+TS.esc=esc;
+TS.basis=()=>pf().basis==='recent'?'recent':'med';
+TS.bl=()=>TS.basis()==='recent'?'최근 실거래':'6개월 중위가';
+TS.src=s=>{if(!s)return 'med';const rc=s.recent||{};if(TS.basis()==='recent'&&rc.a){if(pf().low===false&&rc.f!=null&&rc.f<=3)return 'medLow';return 'recent'}return 'med'};
+TS.P=s=>s?(TS.src(s)==='recent'?s.recent.a/1e4:s.med/1e4):null;
+TS.nb=n=>n==null?'':' <span class="tag ts-n'+(n<3?' warn':' b-grey')+'" title="'+(n<3?'6개월 거래 3건 미만 · 가격 표본이 적음':'6개월 실거래 건수')+'">'+(n<3?'⚠ ':'')+'거래 '+n+'건</span>';
+TS.nt=n=>n==null?'':' (거래 '+n+'건'+(n<3?' ⚠':'')+')';
+/* ---------- 통근 ---------- */
+const LIMITED=/(^|[:\s(>])(N\d{1,3}|8\d{3})(?=[(\s>]|$)/;
+let NV=null,tried=false;const subs=[];
+function kst(iso){try{const d=new Date(new Date(iso).getTime()+9*3600e3);return d.toISOString().slice(0,10)}catch(e){return ''}}
+function load(){if(tried)return;tried=true;const SD=window.SEOUL_DATA;
+ if(SD){NV=SD.naver||null;return}
+ try{fetch('data/seoul/commute_naver.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){NV=j;subs.forEach(f=>{try{f()}catch(e){console.error(e)}})}}).catch(()=>{})}catch(e){}}
+function nvLeg(l){return l&&l.min!=null&&!l.limited&&!l.excluded?l:null}
+function tmLeg(l){if(!l)return null;const c=[l].concat(l.alt||[]).filter(x=>x&&x.min!=null&&!LIMITED.test(String(x.summary||'')));
+ return c.length?c.sort((a,b)=>a.min-b.min)[0]:null}
+const cache=new Map();let ver=0;
+function get(it){if(!it)return null;load();const key=it.id+'|'+ver+'|'+(it.tmap?1:0)+'|'+it.estMin;if(cache.has(key))return cache.get(key);let r=null;
+ const n=NV&&NV.items&&NV.items[it.id];
+ if(n){const a=nvLeg(n.ttuk),b=nvLeg(n.bong);if(a&&b){const far=a.min>=b.min?'ttuk':'bong',f=far==='ttuk'?a:b;
+  r={min:Math.max(a.min,b.min),src:'naver',far,tr:f.tr,at:f.at||'07:30',date:f.date||'',qdate:kst(NV.generatedAt),ttuk:a.min,bong:b.min}}}
+ if(!r&&it.tmap){const a=tmLeg(it.tmap.ttuk),b=tmLeg(it.tmap.bong);if(a&&b)r={min:Math.max(a.min,b.min),src:'tmap',far:a.min>=b.min?'ttuk':'bong',at:'07:50',date:String(it.tmap.at||''),ttuk:a.min,bong:b.min}}
+ if(!r&&it.estMin!=null)r={min:it.estMin,src:'est'};
+ cache.set(key,r);return r}
+const dd=d=>d?String(d).slice(2).replace(/-/g,'.'):'';
+/* 표시 글자: 네이버 07:30 실측(26.12.06 조회) / TMAP 07:50 확인 / 추정(직선거리) */
+function label(c){if(!c)return '';if(c.src==='naver')return '네이버 '+(c.at||'07:30')+' 실측'+(c.qdate?'('+dd(c.qdate)+' 조회)':'');if(c.src==='tmap')return 'TMAP '+(c.at||'07:50')+' 확인';return '추정(직선거리)'}
+function short(c){return c?(c.src==='naver'?'네이버 실측':c.src==='tmap'?'TMAP':'추정'):''}
+function txt(it){const c=get(it);if(!c)return '—';return (c.src==='est'?'약 ':'')+c.min+'분('+label(c)+')'}
+function tag(it){const c=get(it);if(!c||c.src==='est')return '';return '<span class="tag '+(c.src==='naver'?'b-green':'b-blue')+'">'+short(c)+' '+c.min+'분</span>'}
+function html(it,o){const c=get(it);if(!c)return '—';o=o||{};
+ return '<span class="ts-cm ts-cm-'+c.src+'"'+(c.src==='est'?' title="직선거리로 만든 대략값(실측 전)"':'')+'>'+(c.src==='est'?'약 ':'')+c.min+'분</span> <small class="ts-cm-src">'+esc(label(c))+'</small>'+
+  (o.legs&&c.ttuk!=null?'<small class="ts-cm-legs">뚝섬 '+c.ttuk+' · 봉은사 '+c.bong+'분</small>':'')}
+/* #seoul 목록 칸(기존 cm() 대체) */
+function cell(it){const c=get(it);if(!c)return '<div data-l="통근(먼 곳)" class="sd-cm">—</div>';
+ return '<div data-l="통근(먼 곳)" class="sd-cm'+(c.src==='est'?'':' ok')+' ts-cm-'+c.src+'" title="'+esc(c.src==='est'?'직선거리로 추정한 값입니다. 실측 전이며 실제와 다를 수 있습니다.':label(c)+' · 뚝섬 '+c.ttuk+'분 · 봉은사 '+c.bong+'분')+'">'+(c.src==='est'?'약 ':'')+c.min+'분<small>'+esc(short(c))+'</small></div>'}
+function onLoad(f){subs.push(f)}
+/* 네이버 자료가 늦게 오면 기존 렌더를 다시 돌림 */
+onLoad(()=>{ver++;cache.clear();try{window.CMP_REC&&CMP_REC();window.CMP_EVAL&&CMP_EVAL();window.CMPV&&CMPV.later&&CMPV.later();window.MX&&MX.later&&MX.later()}catch(e){console.error(e)}});
+window.COMMUTE={get,label,short,txt,tag,html,cell,onLoad,naver:()=>(load(),NV),LIMITED,reset:()=>{ver++;cache.clear()}};
+})();
 </script><script>
 /* v5-B: 비교 단지 선택 공유 상태 window.CMP
    ids: 후보 id 배열(서울 후보 DB의 id, DB에 없는 기존 단지는 'orig:<key>')
@@ -668,7 +719,7 @@ window.CMP=CMP})();
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eok=v=>(Math.round(v/100)/100).toFixed(2)+'억';
 const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
-function sizesTxt(it){const s=(it.sizes||[]).filter(s=>s.inRange!==false);if(!s.length)return it.inDb?'범위 안 면적대 없음':'DB에 없음 · 수동 자료';return s.map(s=>C.sizeLabel(s.b)+' '+eok(s.med)+(s.n<3?'('+s.n+'건)':'')).join(' · ')}
+function sizesTxt(it){const s=(it.sizes||[]).filter(s=>s.inRange!==false);if(!s.length)return it.inDb?'범위 안 면적대 없음':'DB에 없음 · 수동 자료';return s.map(s=>C.sizeLabel(s.b)+' '+eok(s.med)+' (거래 '+s.n+'건'+(s.n<3?' ⚠':'')+')').join(' · ')}
 function meta(it){return [it.gu+' '+it.dong,it.year?it.year+'년':'',it.hhld?it.hhld.toLocaleString()+'세대':''].filter(Boolean).join(' · ')}
 let toastT=0;function toast(t){let el=document.getElementById('cmpToast');if(!el){el=document.createElement('div');el.id='cmpToast';el.className='cmp-toast';el.setAttribute('role','status');document.body.appendChild(el)}
  el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -695,7 +746,7 @@ function results(){const box=$('cmpResults');if(!box)return;
  all.sort((a,b)=>(C.has(b.id)-C.has(a.id))||(b.hhld||0)-(a.hhld||0));
  list=all.slice(0,30).map(it=>C.items().find(x=>x.id===String(it.id))||{...it,name:C.labelOf(it.id),curated:C.ORIG.some(o=>o.id===String(it.id)),inDb:true,cls:''});
  box.innerHTML=(all.length?list.map(row).join(''):'<div class="rc-empty">검색 결과가 없습니다. 서울 후보 DB는 최근 6개월 거래가 있는 300세대 이상 단지만 담고 있습니다.</div>')+(all.length>30?'<div class="cmp-r"><div class="t2">'+all.length+'개 중 세대수 많은 30개만 보여줍니다. 검색어를 더 입력하세요.</div></div>':'');paintToggles()}
-function row(it){const on=C.has(it.id);return '<div class="cmp-r'+(on?' on':'')+'"><div><div class="t1">'+(it.cls?'<i class="cx-dot '+it.cls+'"></i>':'')+esc(it.name||it.nm)+(it.curated?'<span class="tag b-blue">기존 4개</span>':'')+(it.tmap?'<span class="tag b-green">TMAP 확인</span>':'')+'</div><div class="t2">'+esc(meta(it))+' · '+esc(sizesTxt(it))+'</div></div><button type="button" class="cmp-btn" data-cmp-toggle="'+esc(it.id)+'" data-on="빼기" data-off="담기" aria-pressed="'+on+'">'+(on?'빼기':'담기')+'</button></div>'}
+function row(it){const on=C.has(it.id);return '<div class="cmp-r'+(on?' on':'')+'"><div><div class="t1">'+(it.cls?'<i class="cx-dot '+it.cls+'"></i>':'')+esc(it.name||it.nm)+(it.curated?'<span class="tag b-blue">기존 4개</span>':'')+(window.COMMUTE?COMMUTE.tag(it):(it.tmap?'<span class="tag b-green">TMAP 확인</span>':''))+'</div><div class="t2">'+esc(meta(it))+' · '+esc(sizesTxt(it))+'</div></div><button type="button" class="cmp-btn" data-cmp-toggle="'+esc(it.id)+'" data-on="빼기" data-off="담기" aria-pressed="'+on+'">'+(on?'빼기':'담기')+'</button></div>'}
 function all(){chips();bars();results();paintToggles()}
 let qt=0;const later=()=>{clearTimeout(qt);qt=setTimeout(results,120)};
 if($('cmpQ')){$('cmpQ').addEventListener('input',later);$('cmpGu').addEventListener('change',results);
@@ -754,7 +805,7 @@ function reason(x){const r=[];if(x.g===1)r.push('바로 매수 가능');else if(
  if(x.price>15)r.push('15억 초과 주택은 실제 대출 상한이 더 낮음');return r.filter(Boolean).join(' · ')}
 function sizeTxt(x){if(x.src==='mine')return (x.py?pf(x.py)+' · ':'')+'전용 '+esc(x.area)+'㎡ · '+(x.floor==null?'층 미입력':x.floor+'층');
  const rc=x.rc;return BL[x.b]+(rc.ar?' · 최근 전용 '+(Math.round(rc.ar*100)/100)+'㎡':'')+(x.src==='recent'?' · '+rc.f+'층 · '+d8(rc.d):'')}
-function item(x){const sc=x.score==null?'-':x.score.toFixed(1);return '<div class="rc-item '+x.it.cls+'" data-g="'+x.g+'"><div class="rc-main"><div class="t1"><i class="cx-dot"></i><b>'+esc(x.it.name)+'</b>'+badges(x)+'</div><div class="t2">'+esc(x.it.gu+' '+x.it.dong)+' · '+sizeTxt(x)+'</div><div class="t3">'+reason(x)+(x.memo?' · '+esc(x.memo):'')+'</div></div><div data-l="기준가">'+fmtP(x.price)+'</div><div data-l="필요 자기자금">'+fmt(x.need)+'</div><div data-l="잔여/부족">'+signed(x.d)+'</div><div data-l="월 원리금">'+Math.round(x.pmt).toLocaleString()+'만원</div><div data-l="자동 점수" class="v-score">'+sc+'</div></div>'}
+function item(x){const sc=x.score==null?'-':x.score.toFixed(1);return '<div class="rc-item '+x.it.cls+'" data-g="'+x.g+'"><div class="rc-main"><div class="t1"><i class="cx-dot"></i><b>'+esc(x.it.name)+'</b>'+badges(x)+'</div><div class="t2">'+esc(x.it.gu+' '+x.it.dong)+' · '+sizeTxt(x)+'</div><div class="t3">'+reason(x)+(x.memo?' · '+esc(x.memo):'')+'</div></div><div data-l="기준가">'+fmtP(x.price)+(window.TS&&x.src!=='mine'?TS.nb(x.n):'')+'</div><div data-l="필요 자기자금">'+fmt(x.need)+'</div><div data-l="잔여/부족">'+signed(x.d)+'</div><div data-l="월 원리금">'+Math.round(x.pmt).toLocaleString()+'만원</div><div data-l="자동 점수" class="v-score">'+sc+'</div></div>'}
 const TH='<div class="rc-item rc-th" aria-hidden="true"><div class="rc-main">단지 · 면적대</div><div>기준가</div><div>필요 자기자금</div><div>잔여/부족</div><div>월 원리금</div><div>자동 점수</div></div>';
 const LAB=['① 바로 매수 가능','② 조금 부족','③ 예산 초과'];
 function render(){const {its,list,sc,tol}=classify();const G=[1,2,3].map(g=>list.filter(x=>x.g===g));
@@ -769,10 +820,10 @@ function render(){const {its,list,sc,tol}=classify();const G=[1,2,3].map(g=>list
  $('rcComplex').innerHTML=ranked.map(r=>{const rows=list.filter(x=>x.it.id===r.it.id&&x.src!=='mine');const ok=rows.filter(x=>x.g===1).sort((a,b)=>C.order(b.b)-C.order(a.b)||a.price-b.price)[0];let ds;
   if(!r.it.inDb)ds='서울 후보 DB에서 찾지 못해 면적대 가격이 없습니다';
   else if(!rows.length)ds='지금 면적 조건에 맞는 9억~12억 범위 면적대 없음';
-  else if(ok)ds='살 수 있는 가장 넓은 면적대 <b>'+BL[ok.b]+'</b> ('+fmtP(ok.price)+') '+signed(ok.d);
-  else{const n=rows.slice().sort((a,b)=>b.d-a.d)[0];ds='바로 살 면적대 없음 · 가장 가까운 '+BL[n.b]+' '+fmtP(n.price)+' '+signed(n.d)}
+  else if(ok)ds='살 수 있는 가장 넓은 면적대 <b>'+BL[ok.b]+'</b> ('+fmtP(ok.price)+')'+(window.TS?TS.nb(ok.n):'')+' '+signed(ok.d);
+  else{const n=rows.slice().sort((a,b)=>b.d-a.d)[0];ds='바로 살 면적대 없음 · 가장 가까운 '+BL[n.b]+' '+fmtP(n.price)+(window.TS?TS.nb(n.n):'')+' '+signed(n.d)}
   const man=r.man?'<small class="rc-man">수동 평가 '+r.man.score.toFixed(1)+'</small>':'';
-  return '<div class="rc-cx '+r.it.cls+'"><span class="rc-rank">'+r.rank+'위</span><div><div class="nm"><i class="cx-dot"></i>'+esc(r.it.name)+(r.it.curated?' <span class="tag b-blue">기존</span>':'')+'</div><div class="ds">'+esc(r.it.gu+' '+r.it.dong)+(r.it.year?' · '+r.it.year+'년':'')+(r.it.hhld?' · '+r.it.hhld.toLocaleString()+'세대':'')+' · '+ds+'</div></div><div class="sc">'+(r.score==null?'-':r.score.toFixed(1))+'<small> 자동</small>'+man+'</div></div>'}).join('');
+  return '<div class="rc-cx '+r.it.cls+'"><span class="rc-rank">'+r.rank+'위</span><div><div class="nm"><i class="cx-dot"></i>'+esc(r.it.name)+(r.it.curated?' <span class="tag b-blue">기존</span>':'')+(window.TSR?TSR.badge(r.it):'')+'</div><div class="ds">'+esc(r.it.gu+' '+r.it.dong)+(r.it.year?' · '+r.it.year+'년':'')+(r.it.hhld?' · '+r.it.hhld.toLocaleString()+'세대':'')+' · '+ds+'</div></div><div class="sc">'+(r.score==null?'-':r.score.toFixed(1))+'<small> 자동</small>'+man+'</div></div>'}).join('');
  const desc=['필요 자기자금 ≤ 보유자금+예비자금 (잔여 0 이상)','부족액 '+fmt(tol)+' 이하 · 추가 저축·협상 필요','부족액 '+fmt(tol)+' 초과'];
  $('rcGroups').innerHTML=G.map((g,i)=>'<div class="rc-group" id="rcG'+(i+1)+'"><div class="rc-ghead"><h3>'+LAB[i]+'</h3><span class="tag'+(i===0?' b-blue':'')+'">'+g.length+'개</span></div><p class="small rc-gdesc">'+desc[i]+' · 자동 점수 높은 순, 같으면 가격 낮은 순</p>'+(g.length?'<div class="rc-list">'+TH+g.map(item).join('')+'</div>':'<div class="rc-empty">지금 조건에서는 '+LAB[i].slice(2)+' 후보가 없습니다.</div>')+'</div>').join('');
  const w=[...document.querySelectorAll('[data-weight]')].map(x=>x.value);const sum=w.reduce((a,b)=>a+(Math.max(0,+b||0)),0);
@@ -843,7 +894,7 @@ function sdMoney(P, o) {
 function sdPickSize(it, o) {
   const sizes = (it.sizes || []).filter(s => s.inRange !== false && s.n >= (o.minTrades || 2) && SD_ORDER[s.b] >= (o.minArea || 59));
   if (!sizes.length) return null;
-  const ev = sizes.map(s => { const P = s.med / 10000; return { ...s, P, ...sdMoney(P, o) }; });
+  const ev = sizes.map(s => { const P = window.TS ? window.TS.P(s) : s.med / 10000; return { ...s, P, ...sdMoney(P, o) }; });
   const g1 = ev.filter(s => s.grp === 1).sort((a, b) => SD_ORDER[b.b] - SD_ORDER[a.b]);
   if (g1.length) return g1[0];
   return ev.sort((a, b) => a.need - b.need)[0];
@@ -861,8 +912,9 @@ function sdScore(it, o) {
   const sFut = 0.35 * (sdLin(it.vlRat, C.vlRat) ?? 5) + 0.25 * sdLin(age, C.age) + 0.25 * (sdLin(it.landPerHh, C.land) ?? 5) + 0.15 * sdLin(it.hhld, C.hhld);
   const sKid = 0.6 * sdLin(it.school ? it.school.m : 2000, C.school) + 0.4 * sdLin(it.ps3 ?? 0, C.ps3);
   const sPrice = Math.max(0, Math.min(10, 5 + s.margin * 10));
-  const tm = sdTmapMax(it);
-  const commute = tm ?? it.estMin;
+  const _cm = window.COMMUTE ? window.COMMUTE.get(it) : null; /* v6 L-trust: 네이버 실측 → TMAP → 추정 */
+  const tm = _cm ? (_cm.src !== 'est' ? _cm.min : null) : sdTmapMax(it);
+  const commute = tm ?? (_cm ? _cm.min : it.estMin);
   const sTr = 0.7 * sdLin(commute, C.commute) + 0.3 * sdLin(it.station ? it.station.m : 1500, C.station);
   const sLife = 0.6 * (sdLin(it.pkPerHh, C.parking) ?? 5) + 0.4 * sdLin(it.mart ? it.mart.m : 2000, C.mart);
   const s5 = [sFut, sKid, sPrice, sTr, sLife];
@@ -907,11 +959,11 @@ const S={data:null,meta:null,limit:50,f:{minArea:59,minHh:300,schoolMax:800,stat
 const num=(id,d)=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)?v:d};
 function money(){const D=SD_DEFAULTS.money;let w=[...document.querySelectorAll('[data-weight]')].map(x=>Math.max(0,+x.value||0));if(w.length!==5)w=D.w;
 return {cash:num('cash',D.cash),ltv:Math.max(0,Math.min(90,num('ltv',D.ltv))),reserve:num('reserve',D.reserve),tol:Math.max(0,num('rcTol',D.tol)),w,minTrades:2,year:new Date().getFullYear()}}
-function flags(it,r){const b=[];if(r.verified)b.push('<span class="tag b-green">TMAP 확인</span>');else if(r.commute>S.f.commuteMax)b.push('<span class="tag warn">통근 확인 필요</span>');
+function flags(it,r){if(window.TSR)return TSR.seoulFlags(it,r);const b=[];if(r.verified)b.push('<span class="tag b-green">TMAP 확인</span>');else if(r.commute>S.f.commuteMax)b.push('<span class="tag warn">통근 확인 필요</span>');
 if(r.size.n<=2)b.push('<span class="tag warn">거래 '+r.size.n+'건</span>');if(r.size.low>=.5)b.push('<span class="tag b-grey">저층 거래 많음</span>');
 if(it.vlRat==null)b.push('<span class="tag b-grey">용적률 미확인</span>');if(/주공|시영/.test(it.nm)&&it.year<=1990)b.push('<span class="tag b-grey">재건축 단계 확인</span>');
 if(r.size.P>15)b.push('<span class="tag b-red">15억 초과</span>');return b.join('')}
-function cm(it,r){const t=it.tmap;if(r.verified){const tip=['ttuk','bong'].map((k,i)=>(S.data.destinations||['뚝섬역','봉은사역'])[i]+' '+t[k].min+'분: '+t[k].summary).join('\n');
+function cm(it,r){if(window.COMMUTE)return COMMUTE.cell(it,r);const t=it.tmap;if(r.verified){const tip=['ttuk','bong'].map((k,i)=>(S.data.destinations||['뚝섬역','봉은사역'])[i]+' '+t[k].min+'분: '+t[k].summary).join('\n');
 return '<div data-l="통근(먼 곳)" class="sd-cm ok" title="'+esc(tip)+'">'+r.commute+'분<small>TMAP 확인</small></div>'}
 return '<div data-l="통근(먼 곳)" class="sd-cm" title="직선거리로 추정한 값입니다. TMAP 확인 전이며 실제보다 길게 나오는 편입니다.">약 '+r.commute+'분<small>추정</small></div>'}
 function cmpBtn(it){const on=!!(window.CMP&&window.CMP.has(it.id));return '<button type="button" class="sd-cmp'+(on?' on':'')+'" data-cmp-toggle="'+esc(it.id)+'" data-on="비교 빼기" data-off="비교 담기" aria-pressed="'+on+'">'+(on?'비교 빼기':'비교 담기')+'</button>'}
@@ -920,7 +972,7 @@ const map='https://map.kakao.com/link/map/'+encodeURIComponent(it.nm)+','+it.y+'
 const t2=[it.gu+' '+it.dong,it.year+'년',it.hhld.toLocaleString()+'세대',SD_SIZE_LABEL[s.b]+(rc.ar?' (전용 '+rc.ar+'㎡)':''),'6개월 '+s.n+'건',rc.d?'최근 '+rc.d.slice(2).replace(/-/g,'.')+' '+rc.f+'층 '+fmt(rc.a/1e4):''].filter(Boolean).join(' · ');
 const t3=[it.school?'초등 '+esc(it.school.n.replace(/^서울/,''))+' '+it.school.m+'m':'초등 정보 없음',it.station?esc(it.station.n)+' '+it.station.m+'m':'',it.ps3!=null?'어린이집·유치원 '+it.ps3+'곳(500m)':'',it.vlRat!=null?'용적률 '+Math.round(it.vlRat)+'%':'',it.pkPerHh!=null?'주차 '+it.pkPerHh+'대/세대':''].filter(Boolean).join(' · ')+' · <a href="'+map+'" target="_blank" rel="noopener">지도</a>';
 return '<div class="rc-item sd-item" data-g="'+s.grp+'"><div class="rc-main"><div class="t1"><span class="sd-rank">'+(i+1)+'</span><b>'+esc(it.nm)+'</b><span class="tag '+GL[s.grp][1]+'">'+GL[s.grp][0]+'</span>'+flags(it,r)+cmpBtn(it)+'</div><div class="t2">'+esc(t2)+'</div><div class="t3">'+t3+'</div></div>'+
-'<div data-l="6개월 중위가">'+fmt(s.P)+'</div><div data-l="필요 자기자금">'+fmt(s.need)+'</div><div data-l="잔여/부족">'+signed(s.margin)+'</div>'+cm(it,r)+'<div data-l="점수" class="v-score" title="미래가치 '+r.s5[0].toFixed(1)+' · 육아·학군 '+r.s5[1].toFixed(1)+' · 가격·대출 '+r.s5[2].toFixed(1)+' · 교통·통근 '+r.s5[3].toFixed(1)+' · 생활·주차 '+r.s5[4].toFixed(1)+'">'+r.score.toFixed(1)+'</div></div>'}
+'<div data-l="'+(window.TS?TS.bl():'6개월 중위가')+'">'+fmt(s.P)+(window.TS?TS.nb(s.n):'')+'</div><div data-l="필요 자기자금">'+fmt(s.need)+'</div><div data-l="잔여/부족">'+signed(s.margin)+'</div>'+cm(it,r)+'<div data-l="점수" class="v-score" title="미래가치 '+r.s5[0].toFixed(1)+' · 육아·학군 '+r.s5[1].toFixed(1)+' · 가격·대출 '+r.s5[2].toFixed(1)+' · 교통·통근 '+r.s5[3].toFixed(1)+' · 생활·주차 '+r.s5[4].toFixed(1)+'">'+r.score.toFixed(1)+'</div></div>'}
 const TH='<div class="rc-item rc-th" aria-hidden="true"><div class="rc-main">단지 · 후보 평형</div><div>6개월 중위가</div><div>필요 자기자금</div><div>잔여/부족</div><div>통근(먼 곳)</div><div>점수</div></div>';
 function render(){if(!S.data)return;const o=money(),f=S.f;
 $('sdCond').innerHTML='지금 조건: 보유자금 '+o.cash+'억 + 예비자금 '+o.reserve+'억 = 쓸 수 있는 돈 <b>'+(Math.round((o.cash+o.reserve)*100)/100)+'억</b> · 대출비율 '+(window.PREFS&&PREFS.get().firstHome?'70%(생애최초, 최대 6억)':o.ltv+'%')+' · \'조금 부족\' 허용 '+o.tol+'억 · 가중치 '+o.w.join('/')+' (미래가치/육아·학군/가격·대출/교통·통근/생활·주차, <a href="#prefs">내 조건</a>에서 변경)';
@@ -936,12 +988,12 @@ if(guSel.size)$('sdCond').innerHTML+=' · 지역 <b>'+esc(guLabel())+'</b>';
 const key={score:(a,b)=>b.r.score-a.r.score,price:(a,b)=>a.r.size.P-b.r.size.P||b.r.score-a.r.score,commute:(a,b)=>a.r.commute-b.r.commute||b.r.score-a.r.score}[f.sort];pass.sort(key);
 const cnt=g=>pass.filter(x=>x.r.size.grp===g).length,ver=pass.filter(x=>x.r.verified).length;
 const top=pass.slice().sort((a,b)=>b.r.score-a.r.score)[0];const m=S.meta;
-let topHtml=top?'<span class="tag b-blue">지금 조건 점수 1위</span><span class="big">'+esc(top.it.nm)+'</span><small>'+esc(top.it.gu+' '+top.it.dong)+' · '+SD_SIZE_LABEL[top.r.size.b]+' '+fmt(top.r.size.P)+' · '+signed(top.r.size.margin)+' · 점수 '+top.r.score.toFixed(1)+'</small>':'<span class="tag">지금 조건 점수 1위</span><span class="big">후보 없음</span><small>필터를 넓히거나 \'③ 예산 초과까지\'를 눌러 보세요.</small>';
+let topHtml=top?'<span class="tag b-blue">지금 조건 점수 1위</span><span class="big">'+esc(top.it.nm)+'</span><small>'+esc(top.it.gu+' '+top.it.dong)+' · '+SD_SIZE_LABEL[top.r.size.b]+' '+fmt(top.r.size.P)+(window.TS?TS.nb(top.r.size.n):'')+' · '+signed(top.r.size.margin)+' · 점수 '+top.r.score.toFixed(1)+'</small>':'<span class="tag">지금 조건 점수 1위</span><span class="big">후보 없음</span><small>필터를 넓히거나 \'③ 예산 초과까지\'를 눌러 보세요.</small>';
 $('sdSummary').innerHTML='<div class="card rc-top sd-top">'+topHtml+'</div>'+
 '<div class="card rc-cnt"><span class="tag">조건 통과</span><span class="big">'+pass.length+'개</span><small>① '+cnt(1)+' · ② '+cnt(2)+(f.show3?' · ③ '+cnt(3):'')+(guSel.size?' · '+esc(guLabel())+' (서울 전체 '+passAll.length+'개)':'')+'</small></div>'+
-'<div class="card rc-cnt"><span class="tag b-green">TMAP 통근 확인</span><span class="big">'+ver+'개</span><small>통과 단지 중 · 하루 5개씩 추가</small></div>'+
+'<div class="card rc-cnt"><span class="tag b-green">통근 실측 확인</span><span class="big">'+ver+'개</span><small>통과 단지 중 · 하루 5개씩 추가</small></div>'+
 '<div class="card rc-cnt"><span class="tag b-grey">데이터 기준</span><span class="big" style="font-size:18px">'+(m&&m.generatedAtKST?esc(m.generatedAtKST.slice(5).replace('-','.')):'-')+'</span><small>'+(m&&m.window?'계약 '+esc(m.window.from.slice(2).replace(/-/g,'.'))+'~'+esc(m.window.to.slice(2).replace(/-/g,'.'))+' · ':'')+'후보 '+S.data.items.length+'개 중</small></div>';
-$('sdList').innerHTML=pass.length?TH+pass.slice(0,S.limit).map(row).join(''):'<div class="rc-empty">'+(guSel.size&&passAll.length?'고른 구('+esc(guLabel())+')에는 지금 조건에 맞는 단지가 없습니다. 구를 더 고르거나 \'서울 전체\'를 누르세요. 서울 전체로는 '+passAll.length+'개입니다.':'지금 조건에 맞는 단지가 없습니다. 초등학교·지하철역 거리나 통근 상한을 넓혀 보세요.')+'</div>';
+$('sdList').innerHTML=pass.length?(window.TS?TH.replace('<div>6개월 중위가</div>','<div>'+TS.bl()+'</div>'):TH)+pass.slice(0,S.limit).map(row).join(''):'<div class="rc-empty">'+(guSel.size&&passAll.length?'고른 구('+esc(guLabel())+')에는 지금 조건에 맞는 단지가 없습니다. 구를 더 고르거나 \'서울 전체\'를 누르세요. 서울 전체로는 '+passAll.length+'개입니다.':'지금 조건에 맞는 단지가 없습니다. 초등학교·지하철역 거리나 통근 상한을 넓혀 보세요.')+'</div>';
 const more=$('sdMore');more.hidden=pass.length<=S.limit;more.textContent='50개 더 보기 ('+Math.min(S.limit,pass.length)+' / '+pass.length+')'}
 document.querySelectorAll('#seoul [data-sd]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sd;let v=b.dataset.v;S.f[k]=k==='sort'?v:+v;S.limit=50;
 document.querySelectorAll('#seoul [data-sd="'+k+'"]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});render()}));
@@ -977,16 +1029,16 @@ function autoPros(it,r){const p=[],m=[];
  if(it.pkPerHh!=null)(it.pkPerHh>=1.1?p:m).push('세대당 주차 '+it.pkPerHh+'대');
  if(it.vlRat==null)m.push('용적률 미확인(미래가치 5점 처리)');else if(it.vlRat<=220)p.push('용적률 '+Math.round(it.vlRat)+'%');else if(it.vlRat>=300)m.push('용적률 '+Math.round(it.vlRat)+'%');
  if(r&&r.size.n<3)m.push(C.sizeLabel(r.size.b)+' 거래 '+r.size.n+'건(표본 적음)');
- if(r&&!r.verified)m.push('통근 약 '+r.commute+'분(직선거리 추정)');else if(r)p.push('TMAP 통근 '+r.commute+'분');
- return {p:p.slice(0,4),m:m.slice(0,4)}}
+ if(r&&!r.verified)m.push('통근 약 '+r.commute+'분(직선거리 추정)');else if(r)p.push((window.COMMUTE?COMMUTE.short(COMMUTE.get(it)):'TMAP')+' 통근 '+r.commute+'분');
+ return {p:p.slice(0,4),m:window.TSR?TSR.minus(it,r):m.slice(0,4)}}
 function sig(d){return '<span class="'+(d<0?'val-minus':'val-plus')+'">'+(d<0?'부족 ':'잔여 ')+fmt(Math.abs(d))+'</span>'}
 function render(){const its=C.items();const list=its.map(it=>({it,r:C.autoScore(it),man:C.manualScore(it)}));
  list.sort((a,b)=>(b.r?b.r.score:-1)-(a.r?a.r.score:-1));
  const h=document.querySelector('#evaluate .judge-head h2');if(h)h.textContent='매수 판단 · 선택 단지 '+its.length+'개 순위';
  box.innerHTML=list.map((x,i)=>{const it=x.it,r=x.r;const s5=r?r.s5:(x.man?x.man.s5:[0,0,0,0,0]);
   const pc=x.man?{p:x.man.plus.map(esc),m:x.man.minus.map(esc)}:autoPros(it,r);
-  const sub=r?'점수 기준: '+C.sizeLabel(r.size.b)+' 6개월 중위 '+fmt(r.size.P)+' ('+r.size.n+'건) · '+sig(r.size.margin)+' · 통근 '+(r.verified?'TMAP ':'추정 약 ')+r.commute+'분':(it.inDb?'9억~12억 범위 안 면적대가 없어 자동 점수를 못 냈습니다':'서울 후보 DB에 없어 자동 점수를 못 냈습니다');
-  return '<article class="judge-card '+it.cls+'"><div class="judge-head"><h3><i class="cx-dot"></i>'+esc(it.name)+'</h3><span class="judge-rank">'+(i+1)+'위</span></div>'+
+  const sub=r?'점수 기준: '+C.sizeLabel(r.size.b)+' '+(window.TS?TS.bl():'6개월 중위')+' '+fmt(r.size.P)+(window.TS?TS.nb(r.size.n):' ('+r.size.n+'건)')+' · '+sig(r.size.margin)+' · 통근 '+(window.COMMUTE?COMMUTE.txt(it):(r.verified?'TMAP ':'추정 약 ')+r.commute+'분'):(it.inDb?'9억~12억 범위 안 면적대가 없어 자동 점수를 못 냈습니다':'서울 후보 DB에 없어 자동 점수를 못 냈습니다');
+  return '<article class="judge-card '+it.cls+'"><div class="judge-head"><h3><i class="cx-dot"></i>'+esc(it.name)+(window.TSR?TSR.badge(it):'')+'</h3><span class="judge-rank">'+(i+1)+'위</span></div>'+
   '<div class="judge-score judge-auto">'+(r?r.score.toFixed(1):'-')+'<small> / 100점 · 자동 점수</small>'+(x.man?'<span class="man">수동 평가 '+x.man.score.toFixed(1)+'점</span>':'')+'</div>'+
   '<p class="judge-sub">'+esc(it.gu+' '+it.dong)+(it.year?' · '+it.year+'년':'')+(it.hhld?' · '+it.hhld.toLocaleString()+'세대':'')+'<br>'+sub+'</p>'+
   s5.map((v,j)=>'<div class="judge-line"><span>'+F[j]+'</span><div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,v*10))+'%"></div></div><b>'+v.toFixed(1)+'</b></div>').join('')+
@@ -1162,7 +1214,7 @@ function bands(it){const f=FB[filter];return V.inRange(it).filter(s=>!f||f(s.b))
 function price(it){if(filter!=='all'){const b=bands(it).sort((a,b)=>a.med-b.med)[0];return b?{P:b.med/1e4,b:b.b}:null}const s=V.pick(it);return s?{P:s.P,b:s.b}:null}
 const priceTxt=it=>{const p=price(it);return p?'매매 '+p.P.toFixed(2)+'억<small class="am-psz">'+C.sizeLabel(p.b)+' · 6개월 중위</small>':esc(filter!=='all'?'이 면적대 없음(9억~12억 범위 안)':it.inDb?'범위 안 가격 없음':'DB 밖 · 가격 미연동')};
 function tags(it){const t=[];if(it.origKey)t.push(...CUR[it.origKey].tags);else{if(it.school)t.push(String(it.school.n).replace(/^서울/,'').replace(/등학교$/,'')+' '+it.school.m+'m');if(it.pkPerHh)t.push('주차 '+it.pkPerHh+'대')}
- if(it.tmap)t.push('TMAP 확인');return t}
+ {const _c=window.COMMUTE&&COMMUTE.get(it);if(_c?_c.src!=='est':it.tmap)t.push(_c?COMMUTE.short(_c)+' 통근 '+_c.min+'분':'TMAP 확인')}return t}
 function list(){const its=C.items();let cs=its.slice();const sort=$('sortSelect').value;
  if(sort==='price')cs.sort((a,b)=>((price(a)||{P:99}).P)-((price(b)||{P:99}).P));else if(sort==='distance')cs.sort((a,b)=>((a.station||{}).m||9e9)-((b.station||{}).m||9e9));
  const shown=cs.filter(it=>filter==='all'||bands(it).length);
@@ -1209,7 +1261,7 @@ function asOf(){const c=C.data&&C.data.candidates;return c&&c.window?'계약 '+d
 function price(its){const box=$('cmpPrice');if(!box)return;const rows=[];
  its.forEach(it=>{const b=V.inRange(it).sort((a,b)=>C.order(a.b)-C.order(b.b));const out=(it.sizes||[]).filter(s=>s.inRange===false);const p=V.pick(it);
   if(!b.length){rows.push('<tr><td>'+V.nameCell(it)+'</td><td colspan="5">'+(it.inDb?'9억~12억 범위 안 면적대 없음':'서울 후보 DB에 없음 · 아래 기존 조사 참고')+'</td></tr>');return}
-  b.forEach((s,i)=>{const r=s.recent||{};rows.push('<tr><td>'+(i?'<span class="am-sub">'+esc(it.label)+'</span>':V.nameCell(it))+'</td><td>'+C.sizeLabel(s.b)+(p&&p.b===s.b?' <span class="tag b-blue">대표</span>':'')+'</td><td class="num"><b>'+V.eok(s.med)+'</b></td><td class="num">'+s.n+'건'+(s.n<3?' <span class="tag warn">표본 적음</span>':'')+'</td><td class="num">'+pct(s.low)+'</td><td>'+(r.d?dd(r.d)+' · '+r.f+'층 · '+V.eok(r.a)+' · '+(+r.ar).toFixed(1)+'㎡':'—')+'</td></tr>')});
+  b.forEach((s,i)=>{const r=s.recent||{};rows.push('<tr><td>'+(i?'<span class="am-sub">'+esc(it.label)+'</span>':V.nameCell(it))+'</td><td>'+C.sizeLabel(s.b)+(p&&p.b===s.b?' <span class="tag b-blue">대표</span>':'')+'</td><td class="num"><b>'+V.eok(s.med)+'</b></td><td class="num">'+s.n+'건'+(s.n<3?' <span class="tag warn">⚠ 표본 적음</span>':'')+'</td><td class="num">'+pct(s.low)+'</td><td>'+(r.d?dd(r.d)+' · '+r.f+'층 · '+V.eok(r.a)+' · '+(+r.ar).toFixed(1)+'㎡':'—')+'</td></tr>')});
   if(out.length)rows.push('<tr class="am-outrow"><td><span class="am-sub">'+esc(it.label)+'</span></td><td colspan="5">범위 밖: '+out.map(s=>C.sizeLabel(s.b)+' '+V.eok(s.med)+'('+s.n+'건)').join(', ')+'</td></tr>')});
  box.innerHTML='<h3 style="margin-top:18px">선택 단지 면적대별 실거래 <span class="tag b-blue">자동</span></h3><p class="small">서울 후보 DB(국토부 매매 실거래, '+esc(asOf())+', 해제·직거래 제외) · 6개월 중위가가 '+esc(C.rangeText())+'인 면적대만 · 저층 비중 = 1~3층 거래 비율 · 대표 = #seoul과 같은 식으로 고른 면적대</p>'
   +tbl('t-gp',['단지','면적대','6개월 중위가','거래 수','저층 비중','최근 거래(계약일 · 층 · 금액 · 전용)'],rows)+V.noDb(its)}
@@ -1258,25 +1310,25 @@ function projects(its){const box=$('cmpProjects');if(!box)return;const o=its.fil
 /* 시세 추세 */
 function history(its){const box=$('cmpHistory');if(!box)return;
  const r=its.map(it=>{const s=(it.sizes||[]).slice().sort((a,b)=>String((b.recent||{}).d).localeCompare(String((a.recent||{}).d)));const n=s.reduce((a,x)=>a+x.n,0);const rc=s[0]&&s[0].recent;
-  return '<tr><td>'+V.nameCell(it)+'</td><td class="num">'+(it.inDb?n+'건':'—')+'</td><td>'+(s.length?s.map(x=>C.sizeLabel(x.b)+' '+V.eok(x.med)).join(' · '):'—')+'</td><td>'+(rc?String(rc.d).replace(/-/g,'.')+' · '+C.sizeLabel(s[0].b)+' '+V.eok(rc.a):'—')+'</td></tr>'});
+  return '<tr><td>'+V.nameCell(it)+'</td><td class="num">'+(it.inDb?n+'건':'—')+'</td><td>'+(s.length?s.map(x=>C.sizeLabel(x.b)+' '+V.eok(x.med)+(window.TS?TS.nt(x.n):'')).join(' · '):'—')+'</td><td>'+(rc?String(rc.d).replace(/-/g,'.')+' · '+C.sizeLabel(s[0].b)+' '+V.eok(rc.a):'—')+'</td></tr>'});
  box.innerHTML='<h3 style="margin-top:12px">선택 단지 최근 6개월 거래 <span class="tag b-blue">자동</span></h3>'+tbl('t-ghi',['단지','6개월 거래','면적대별 중위가(범위 밖 포함)','가장 최근 거래'],r)+'<p class="small">반기별 추세 그래프는 기존 4개 단지만 조사돼 있습니다. 다른 단지의 장기 추세는 <a href="https://rt.molit.go.kr/">국토부 실거래가 공개시스템</a>에서 확인.</p>'}
 /* 자금계획: #money 표를 선택 단지로 */
 function money(){const tb=$('financeRows');if(!tb)return false;const o=V.money(),S=window.SD;if(!o||!S||!C.data)return false;
  const i=Math.max(0,(+($('rate')||{}).value||0)/1200);const its=C.items();const rows=[];
  its.forEach(it=>{const p=V.pick(it,o);const b=V.inRange(it).sort((a,b)=>C.order(a.b)-C.order(b.b));
   if(!b.length){rows.push('<tr><td>'+esc(it.label)+'</td><td colspan="5">'+(it.inDb?'9억~12억 범위 안 면적대 없음':'서울 후보 DB에 없음')+'</td></tr>');return}
-  b.forEach(s=>{const P=s.med/1e4,m=S.sdMoney(P,o),pmt=i?m.loan*1e4*i/(1-Math.pow(1+i,-360)):m.loan*1e4/360;
-   rows.push('<tr class="'+(p&&p.b===s.b?'am-rep':'am-subrow')+'"><td><span class="'+esc(it.cls)+'"><i class="cx-dot"></i>'+esc(it.label)+'</span> '+C.sizeLabel(s.b)+(p&&p.b===s.b?' <span class="tag b-blue">대표</span>':'')+'</td><td>'+fmt(P)+'</td><td>'+fmt(m.loan)+'</td><td>'+fmt(m.need)+'</td><td class="'+(m.margin<0?'val-minus':'val-plus')+'"><span class="sign">'+(m.margin<0?'부족':'잔여')+'</span> '+fmt(Math.abs(m.margin))+'</td><td>'+Math.round(pmt).toLocaleString()+'만원</td></tr>')})});
- tb.innerHTML=rows.join('');const h=$('cmpMoneyNote');if(h)h.innerHTML='선택 단지 '+its.length+'개의 9억~12억 범위 안 면적대(6개월 중위가) 기준 · 대표 = 바로 살 수 있는 가장 넓은 면적대(없으면 필요 자기자금이 가장 적은 면적대). 대출 = min(매매가×대출비율, 15억 이하 6억 상한).';return true}
+  b.forEach(s=>{const P=window.TS?TS.P(s):s.med/1e4,m=S.sdMoney(P,o),pmt=i?m.loan*1e4*i/(1-Math.pow(1+i,-360)):m.loan*1e4/360;
+   rows.push('<tr class="'+(p&&p.b===s.b?'am-rep':'am-subrow')+'"><td><span class="'+esc(it.cls)+'"><i class="cx-dot"></i>'+esc(it.label)+'</span> '+C.sizeLabel(s.b)+(p&&p.b===s.b?' <span class="tag b-blue">대표</span>':'')+'</td><td>'+fmt(P)+(window.TS?TS.nb(s.n):'')+'</td><td>'+fmt(m.loan)+'</td><td>'+fmt(m.need)+'</td><td class="'+(m.margin<0?'val-minus':'val-plus')+'"><span class="sign">'+(m.margin<0?'부족':'잔여')+'</span> '+fmt(Math.abs(m.margin))+'</td><td>'+Math.round(pmt).toLocaleString()+'만원</td></tr>')})});
+ tb.innerHTML=rows.join('');const h=$('cmpMoneyNote');if(h)h.innerHTML='선택 단지 '+its.length+'개의 9억~12억 범위 안 면적대('+(window.TS?TS.bl():'6개월 중위가')+') 기준 · 대표 = 바로 살 수 있는 가장 넓은 면적대(없으면 필요 자기자금이 가장 적은 면적대). 대출 = min(매매가×대출비율, 15억 이하 6억 상한).';return true}
 window.CMP_MONEY=money;
 /* 임장: 단지별 약점 */
 function inspect(its){const box=$('cmpInspect');if(!box)return;
- const li=its.map(it=>{const w=[];if(!it.inDb)w.push('서울 후보 DB 밖');if(it.inDb&&it.vlRat==null)w.push('용적률 미확인');
+ const li=its.map(it=>{if(window.TSR)return TSR.inspLi(it);const w=[];if(!it.inDb)w.push('서울 후보 DB 밖');if(it.inDb&&it.vlRat==null)w.push('용적률 미확인');
   V.inRange(it).filter(s=>s.n<3).forEach(s=>w.push(C.sizeLabel(s.b)+' 표본 적음('+s.n+'건)'));
   if(it.station&&it.station.m>800)w.push('역 800m 초과('+it.station.m+'m)');if(it.school&&it.school.m>500)w.push('초등학교 500m 초과('+it.school.m+'m)');
   const t=it.tmap&&it.tmap.ttuk&&it.tmap.bong?Math.max(it.tmap.ttuk.min,it.tmap.bong.min):null;if(t!=null?t>60:it.estMin>60)w.push(t!=null?'통근 TMAP '+t+'분(60분 초과)':'통근 추정 '+it.estMin+'분(60분 초과)');
   return '<li><span class="'+esc(it.cls)+'"><i class="cx-dot"></i><b>'+esc(it.label)+'</b></span> · '+(w.length?w.map(esc).join(' · '):'자동 점검 약점 없음')+'</li>'});
- box.innerHTML='<h3 style="margin-top:4px">선택 단지별 먼저 볼 것 <span class="tag b-blue">자동</span></h3><ul class="cmp-warn am-insp">'+li.join('')+'</ul><p class="small">자동 점검: 용적률 미확인, 면적대 거래 3건 미만, 역 800m 초과, 초등학교 500m 초과, 통근 60분 초과(TMAP 확인값 우선, 없으면 추정).</p>'}
+ box.innerHTML='<h3 style="margin-top:4px">선택 단지별 먼저 볼 것 <span class="tag b-blue">자동</span></h3><ul class="cmp-warn am-insp">'+li.join('')+'</ul>'+(window.TSR?TSR.inspNote():'<p class="small">자동 점검: 용적률 미확인, 면적대 거래 3건 미만, 역 800m 초과, 초등학교 500m 초과, 통근 60분 초과(TMAP 확인값 우선, 없으면 추정).</p>')}
 /* 최종 추천: 자동 점수 순 */
 function decision(its){const box=$('cmpDecision');if(!box)return;const N=['미래가치','육아·학군','가격·대출','교통·통근','생활·주차'];
  const rs=its.map(it=>({it,r:C.autoScore(it)}));const ok=rs.filter(x=>x.r).sort((a,b)=>b.r.score-a.r.score),no=rs.filter(x=>!x.r);
@@ -1699,5 +1751,631 @@ function arrange(){if(!pl||!sd)return;const cs=[...pl.children];let at=-1;
  const inl=at>=0;if(sd.classList.contains('nv-inline')!==inl)sd.classList.toggle('nv-inline',inl)}
 if(pl&&sd){new MutationObserver(arrange).observe(pl,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(arrange).observe(sd,{childList:true});arrange()}
 })();
+</script>
+<style>
+/* v6 L-trust (ts-) */
+.tag.ts-n{white-space:nowrap;margin-left:4px;font-weight:600}
+.ts-rk{display:inline;margin-left:6px;font-size:13px;font-weight:500}
+.ts-rk-b{border:1px solid #f0b4a8;background:#fff4f1;color:#b42318;border-radius:10px;padding:0 7px;font:inherit;font-size:12px;line-height:20px;cursor:pointer;vertical-align:middle}
+.ts-rk-0 .ts-rk-b{border-color:var(--g200,#e5e7eb);background:#f6f7f9;color:var(--g600,#6b7280)}
+.ts-rk-b[aria-expanded="true"]{background:#b42318;color:#fff;border-color:#b42318}
+.ts-rk-d{display:block;margin-top:4px;font-size:12px;font-weight:400;color:#7a271a;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.ts-rk-d[hidden]{display:none}
+.ts-dc-card dd small.ts-in{display:inline}
+.ts-cm-est,.ts-est td:nth-child(4),.sd-cm.ts-cm-est{color:var(--g600,#6b7280)}
+.ts-cm-src,.ts-cm-legs{display:block;color:var(--g600,#6b7280);font-size:11px}
+.tag.ts-cur-l{margin-left:8px;font-size:12px;font-weight:600;white-space:normal;max-width:100%;display:inline-block;overflow-wrap:anywhere;vertical-align:middle}
+.ts-up-note{margin:10px 0}
+.ts-rule{color:var(--g600,#6b7280)}
+/* 결정 카드 */
+.ts-dc{margin:14px 0 18px}
+.ts-dc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:8px}
+.ts-dc-head h3{margin:0;font-size:17px}.ts-dc-head small{color:var(--g600,#6b7280)}
+.ts-dc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ts-dc-card{border:1px solid var(--g200,#e5e7eb);border-radius:12px;padding:12px 14px;background:#fff;min-width:0}
+.ts-dc-card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ts-dc-rank{font-size:12px;color:var(--g600,#6b7280);font-weight:500}
+.ts-dc-card dl{margin:0;display:grid;gap:6px}
+.ts-dc-card dl>div{border-left:3px solid #d0d5dd;padding:2px 0 2px 8px}
+.ts-dc-card dl>div.ts-ok{border-color:#12b76a}.ts-dc-card dl>div.ts-bad{border-color:#f04438}.ts-dc-card dl>div.ts-mid{border-color:#fdb022}
+.ts-dc-card dt{font-size:12px;color:var(--g600,#6b7280);font-weight:600}
+.ts-dc-card dd{margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.ts-dc-card dd small{display:block;color:var(--g600,#6b7280);font-size:12px}
+.ts-dc-ck{margin-top:8px;font-size:13px}.ts-dc-ck ol{margin:4px 0 0;padding-left:18px}.ts-dc-ck li{margin:2px 0}
+@media (max-width:640px){
+ .ts-dc-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .ts-dc-card{flex:0 0 86%;scroll-snap-align:start}
+}
+.judge-card h3{flex-wrap:wrap}.judge-card h3 .ts-rk{display:contents}.judge-card h3 .ts-rk-d{flex-basis:100%;margin-top:2px}
+</style><script>
+/* v6 L-trust T3-2 리스크 통합 + T3-3 통근 연결 (MX 다음에 로드)
+   - 모든 ⚠는 window.MX.risks(it) 한 규칙(L-matrix mx_risk.js)에서 나옴. 여기서는 통근만 COMMUTE.get으로 바꿔 끼우는 래핑(원본 파일 수정 없음)
+   - TSR.badge(it): 단지명 옆 '⚠ n'(항상 보임) + 누르면 상세 한 줄
+   - #summary(결론 카드, MX.ctx) · #inspection(inspLi) · #evaluate 단점(minus) · #seoul 배지(seoulFlags) · #matrix 머리칸이 같은 결과를 씀 */
+(()=>{const MX=window.MX,CM=window.COMMUTE,TS=window.TS;if(!MX||!MX.risks||!CM||!TS)return;
+const esc=TS.esc;
+/* 1) 통근: 비교표·결론 카드·⚠가 같은 COMMUTE.get */
+const origRisks=MX.risks;
+MX.commute=CM.get;
+if(MX.CM_LABEL)MX.CM_LABEL.naver='네이버 07:30 실측';
+MX.risks=function(it,o){o=o||{};const c=o.commute!==undefined?o.commute:CM.get(it);
+ const out=origRisks(it,Object.assign({},o,{commute:c}));
+ if(c&&c.src==='naver'&&c.qdate)out.forEach(r=>{if(r.key==='commute')r.text=r.text.replace('네이버 실측','네이버 07:30 실측 '+c.qdate.slice(2).replace(/-/g,'.')+' 조회')});
+ return out};
+MX.warnCount=it=>MX.risks(it).filter(r=>r.level==='warn').length;
+/* 2) 배지 */
+const open=new Set();
+function list(it,size){try{return MX.risks(it,size!==undefined?{size}:undefined)}catch(e){console.error(e);return []}}
+function badge(it,o){o=o||{};const rk=o.rk||list(it,o.size),w=rk.filter(r=>r.level==='warn'),k=String(it.id),on=open.has(k);
+ if(o.plain)return '<span class="ts-rk'+(w.length?'':' ts-rk-0')+'"><span class="ts-rk-b" title="⚠ 개수(자동 점검)">⚠ '+w.length+'</span></span>';
+ const line=rk.length?rk.map(r=>(r.level==='warn'?'⚠ ':'')+r.text).join(' · '):'자동 점검 약점 없음';
+ return '<span class="ts-rk'+(w.length?'':' ts-rk-0')+'"><button type="button" class="ts-rk-b" data-ts-rk="'+esc(k)+'" aria-expanded="'+on+'" title="'+esc(w.length?'⚠ '+w.length+'개 · 눌러서 상세':'⚠ 없음')+'">⚠ '+w.length+'</button>'+
+  '<span class="ts-rk-d"'+(on?'':' hidden')+'>'+esc(line)+'</span></span>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ts-rk]');if(!b)return;e.preventDefault();e.stopPropagation();
+ const k=b.dataset.tsRk,on=!open.has(k);on?open.add(k):open.delete(k);
+ document.querySelectorAll('[data-ts-rk="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"]').forEach(x=>{x.setAttribute('aria-expanded',on);const d=x.nextElementSibling;if(d)d.hidden=!on})},true);
+/* 3) 섹션별 */
+function minus(it,r){const rk=list(it,r&&r.size?r.size:undefined);return rk.slice(0,5).map(x=>(x.level==='warn'?'⚠ ':'')+esc(x.text))}
+function seoulFlags(it,r){if(it.inDb===undefined)it=Object.assign({},it,{inDb:true});/* #seoul 목록 = 서울 후보 DB 항목 */const rk=list(it,r&&r.size);return CM.tag(it)+badge(it,{rk})}
+function inspLi(it){const rk=list(it);
+ return '<li><span class="'+esc(it.cls)+'"><i class="cx-dot"></i><b>'+esc(it.label||it.name)+'</b></span> '+badge(it,{rk,plain:true})+' · '+(rk.length?rk.map(x=>(x.level==='warn'?'⚠ ':'')+esc(x.text)).join(' · '):'자동 점검 약점 없음')+'</li>'}
+function rule(){const p=MX.prefs();return '면적대 거래 3건 미만, 대표 면적 저층 비중 50% 이상, 기준가 15억 초과, 스트레스 DSR 40% 초과, 통근 '+p.commuteMax+'분 초과, 역 '+p.stationMax+'m 초과, 초등학교 '+p.schoolMax+'m 초과, '+p.minHh+'세대 미만, 30년 도래 5년 넘게 남음, 용적률 300% 이상'}
+function inspNote(){return '<p class="small ts-rule">⚠ 자동 점검(비교표·핵심 결론·점수 상세·서울 후보와 같은 규칙, <a href="#prefs">내 조건</a> 기준): '+rule()+'. ⚠ 없이 적힌 항목(통근 추정, 용적률 미확인 등)은 참고. 통근은 네이버 07:30 실측 → TMAP → 직선거리 추정 순.</p>'}
+window.TSR={badge,list,minus,seoulFlags,inspLi,inspNote,rule,open};
+/* 4) 다시 그리기: 이미 그려진 섹션을 새 규칙으로(#seoul은 #recommend 요약 변경을 보고 다시 그림) */
+function rerender(){try{window.CMP_REC&&CMP_REC();window.CMP_EVAL&&CMP_EVAL();window.CMPV&&CMPV.later&&CMPV.later();MX.later&&MX.later()}catch(e){console.error(e)}}
+if(CM.reset)CM.reset();
+rerender();
+/* 내 조건(기준가·상한 등)이 바뀌면 #money·#evaluate·#inspection도 다시(기존에는 자금 입력칸 input에만 반응) */
+let q=0;document.addEventListener('prefs:change',()=>{if(q)return;q=setTimeout(()=>{q=0;rerender()},80)});
+})();
+</script><script>
+/* v6 L-trust T3-4 갈아타기(#upgrade): 매수 후보 = 지금 비교 단지(window.CMP) × 범위 안 면적대, 가격 = 내 조건 기준가(TS.P)
+   대출 실행액 = PREFS.money(P).loan (#money·비교표·#recommend와 같은 값). 비교 단지가 바뀌면 후보도 바뀜.
+   비교 단지에 가격 있는 면적대가 하나도 없으면 원래 4개 단지 고정 후보로 되돌림(기능 삭제 없음).
+   upgrade() 본문은 patch.mjs가 'window.TSUP&&TSUP.ok()'일 때 TSUP.P()·TSUP.loan()·TSUP.maxLoan()을 쓰게 바꿈 */
+(()=>{const $=id=>document.getElementById(id),sel=$('upChoice'),C=window.CMP,TS=window.TS,MX=window.MX;
+if(!sel||!C||!TS)return;
+const esc=TS.esc,fmt=n=>(Math.round(n*100)/100).toFixed(2)+'억';
+const ORIG=sel.innerHTML,origVal=sel.value;
+let opts=[],lastKey=null,loanDirty=false;
+const money=P=>window.PREFS&&PREFS.money?PREFS.money(P):(MX&&MX.money?MX.money(P):null);
+const SIZE={'59':'59㎡급','70':'70㎡급','84':'84㎡급','90+':'90㎡ 초과'};
+function build(){const its=(C.items()||[]);const out=[];
+ its.forEach(it=>{const rep=MX&&MX.rep?MX.rep(it):null;(it.sizes||[]).filter(s=>s.inRange!==false).sort((a,b)=>(C.order?C.order(a.b)-C.order(b.b):0)).forEach(s=>{const P=TS.P(s);if(!P)return;
+  out.push({key:it.id+'|'+s.b,it,s,P,rep:!!(rep&&rep.b===s.b)})})});
+ return out}
+function cur(){const v=sel.value;if(!/^ts:/.test(v))return null;return opts[+v.slice(3)]||null}
+function ok(){return !!cur()}
+function P(){const o=cur();return o?o.P:0}
+function loan(){const m=money(P());return m?(Math.round(m.loan*100)/100).toFixed(2):'0'}
+function maxLoan(p){const m=money(p);return m?Math.round(m.loan*100)/100+.005:Math.min(p*.4,p<=15?6:p<=25?4:2)}
+function note(){let n=$('tsUpNote');const w=$('upWarning');if(!n&&w){n=document.createElement('div');n.id='tsUpNote';n.className='note ts-up-note';w.parentNode.insertBefore(n,w)}
+ if(!n)return;const o=cur();if(!o){n.innerHTML='비교 단지에 가격이 있는 면적대가 없어 기존 4개 단지 고정 후보로 계산합니다. <a href="#cmpPick">비교할 단지 고르기</a>';return}
+ const m=money(o.P),pmt=m?m.pmt:0;
+ n.innerHTML='<b>'+esc(o.it.name)+' '+(SIZE[o.s.b]||o.s.b)+'</b> '+fmt(o.P)+' <small>('+esc(TS.bl())+')</small>'+TS.nb(o.s.n)+' · 대출 '+fmt(m.loan)+' · 필요 자기자금 '+fmt(m.need)+' · <span class="'+(m.margin<0?'val-minus':'val-plus')+'"><span class="sign">'+(m.margin<0?'부족':'잔여')+'</span> '+fmt(Math.abs(m.margin))+'</span> · 월 원리금 약 '+Math.round(pmt).toLocaleString()+'만원'+
+  '<br><small>매수 후보 = 지금 비교 단지 '+(C.items()||[]).length+'개의 면적대 · 대출·부족액은 <a href="#prefs">내 조건</a>(보유+예비자금) 기준으로 <a href="#money">자금계획</a>·비교표와 같은 값. 아래 \'최초 매수 후 잔여 현금\'은 예비자금을 빼고 수리비를 더 뺀 갈아타기 전용 계산입니다.</small>'}
+function fire(el){el.dispatchEvent(new Event('input',{bubbles:true}))}
+function sync(force){opts=build();
+ if(!opts.length){if(sel.innerHTML!==ORIG){sel.innerHTML=ORIG;sel.value=origVal;lastKey=null;sel.dispatchEvent(new Event('change',{bubbles:true}))}note();return}
+ const keep=cur()?cur().key:lastKey;
+ const html='<optgroup label="지금 비교 단지 · '+esc(TS.bl())+'">'+opts.map((o,i)=>'<option value="ts:'+i+'">'+esc(o.it.name)+' '+(SIZE[o.s.b]||o.s.b)+' · '+fmt(o.P)+TS.nt(o.s.n)+(o.rep?' · 대표':'')+'</option>').join('')+'</optgroup>';
+ if(sel.innerHTML!==html)sel.innerHTML=html;
+ let i=opts.findIndex(o=>o.key===keep);
+ if(i<0){/* 기본: 비교표 1위 단지의 대표 면적 → 없으면 첫 후보 */
+  let top=null;try{const c=MX&&MX.ctx?MX.ctx(C.items()):null;top=c&&c.list.filter(x=>x.a).sort((a,b)=>b.a.score-a.a.score)[0]}catch(e){}
+  i=top?opts.findIndex(o=>o.it.id===top.it.id&&o.rep):-1;if(i<0)i=opts.findIndex(o=>o.rep);if(i<0)i=0}
+ sel.value='ts:'+i;const k=opts[i].key,changed=k!==lastKey;lastKey=k;
+ const L=$('upLoan');if(L&&(changed||force||!loanDirty)){const v=loan();if(L.value!==v){L.value=v}loanDirty=false}
+ note();if(L)fire(L)}
+const L=$('upLoan');if(L)L.addEventListener('input',e=>{if(e.isTrusted)loanDirty=true});
+sel.addEventListener('change',()=>{if(ok()){lastKey=cur().key;loanDirty=false;const v=loan();if($('upLoan'))$('upLoan').value=v;note()}else note()});
+let q=0;const later=f=>{if(q)return;q=setTimeout(()=>{q=0;try{sync(f)}catch(e){console.error(e)}},60)};
+document.addEventListener('cmp:change',()=>later());document.addEventListener('prefs:change',()=>later(true));
+if(C.ready&&C.ready.then)C.ready.then(()=>later());
+window.TSUP={ok,P,loan,maxLoan,sync,opts:()=>opts.slice(),cur};
+sync();
+})();
+</script><script>
+/* v6 L-trust 섹션 보강(렌더 뒤 DOM 훅, 섹션 위치와 무관)
+   - T3-3 #map '선택 단지 통근' 표 = COMMUTE.get (실측 우선, 추정 회색)
+   - T3-5 예전 4개 단지 조사 블록(.cmp-cur): '해당: 묵동아이파크 1곳' 라벨, 해당 없으면 숨김(기존 curated()와 같은 조건)
+   - T3-5 비교표 '가격 위치' 그룹에 12개월·최근 3개월 거래 수 줄 추가(있는 단지만·기준일). 전세가율·KB는 비교표에 이미 있음
+   - T3-1 결론 카드 '종합 1위' 가격 옆 거래 수 */
+(()=>{const C=window.CMP,V=window.CMPV,MX=window.MX,TS=window.TS,CM=window.COMMUTE;if(!C||!TS)return;
+const esc=TS.esc,$=id=>document.getElementById(id);
+const km=m=>m==null?'—':(m/1000).toFixed(1)+'km';
+/* --- #map 통근 표 --- */
+function mapCommute(its){const box=$('cmpStation');if(!box||!CM)return;
+ const h=[...box.querySelectorAll('h3')].find(x=>/선택 단지 통근/.test(x.textContent));if(!h)return;
+ const wrap=h.nextElementSibling,tb=wrap&&wrap.querySelector('table');if(!tb)return;
+ h.innerHTML='선택 단지 통근 <span class="tag b-green">실측 우선</span>';
+ tb.className='tbl t-gen t-gcm ts-gcm';
+ tb.innerHTML='<thead><tr><th>단지</th><th>뚝섬역 직선</th><th>봉은사역 직선</th><th>통근(먼 곳)</th><th>뚝섬 · 봉은사</th><th>근거</th></tr></thead><tbody>'+its.map(it=>{const d=it.dist||[],c=CM.get(it);
+  return '<tr class="'+(c&&c.src==='est'?'ts-est':'')+'"><td>'+(V?V.nameCell(it):esc(it.name))+'</td><td class="num">'+km(d[0])+'</td><td class="num">'+km(d[1])+'</td><td class="num"><b>'+(c?(c.src==='est'?'약 ':'')+c.min+'분':'—')+'</b></td><td class="num">'+(c&&c.ttuk!=null?c.ttuk+' · '+c.bong+'분':'—')+'</td><td>'+(c?'<span class="tag '+(c.src==='naver'?'b-green':c.src==='tmap'?'b-blue':'b-grey')+'">'+esc(CM.label(c))+'</span>':'—')+'</td></tr>'}).join('')+'</tbody>';
+ const p=wrap.nextElementSibling;if(p&&p.matches('p.small'))p.innerHTML='표시 규칙(비교표·점수·지도·서울 후보 공통): <b>네이버 지도 대중교통 평일 07:30 출발 실측</b> → 없으면 TMAP(평일 07:50) → 없으면 직선거리 추정(회색, 실제와 크게 다를 수 있음). 심야·새벽 전용·맞춤 버스(N○○, 8○○○ 등) 같은 시간대 제한 경로는 실측에서 뺐습니다. 날짜는 조회일.'}
+/* --- 예전 4개 단지 조사 블록 라벨 --- */
+function curLabel(its){const o=its.filter(it=>it.origKey),names=o.map(it=>it.label||it.name);
+ document.querySelectorAll('.cmp-cur').forEach(d=>{const sm=d.querySelector(':scope>summary');if(!sm)return;
+  if(!o.length){d.hidden=true;return}
+  let l=sm.querySelector('.ts-cur-l');if(!l){l=document.createElement('span');l.className='tag b-blue ts-cur-l';sm.appendChild(l)}
+  const t='해당: '+names.join('·')+' '+names.length+'곳';if(l.textContent!==t)l.textContent=t;
+  const n=sm.querySelector('.cur-n');if(n&&n.textContent)n.textContent=''})}
+/* --- 비교표 '가격 위치' 추가 줄 --- */
+const MAN={hanshin:{'84':[25,1],'59':[47,2]},ipark:{'84':[10,1],'59':[0,0]},hyundai:{'84':[9,0],'59':[8,1]},daewoo:{'84':[10,0],'59':[0,0]}};
+function trendOf(it,b){const T=(window.TREND&&TREND.data)||(window.SEOUL_DATA&&SEOUL_DATA.trend)||null;const a=T&&T.items&&T.items[it.id]&&T.items[it.id][b];
+ if(!a||!a.length)return null;const q=a.slice().sort((x,y)=>String(x.p).localeCompare(String(y.p)));const last=q.slice(-4);
+ return {y:last.reduce((s,x)=>s+(x.n||0),0),q:(q[q.length-1]||{}).n||0,asOf:(T.generatedAtKST||'').slice(0,10),p:(q[q.length-1]||{}).p}}
+function mxRows(){const box=$('matrix');if(!box||!MX||!MX.ctx)return;const g=box.querySelector('tbody[data-g="price"]');if(!g||g.querySelector('.ts-mxrow'))return;
+ const its=(C.items()||[]).slice(0,C.MAX||6);if(!its.length)return;const c=MX.ctx(its);
+ const hid=!!(g.querySelector('.mx-sub-row')&&g.querySelector('.mx-sub-row').hidden);
+ const cells=c.list.map(x=>{const b=x.s&&x.s.b;const t=b&&trendOf(x.it,b);
+  if(t)return '<td class="mx-c">12개월 '+t.y+'건 · 최근 분기 '+t.q+'건<small class="mx-sub">'+esc(MX.SIZE[b]||b)+' · 분기 집계 '+esc(t.p||'')+(t.asOf?' · '+esc(t.asOf):'')+'</small></td>';
+  const m=x.it.origKey&&MAN[x.it.origKey]&&b&&MAN[x.it.origKey][b];
+  if(m)return '<td class="mx-c mx-est">12개월 '+m[0]+'건 · 최근 3개월 '+m[1]+'건<small class="mx-sub">'+esc(MX.SIZE[b]||b)+' · 2026-12-04 조사</small></td>';
+  return '<td class="mx-c"><span class="mx-na">자료 없음</span></td>'});
+ if(!cells.some(h=>h.indexOf('mx-na')<0))return;
+ const tr=document.createElement('tr');tr.className='mx-sub-row ts-mxrow';tr.hidden=hid;tr.innerHTML='<th scope="row" class="mx-k">12개월·최근 3개월 거래 수</th>'+cells.join('');
+ g.appendChild(tr);const sm=g.querySelector('.mx-tog small');if(sm)sm.textContent='('+g.querySelectorAll('.mx-sub-row').length+'줄)'}
+/* --- 결론 카드 1번 가격 옆 거래 수 --- */
+function ccBadge(){const box=$('ccBox');if(!box||!MX||!MX.ctx)return;const card=box.querySelector('.cc-card');if(!card||card.querySelector('.ts-n'))return;
+ const its=C.items()||[];if(!its.length)return;const best=MX.ctx(its).list.filter(x=>x.a).sort((a,b)=>b.a.score-a.a.score)[0];if(!best||!best.s)return;
+ const sm=card.querySelector('small');if(sm)sm.insertAdjacentHTML('afterbegin',TS.nb(best.s.n).trim()+' ')}
+function decorate(){try{mxRows();ccBadge()}catch(e){console.error(e)}}
+if(window.MutationObserver){['matrix','ccBox'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>decorate()).observe(el,{childList:true})})}
+if(V&&V.onAll)V.onAll(its=>{mapCommute(its);curLabel(its)});
+if(MX&&MX.onRender)MX.onRender(decorate);
+decorate();if(V&&V.later)V.later();
+window.TSSEC={mapCommute,curLabel,mxRows,ccBadge};
+})();
+</script><script>
+/* v6 L-trust T3-6 결정 카드 3줄(#evaluate 맨 위). 단지별 카드:
+   살 수 있나(부족/잔여·월 상환) / 살기 좋나(통근·학교·보육) / 손해 안 보나(미래가치·거래 수·⚠) + 현장 확인 3개
+   계산은 비교표와 같은 MX.ctx(자금 PREFS.money, 기준가 PREFS.basis, 통근 COMMUTE, ⚠ MX.risks). 모바일은 옆으로 넘기기 */
+(()=>{const C=window.CMP,MX=window.MX,TS=window.TS,CM=window.COMMUTE,sec=document.getElementById('evaluate');
+if(!C||!MX||!MX.ctx||!TS||!sec)return;
+const esc=TS.esc,fmt=MX.fmt,SIZE=MX.SIZE;
+let box=document.getElementById('tsDecide');
+if(!box){box=document.createElement('div');box.id='tsDecide';box.className='ts-dc';box.setAttribute('aria-live','polite');
+ const bar=sec.querySelector(':scope>.cmp-bar'),head=sec.querySelector(':scope>.judge-head');
+ if(bar)bar.after(box);else if(head)head.after(box);else sec.prepend(box)}
+/* ⚠ 종류 → 현장에서 확인할 것 */
+const CHECK={fewTrades:'거래가 적음 → 중개사에 최근 체결가·호가 2~3건 확인',lowShare:'저층 거래가 많음 → 희망 동·층 실거래 따로 확인',over15:'15억 초과 → 은행에 실제 대출 한도 확인',
+ dsr:'DSR 초과 → 은행 사전 상담으로 실제 대출액 확인',commute:'통근 상한 초과 → 출근 시간에 직접 타 보기',commuteEst:'통근 추정값 → 07:30 출근길 직접 재기',
+ station:'역이 멂 → 현관→역 실제 도보 시간',school:'초등학교가 멂 → 통학로·배정 학교 확인',hhld:'세대수 적음 → 관리비·장기수선충당금 확인',
+ age30:'재건축 먼 단지 → 배관·누수·결로 상태 확인',vlHigh:'용적률 높음 → 재건축 기대 말고 리모델링·관리 상태 확인',vlNull:'용적률 미확인 → 건축물대장으로 확인',
+ parking:'주차 부족 → 밤 9시 실제 주차 확인',rebuildStage:'정비사업 단계 → 구청·정보몽땅 공고 확인',noRange:'범위 안 면적대 없음 → 원하는 평형 매물 직접 확인',noDb:'자동 자료 없음 → 실거래·건축물대장 직접 확인'};
+const BASE=['희망 동·층 최근 거래·매물 가격 확인','밤 9시 실제 주차 확인','엘리베이터·배관·누수·결로·층간소음 확인'];
+function checks(rk){const out=[];rk.forEach(r=>{const k=String(r.key).split(':')[0],t=CHECK[k];if(t&&!out.includes(t))out.push(t)});BASE.forEach(t=>{if(out.length<3&&!out.includes(t))out.push(t)});return out.slice(0,3)}
+const lv=(ok,warn)=>ok?'ts-ok':warn?'ts-bad':'ts-mid';
+function card(x){const it=x.it,m=x.m,s=x.s,w=x.rk.filter(r=>r.level==='warn'),c=x.cm;
+ const buy=m?'<span class="'+(m.margin<0?'val-minus':'val-plus')+'"><span class="sign">'+(m.margin<0?'부족':'잔여')+'</span> '+fmt(Math.abs(m.margin))+'</span> · 월 '+Math.round(m.pmt).toLocaleString()+'만원'+(m.dsrWarn?' <span class="tag warn">DSR 40% 초과</span>':'')+
+  '<small>'+(SIZE[s.b]||s.b)+' '+fmt(x.pr.P)+' ('+esc(TS.bl())+')'+'</small>':'<span class="mx-na">가격 자료 없음</span>';
+ const live=[c?'통근 '+(c.src==='est'?'<span class="ts-cm-est">약 '+c.min+'분</span>':c.min+'분')+' <small class="ts-in">'+esc(CM?CM.short(c):'')+'</small>':'통근 —',
+  it.school?'초등 '+it.school.m+'m':'초등 —',it.ps3!=null?'보육 '+it.ps3+'곳':'보육 —'].join(' · ');
+ const p=x.p,liveBad=(c&&p.commuteMax&&c.min>p.commuteMax)||(it.school&&p.schoolMax&&it.school.m>p.schoolMax);
+ const fut=x.a?x.a.s5[0].toFixed(1)+'/10':'—';
+ const keep='미래가치 '+fut+' · '+(s?'거래 '+s.n+'건'+(s.n<3?' ⚠':''):'거래 —')+' · '+TSR_badge(it,x.rk);
+ const ck=checks(x.rk);
+ return '<article class="ts-dc-card '+esc(it.cls)+'"><h3><i class="cx-dot"></i>'+esc(it.name)+(x.rank?' <span class="ts-dc-rank">'+x.rank+'위</span>':'')+'</h3>'+
+  '<dl><div class="'+lv(m&&m.margin>=0,m&&m.grp===3)+'"><dt>살 수 있나</dt><dd>'+buy+'</dd></div>'+
+  '<div class="'+lv(!liveBad&&c&&c.src!=='est',liveBad)+'"><dt>살기 좋나</dt><dd>'+live+'</dd></div>'+
+  '<div class="'+lv(!w.length,w.length>=3)+'"><dt>손해 안 보나</dt><dd>'+keep+'</dd></div></dl>'+
+  '<div class="ts-dc-ck"><b>현장 확인</b><ol>'+ck.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></div></article>'}
+function TSR_badge(it,rk){return window.TSR?TSR.badge(it,{rk}):'⚠ '+rk.filter(r=>r.level==='warn').length}
+function render(){const its=(C.items()||[]).slice(0,C.MAX||6);
+ if(!its.length){box.innerHTML='';box.hidden=true;return}box.hidden=false;
+ const c=MX.ctx(its),L=c.list.map(x=>Object.assign(x,{p:c.p})).sort((a,b)=>(a.rank||99)-(b.rank||99));
+ box.innerHTML='<div class="ts-dc-head"><h3>결정 카드 <span class="tag b-blue">'+its.length+'개 단지</span></h3><small>3줄 요약 · 기준 '+esc(TS.bl())+' · 부족액·통근·⚠는 비교표와 같은 값'+(its.length>1?' · 옆으로 넘겨 보기':'')+'</small></div>'+
+  '<div class="ts-dc-row">'+L.map(card).join('')+'</div>'}
+MX.onRender(render);render();window.TSCARD={render};
+})();
+</script>
+<style>
+/* v6 T4-1 시세 추세 차트 (#trendChart, 접두어 tr-) */
+#trendChart{margin:22px 0 8px;min-width:0;max-width:100%}
+#trendChart .tr-h{margin:0 0 8px;font-size:17px}
+#trendChart .tr-h small{font-size:12px;font-weight:500;color:var(--g600);margin-left:6px}
+#trendChart .tr-msg{padding:14px;border:1px dashed var(--g300);border-radius:10px;background:var(--g50)}
+.tr-legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 8px}
+.tr-lg{display:inline-flex;flex-wrap:nowrap;padding:3px 8px 3px 6px;border:1px solid var(--g200);border-radius:8px;background:var(--g50);align-items:center;gap:6px;font-size:13px;color:var(--g800);min-width:0;max-width:100%}
+.tr-lg span{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12em}
+#trendChart .tr-lg select{flex:none;width:auto;min-width:0;min-height:0;height:28px;margin:0;font:inherit;font-size:12px;font-weight:500;padding:0 4px;border:1px solid var(--g300);border-radius:6px;background:#fff;color:var(--g800);max-width:9.5em}
+.tr-sw{display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--c,var(--g700));flex:none;vertical-align:middle;margin-right:4px}
+.tr-wrap{position:relative;max-width:100%;overflow:hidden}
+.tr-svg{display:block;max-width:100%;height:auto;font-family:inherit}
+.tr-grid{stroke:var(--g200);stroke-width:1}
+.tr-base{stroke:var(--g300);stroke-width:1}
+.tr-ax{font-size:11px;fill:var(--g600)}
+.tr-note{font-size:10.5px;fill:var(--yellow-ink)}
+.tr-pend{fill:var(--yellow50)}
+.tr-line{color:var(--c,var(--g700))}
+.tr-line path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.tr-line circle{fill:currentColor;stroke:currentColor;stroke-width:1.6;cursor:pointer;outline:none}
+.tr-line circle.tr-low{fill:#fff;stroke-width:2}
+.tr-line circle:hover,.tr-line circle:focus{stroke-width:4}
+.tr-bar{fill:var(--c,var(--g500));opacity:.55}
+.tr-tip{position:absolute;z-index:3;pointer-events:none;max-width:min(260px,100%);padding:6px 8px;border-radius:8px;background:var(--g900);color:#fff;font-size:12px;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.tr-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0}
+.tr-key span{display:inline-flex;align-items:center;gap:5px}
+.tr-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g700);border:2px solid var(--g700)}
+.tr-dot.tr-o{background:#fff}
+.tr-bk{display:inline-block;width:6px;height:11px;background:var(--g500);opacity:.6}
+.tr-tbl{margin:8px 0}
+.tr-tbl summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--blue700);padding:4px 0}
+.tr-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.tr-tbl table{min-width:0;font-size:13px}
+.tr-tbl th,.tr-tbl td{white-space:nowrap}
+.tr-tbl th small{color:var(--yellow-ink);font-weight:500}
+.tr-tbl td.tr-na{color:var(--g500)}
+@media (max-width:560px){
+ #trendChart .tr-h{font-size:16px}
+ #trendChart .tr-h small{display:block;margin:2px 0 0}
+ .tr-lg span{max-width:8.5em}
+ .tr-ax{font-size:10px}
+}
+</style><script>
+/* v6 T4-1: 시세 추세 차트(#trendChart) · window.TREND
+   - 자료: 테스트본 window.SEOUL_DATA.trend, 아니면 fetch('data/seoul/trend.json') (CONTRACTS 2절)
+   - 비교 단지(window.CMP.items())별 면적대 분기 중위가 선 + 분기 거래 수 막대(SVG, 외부 라이브러리 없음)
+   - 기본 면적대 = 대표 면적대(CMPV.pick → SD.sdPickSize, #money·비교표와 같은 식). 단지별 선택은 이 화면 안에서만 유지
+   - 거래 3건 미만 분기 = 속 빈 점 + '거래 적음'. 표 대안은 차트 아래 접힌 표 */
+(()=>{const TR=window.TREND=window.TREND||{};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eok=m=>m==null?'—':(m/1e4).toFixed(2)+'억';
+const LOW=3, ORDER={'59':1,'70':2,'84':3,'90+':4};
+const LBL={'59':'59㎡급','70':'70㎡급','84':'84㎡급','90+':'90㎡ 초과'};
+let data=null,loading=null,failed=false,lastW=0,tblOpen=false;const sel={};
+const box=()=>document.getElementById('trendChart');
+
+function load(){if(data)return Promise.resolve(data);
+ const S=window.SEOUL_DATA;if(S&&S.trend){data=S.trend;return Promise.resolve(data)}
+ if(!loading)loading=fetch('data/seoul/trend.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null)
+  .then(j=>{if(j&&j.items)data=j;else failed=true;return data}).catch(()=>{failed=true;return null});
+ return loading}
+
+/* 대표 면적대(비교표·#money와 같은 식) */
+function rep(it){try{const V=window.CMPV;let s=V&&V.pick?V.pick(it):null;
+ const S=window.SD;if(!s&&S){s=S.sdPickSize(it,{...S.money(),minArea:59});
+  if(!s){const r=(it.sizes||[]).filter(x=>x.inRange!==false).sort((a,b)=>a.med-b.med)[0];if(r)s=r}}
+ return s&&s.b?String(s.b):null}catch(e){return null}}
+function buckets(id){const o=data&&data.items&&data.items[id];return o?Object.keys(o).filter(b=>(o[b]||[]).some(x=>x&&x.med!=null)).sort((a,b)=>(ORDER[a]||9)-(ORDER[b]||9)):[]}
+function pickB(it){const bs=buckets(it.id);if(!bs.length)return null;const r=rep(it);
+ if(sel[it.id]&&bs.includes(sel[it.id]))return sel[it.id];if(r&&bs.includes(r))return r;
+ const o=data.items[it.id];return bs.slice().sort((a,b)=>o[b].reduce((s,x)=>s+(x.n||0),0)-o[a].reduce((s,x)=>s+(x.n||0),0))[0]}
+/* 한 단지·면적대의 분기별 값: periods 순서 배열 [{p,med,n}|null] */
+function series(id,b){const P=(data&&data.periods)||[];const arr=(data&&data.items&&data.items[id]&&data.items[id][b])||[];
+ const m=new Map(arr.filter(x=>x&&x.med!=null).map(x=>[x.p,x]));return P.map(p=>m.get(p)||null)}
+const short=p=>String(p).replace(/^20(\d\d)Q(\d)$/,"$1'Q$2");
+function niceStep(r){const raw=r/4;const pow=Math.pow(10,Math.floor(Math.log10(raw)));for(const k of [1,2,2.5,5,10])if(raw<=k*pow)return k*pow;return 10*pow}
+
+function svg(rows,W){const P=data.periods,n=P.length,narrow=W<560;
+ const H=narrow?300:340,L=narrow?40:52,R=12,T=26,BH=narrow?44:54,G=36,plotB=H-BH-G-18;
+ const pw=W-L-R,slot=pw/n,x=i=>L+slot*(i+.5);
+ const vals=[];rows.forEach(r=>r.s.forEach(v=>v&&vals.push(v.med/1e4)));
+ let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<.5){lo-=.25;hi+=.25}
+ const st=niceStep(hi-lo);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+ const y=v=>T+(hi-v)/(hi-lo)*(plotB-T);
+ const nMax=Math.max(1,...rows.flatMap(r=>r.s.map(v=>v?v.n:0)));const b0=H-18,bTop=b0-BH,by=c=>b0-c/nMax*BH;
+ let g='';
+ /* 최근 분기: 신고 기한 때문에 덜 찬 값 → 옅은 띠 */
+ g+=`<rect class="tr-pend" x="${(L+slot*(n-1)).toFixed(1)}" y="${T-14}" width="${slot.toFixed(1)}" height="${(b0-T+14).toFixed(1)}"/>`;
+ g+=`<text class="tr-note" x="${(L+slot*(n-.5)).toFixed(1)}" y="${T-4}" text-anchor="middle">${narrow?'집계중':'신고 집계 중'}</text>`;
+ g+=`<text class="tr-note" x="${x(0).toFixed(1)}" y="${T-4}" text-anchor="middle">12월만</text>`;
+ for(let v=lo;v<=hi+1e-9;v+=st){const yy=y(v).toFixed(1);g+=`<line class="tr-grid" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text class="tr-ax" x="${L-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end">${+v.toFixed(2)}억</text>`}
+ const every=slot<30?2:1;
+ P.forEach((p,i)=>{if(i%every&&i!==n-1)return;g+=`<text class="tr-ax" x="${x(i).toFixed(1)}" y="${(plotB+16).toFixed(1)}" text-anchor="middle">${esc(short(p))}${i===0?'*':''}</text>`});
+ /* 거래 수 막대(작게) */
+ g+=`<line class="tr-base" x1="${L}" x2="${W-R}" y1="${b0}" y2="${b0}"/><text class="tr-ax" x="${L-6}" y="${bTop+4}" text-anchor="end">${nMax}건</text><text class="tr-ax" x="${L-6}" y="${b0}" text-anchor="end">0</text>`;
+ const k=rows.length,bw=Math.max(1.5,slot*.72/Math.max(1,k));
+ rows.forEach((r,j)=>{let bars='';r.s.forEach((v,i)=>{if(!v||!v.n)return;const bx=x(i)-slot*.36+j*bw;
+  bars+=`<rect x="${bx.toFixed(1)}" y="${by(v.n).toFixed(1)}" width="${(bw-.6).toFixed(1)}" height="${(b0-by(v.n)).toFixed(1)}"><title>${esc(r.it.label)} ${esc(LBL[r.b]||r.b)} ${esc(P[i])} 거래 ${v.n}건</title></rect>`});
+  g+=`<g class="tr-bar ${esc(r.it.cls)}">${bars}</g>`});
+ /* 선 + 점 */
+ rows.forEach(r=>{const pts=r.s.map((v,i)=>v?[x(i),y(v.med/1e4),v,i]:null).filter(Boolean);
+  const d=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+  let dots='';pts.forEach(([px,py,v,i])=>{const low=v.n<LOW;
+   const tip=`${r.it.label} · ${LBL[r.b]||r.b} · ${P[i]} · 중위 ${eok(v.med)} · ${v.n}건${low?' · 거래 적음':''}${i===0?' · 12월만':''}${i===n-1?' · 신고 집계 중':''}`;
+   dots+=`<circle class="${low?'tr-low':''}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${narrow?3.5:4.2}" tabindex="0" data-tip="${esc(tip)}"><title>${esc(tip)}</title></circle>`});
+  g+=`<g class="tr-line ${esc(r.it.cls)}" data-id="${esc(r.it.id)}"><path d="${d}"/>${dots}</g>`});
+ g+=`<text class="tr-ax" x="${W-R}" y="${(bTop-6).toFixed(1)}" text-anchor="end">막대 = 분기 거래 수</text>`;
+ return `<svg class="tr-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="비교 단지 면적대별 분기 중위 거래가 추세와 거래 수(자세한 값은 아래 표)">${g}</svg>`}
+
+function table(rows){const P=data.periods,n=P.length;
+ const head=rows.map(r=>`<th><i class="tr-sw ${esc(r.it.cls)}"></i>${esc(r.it.label)} ${esc(LBL[r.b]||r.b)}</th>`).join('');
+ const body=P.slice().reverse().map((p,ri)=>{const i=n-1-ri;
+  const c=rows.map(r=>{const v=r.s[i];if(!v)return '<td class="tr-na">거래 없음</td>';
+   return `<td><b>${eok(v.med)}</b> (${v.n}건)${v.n<LOW?' <span class="tag warn">거래 적음</span>':''}</td>`}).join('');
+  const note=i===0?' <small>12월만</small>':i===n-1?' <small>신고 집계 중</small>':'';
+  return `<tr><th scope="row">${esc(p)}${note}</th>${c}</tr>`}).join('');
+ return `<details class="tr-tbl"${tblOpen?' open':''}><summary>표로 보기 · 분기별 중위가(거래 수)</summary><div class="tr-scroll"><table class="tbl"><thead><tr><th>분기</th>${head}</tr></thead><tbody>${body}</tbody></table></div></details>`}
+
+function render(){const el=box();if(!el)return;
+ const C=window.CMP;const items=C&&C.items?C.items():[];
+ if(!data){el.innerHTML=`<h3 class="tr-h">시세 추세 · 분기 중위가</h3><p class="small tr-msg">${failed?'추세 자료(data/seoul/trend.json)를 불러오지 못했습니다.':'추세 자료를 불러오는 중…'}</p>`;if(!failed&&!loading)load().then(render);return}
+ const det=el.querySelector('details.tr-tbl');if(det)tblOpen=det.open;
+ const rows=[],none=[];
+ items.forEach(it=>{const b=pickB(it);if(!b){none.push(it);return}const s=series(it.id,b);if(s.some(Boolean))rows.push({it,b,s,bs:buckets(it.id),rep:rep(it)});else none.push(it)});
+ const W=Math.max(300,Math.min(960,Math.floor((el.clientWidth||640))));lastW=W;
+ const legend=rows.map(r=>`<label class="tr-lg ${esc(r.it.cls)}"><i class="tr-sw"></i><span>${esc(r.it.label)}</span><select data-tr-id="${esc(r.it.id)}" aria-label="${esc(r.it.label)} 면적대">${r.bs.map(b=>`<option value="${esc(b)}"${b===r.b?' selected':''}>${esc(LBL[b]||b)}${b===r.rep?' (대표)':''}</option>`).join('')}</select></label>`).join('');
+ const nb=data.buckets||{};const bNote=Object.keys(nb).map(b=>LBL[b]===nb[b]?nb[b]:`${LBL[b]||b} ${nb[b]}`).join(', ');
+ const last=data.periods[data.periods.length-1];
+ el.innerHTML=`<h3 class="tr-h">시세 추세 · 분기 중위가 <small>${esc(data.from)}~${esc(data.to)} · 기준 ${esc(data.generatedAtKST||String(data.generatedAt||'').slice(0,10))}</small></h3>`+
+  (rows.length?`<div class="tr-legend">${legend}</div><div class="tr-wrap">${svg(rows,W)}<div class="tr-tip" hidden></div></div>`:`<p class="small tr-msg">${items.length?'비교 단지의 분기 거래 자료가 없습니다.':'비교 단지를 담으면 추세가 나옵니다.'}</p>`)+
+  `<p class="small tr-key"><span><i class="tr-dot"></i>거래 3건 이상</span><span><i class="tr-dot tr-o"></i>거래 적음(3건 미만)</span><span><i class="tr-bk"></i>분기 거래 수</span></p>`+
+  (none.length?`<p class="small">추세 자료 없음: ${none.map(it=>esc(it.label)).join(', ')} (서울 후보 DB 밖이거나 3년간 거래 없음)</p>`:'')+
+  (rows.length?table(rows):'')+
+  `<p class="small">국토교통부 아파트 매매 실거래(해제·직거래 제외) 면적대별 분기 중위가(전용 ${esc(bNote)}). 거래 없는 분기는 건너뛰고 이음. <b>*${esc(data.periods[0])}는 ${esc(data.from)} 한 달만</b>, <b>${esc(last)}는 신고 기한(계약 후 30일) 때문에 아직 덜 찬 값</b>이라 건수가 늘고 중위가가 바뀔 수 있음. 거래 3건 미만 분기는 속 빈 점(대표성 낮음). 기본 면적대는 비교표·자금 계산과 같은 대표 면적대(내 조건에 따라 바뀜). 자료 기준 ${esc(data.generatedAtKST||'')} KST.</p>`}
+
+let q=0;function later(){if(q)return;q=setTimeout(()=>{q=0;try{render()}catch(e){console.error(e)}},60)}
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#trendChart select[data-tr-id]');if(!s)return;sel[s.dataset.trId]=s.value;later()});
+function tipAt(c){const el=box();const tip=el&&el.querySelector('.tr-tip');if(!tip)return;if(!c){tip.hidden=true;return}
+ const w=el.querySelector('.tr-wrap').getBoundingClientRect(),r=c.getBoundingClientRect();tip.textContent=c.dataset.tip;tip.hidden=false;
+ const tw=tip.offsetWidth;let lx=r.left-w.left+r.width/2-tw/2;lx=Math.max(0,Math.min(w.width-tw,lx));tip.style.left=lx+'px';tip.style.top=(r.top-w.top-tip.offsetHeight-6)+'px'}
+['mouseover','focusin'].forEach(t=>document.addEventListener(t,e=>{const c=e.target.closest&&e.target.closest('#trendChart circle[data-tip]');if(c)tipAt(c)}));
+['mouseout','focusout'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('#trendChart circle[data-tip]'))tipAt(null)}));
+document.addEventListener('cmp:change',later);document.addEventListener('prefs:change',later);
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const el=box();if(el&&Math.abs((el.clientWidth||0)-lastW)>8)later()},120)});
+Object.assign(TR,{load,render,series,rep,pickB,buckets,select(id,b){sel[id]=String(b);later()},get data(){return data},LOW});
+function start(){load().then(later);const el=box();
+ if(el&&window.ResizeObserver)new ResizeObserver(()=>{const w=el.clientWidth||0;if(w&&Math.abs(Math.max(300,Math.min(960,w))-lastW)>8)later()}).observe(el)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<style>
+/* v6 T4-3 정비구역 */
+/* v6 T4-3 정비구역 레이어·표 (접두어 pj-) */
+.pj-k-rb{--pk:#3d6fd8}.pj-k-rd{--pk:#e8710a}.pj-k-dt{--pk:#8b6d3f}.pj-k-rp{--pk:#9b3fc2}.pj-k-ev{--pk:#2e9a5b}.pj-k-etc{--pk:#6b7684}
+.pj-zone{fill:var(--pk);fill-opacity:.22;stroke:var(--pk);stroke-width:1.5;stroke-linejoin:round;fill-rule:evenodd;cursor:pointer;transition:fill-opacity .15s}
+.pj-zone:hover,.pj-zone:focus-visible{fill-opacity:.42;outline:none;stroke-width:2.5}
+.pj-zone.pj-done{fill-opacity:.08;stroke-dasharray:4 3;stroke-opacity:.7}
+.pj-zone.is-active{fill-opacity:.5;stroke:#191f28;stroke-width:3;stroke-dasharray:none}
+.pj-lab{font-size:13px;font-weight:800;fill:#191f28;stroke:#fff;stroke-width:4px;paint-order:stroke;pointer-events:none}
+.pj-legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 16px 4px;background:#fff;font-size:12px;color:var(--g700)}
+.pj-legend span{display:inline-flex;align-items:center;gap:5px}
+.pj-legend .pj-src{flex-basis:100%;color:var(--g600)}
+.pj-sw{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--pk);opacity:.75;border:1.5px solid var(--pk)}
+.pj-sw.pj-done{--pk:#8b95a1;background:transparent;border-style:dashed}
+.pj-info{position:relative;margin:8px 16px;padding:12px 40px 12px 14px;border:1px solid var(--g200);border-radius:12px;background:#fff;font-size:14px;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pj-info .pj-nm{display:block;font-size:16px;margin-bottom:4px;word-break:keep-all}
+.pj-info .pj-x{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px;color:var(--g600);cursor:pointer;border-radius:8px}
+.pj-info .pj-x:hover{background:var(--g100)}
+.pj-info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 6px}
+.pj-info dt{color:var(--g600)}.pj-info dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.pj-info .pj-note{margin:4px 0 6px;font-size:12px;color:var(--g600)}
+.pj-info a{margin-right:10px;font-size:13px}
+.pj-row{display:flex;flex-wrap:wrap;gap:6px}
+.pj-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:var(--pk);background:color-mix(in srgb,var(--pk) 12%,#fff);white-space:nowrap}
+.pj-st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--blue50);color:var(--blue700);white-space:nowrap}
+.pj-st.done{background:var(--g100);color:var(--g600)}
+.pj-none{font-size:12px;color:var(--g500)}
+#pjTable{margin-top:14px}
+#pjTable h3{margin:0 0 4px}
+.pj-blk{border:1px solid var(--g200);border-radius:12px;margin:8px 0;padding:0 12px;background:#fff}
+.pj-blk>summary{cursor:pointer;padding:10px 0;list-style-position:inside}
+.pj-blk .pj-cnt{color:var(--blue700);font-weight:700;margin-left:4px}
+.pj-tbl{min-width:560px}
+.pj-tbl td{vertical-align:middle}
+.pj-tbl .pj-nmc{max-width:260px;word-break:keep-all;overflow-wrap:anywhere}
+.pj-tbl .pj-nmc small{display:block;color:var(--g600);font-size:11px}
+.pj-tbl tr.pj-done-row td{color:var(--g600)}
+.pj-go{border:1px solid var(--g300);background:#fff;border-radius:8px;padding:3px 9px;font-size:12px;cursor:pointer;white-space:nowrap}
+.pj-go:hover{background:var(--g100)}
+.pj-foot{margin-top:8px}.pj-warn{color:var(--red700)}
+@media(max-width:760px){.pj-info{font-size:13px;margin:8px 0}.pj-legend{padding:8px 0 4px}.pj-blk{padding:0 10px}.pj-legend .pj-src{font-size:11px}}
+@media print{.pj-go,.pj-info .pj-x{display:none}}
+/* #projects 정비구역 지도(네이버 바탕 / SVG 대체) */
+.pj-mapbox{margin-top:14px}
+.pj-mhead{margin:0 0 6px}
+.pj-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.pj-tab{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--g300);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--g800)}
+.pj-tab .cx-dot{width:8px;height:8px;border-radius:50%;background:var(--c,#8b95a1);display:inline-block}
+.pj-tab[aria-pressed="true"]{border-color:var(--g900);background:var(--g900);color:#fff}
+.pj-nmap{height:440px;border:1px solid var(--g200);border-radius:12px;overflow:hidden;background:#f9fafb;position:relative}
+.pj-nmap.is-svg{height:auto}
+.pj-nmap .pj-svgmap{display:block;width:100%;height:auto}
+.pj-nmap .pj-load{padding:16px;margin:0}
+.pj-npin{display:flex;align-items:center;gap:4px;transform:translate(0,0);white-space:nowrap}
+.pj-npin i{width:18px;height:18px;border-radius:50%;background:var(--c,#191f28);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);flex:none}
+.pj-npin span{background:#fff;border:2px solid var(--c,#191f28);border-radius:8px;padding:1px 6px;font-size:12px;font-weight:800;color:#191f28}
+.pj-iw{padding:8px 10px;font-size:12px;line-height:1.5;max-width:220px;word-break:keep-all}
+@media(max-width:760px){.pj-nmap{height:340px}.pj-nmap.is-svg{height:auto}}
+.pj-nmap .pj-svgmap{max-width:820px;margin:0 auto}
+</style><script>
+/* v6 T4-3: 정비구역 레이어 window.PJ - #explore 개념 위치도(#autoMap, CMPMAP.svg와 같은 투영) 위에 선택 단지 주변 정비구역 경계를 SVG path로.
+   데이터: window.PJ_DATA={zones,boundaries,meta}(테스트본) 또는 fetch('data/projects/*'). 켜기/끄기 = 기존 '정비사업 지도 보기'(#projectToggle) 버튼. */
+(()=>{const C=window.CMP,V=window.CMPV,M=window.CMPMAP;if(!C||!V||!M)return;
+const $=id=>document.getElementById(id),esc=V.esc,W=M.W||720,H=M.H||510,PX=96,PT=64,PB=70,NEAR_KM=2;
+const DONE=/준공|이전고시|조합해산|조합청산/;
+const KCLS=t=>/재건축/.test(t)?'rb':/도시정비형/.test(t)?'dt':/재정비촉진/.test(t)?'rp':/재개발|결합/.test(t)?'rd':/주거환경/.test(t)?'ev':'etc';
+const KLAB={rb:'재건축',rd:'재개발',dt:'도시정비형 재개발',rp:'재정비촉진',ev:'주거환경개선·관리',etc:'기타 정비'};
+/* ---- 데이터 ---- */
+let D=null,loading=null,fail='';
+function prep(P){const zs=(P.zones&&P.zones.items)||[],by=new Map();
+ zs.forEach(z=>by.set(z.zoneId,{z,polys:null,bb:null}));
+ ((P.boundaries&&P.boundaries.features)||[]).forEach(f=>{const id=f.properties&&f.properties.zoneId,g=f.geometry;if(!g)return;
+  const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];let r=by.get(id);
+  if(!r){r={z:Object.assign({x:null,y:null,gu:''},f.properties),polys:null,bb:null};by.set(id,r)}
+  r.polys=polys;let b=[1e9,1e9,-1e9,-1e9];polys.forEach(p=>p[0].forEach(([x,y])=>{if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(x>b[2])b[2]=x;if(y>b[3])b[3]=y}));r.bb=b});
+ const meta=P.meta||{},gen=(P.zones&&P.zones.generatedAt)||meta.generatedAt||'';
+ return {list:[...by.values()].filter(r=>r.polys&&r.polys.length),by,meta,date:gen?new Date(new Date(gen).getTime()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'.'):''}}
+function load(){if(D)return Promise.resolve(D);if(loading)return loading;const P=window.PJ_DATA;
+ if(P&&P.zones&&P.boundaries){D=prep(P);return Promise.resolve(D)}
+ const get=f=>fetch('data/projects/'+f,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ loading=Promise.all([get('zones.json'),get('boundaries.geojson'),get('meta.json')]).then(([zones,boundaries,meta])=>{
+  if(!zones||!boundaries){fail='정비구역 자료(data/projects)를 불러오지 못했습니다.';D=prep({});}else D=prep({zones,boundaries,meta});
+  document.dispatchEvent(new CustomEvent('pj:data',{detail:D}));return D});return loading}
+/* ---- 기하: 점 -> 구역 경계 거리(km, 안이면 0) ---- */
+const KX=88.2,KY=111.0;
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function dist(x,y,R){if(!R||!R.polys)return Infinity;const b=R.bb;if(x<b[0]-.03||x>b[2]+.03||y<b[1]-.03||y>b[3]+.03){/* 3km 밖 빠른 근사 */
+  return Math.hypot((Math.max(b[0]-x,0,x-b[2]))*KX,(Math.max(b[1]-y,0,y-b[3]))*KY)}
+ let best=Infinity;for(const p of R.polys){if(inRing(x,y,p[0])&&!p.slice(1).some(h=>inRing(x,y,h)))return 0;const r=p[0];
+  for(let i=1;i<r.length;i++){const ax=(r[i-1][0]-x)*KX,ay=(r[i-1][1]-y)*KY,dx=(r[i][0]-r[i-1][0])*KX,dy=(r[i][1]-r[i-1][1])*KY,l=dx*dx+dy*dy;
+   let t=l?-(ax*dx+ay*dy)/l:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(ax+t*dx,ay+t*dy);if(d<best)best=d}}return best}
+/* 단지 it 주변 maxKm 안 구역 [{R,d}] 거리순 */
+function near(it,maxKm){if(!D||!Number.isFinite(it.x)||!Number.isFinite(it.y))return[];const o=[];
+ D.list.forEach(R=>{const d=dist(it.x,it.y,R);if(d<=maxKm)o.push({R,d})});return o.sort((a,b)=>a.d-b.d)}
+/* ---- 투영: CMPMAP.svg와 같은 식(단지 좌표 자동 맞춤, 최소 2km×1.6km) ---- */
+function proj(items){const pts=items.filter(it=>Number.isFinite(it.x)&&Number.isFinite(it.y));if(!pts.length)return null;
+ const x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x)),y0=Math.min(...pts.map(p=>p.y)),y1=Math.max(...pts.map(p=>p.y));
+ const lat0=(y0+y1)/2,kx=111.32*Math.cos(lat0*Math.PI/180),ky=110.57,cx=(x0+x1)/2,cy=(y0+y1)/2,spx=Math.max((x1-x0)*kx,2),spy=Math.max((y1-y0)*ky,1.6);
+ const s=Math.min((W-2*PX)/spx,(H-PT-PB)/spy);return {pts,s,P:(lng,lat)=>[W/2+(lng-cx)*kx*s,PT+(H-PT-PB)/2-(lat-cy)*ky*s]}}
+/* ---- 상태 ---- */
+const st={on:false,active:''};
+function fmtArea(m){return m?Math.round(m).toLocaleString()+'㎡ (약 '+Math.round(m/3.3058).toLocaleString()+'평)':'—'}
+function zoneCls(z,active){return 'pj-zone pj-k-'+KCLS(z.type||'')+(DONE.test(z.stage||'')?' pj-done':'')+(active===z.zoneId?' is-active':'')}
+/* 범용: svg(viewBox 720×510, CMPMAP.svg 결과 위)에 items 주변 nearKm 안 구역 경계를 그림 -> {n,kinds} */
+function paint(svg,items,nearKm,active){svg.querySelectorAll('.pj-layer,.pj-layer-lab').forEach(n=>n.remove());
+ const pr=proj(items);if(!pr||!D)return {n:0,kinds:[]};const {P}=pr;const seen=new Map();
+ pr.pts.forEach(it=>near(it,nearKm).forEach(({R,d})=>{const k=R.z.zoneId;if(!seen.has(k)||seen.get(k).d>d)seen.set(k,{R,d})}));
+ const vis=[...seen.values()].filter(({R})=>{const a=P(R.bb[0],R.bb[3]),b=P(R.bb[2],R.bb[1]);return b[0]>=0&&a[0]<=W&&b[1]>=0&&a[1]<=H}).sort((a,b)=>(b.R.z.areaM2||0)-(a.R.z.areaM2||0));
+ const tabN=new Set(vis.slice().sort((a,b)=>a.d-b.d).slice(0,60).map(v=>v.R.z.zoneId)),cp=svg.querySelector('clipPath');
+ let g='<g class="pj-layer"'+(cp&&cp.id?' clip-path="url(#'+cp.id+')"':'')+'>',lab='';const kinds=new Set();
+ vis.forEach(({R})=>{const z=R.z;let path='';kinds.add(KCLS(z.type||''));
+  R.polys.forEach(p=>p.forEach(r=>{let last=null,n=0,seg='';r.forEach(([x,y])=>{const q=P(x,y);if(last&&Math.abs(q[0]-last[0])<.7&&Math.abs(q[1]-last[1])<.7)return;seg+=(n?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);last=q;n++});if(n>=3)path+=seg+'Z'}));
+  if(!path)return;
+  g+='<path class="'+zoneCls(z,active)+'" d="'+path+'" data-zone="'+esc(z.zoneId)+'"'+(tabN.has(z.zoneId)?' tabindex="0"':'')+' role="button" aria-label="'+esc(z.name+' · '+(z.type||'')+' · '+(z.stage||'단계 정보 없음'))+'"><title>'+esc(z.name+' · '+(z.stage||'단계 정보 없음'))+'</title></path>';
+  if(active===z.zoneId&&Number.isFinite(z.x)){const c=P(z.x,z.y);lab='<text class="pj-lab" x="'+c[0].toFixed(0)+'" y="'+c[1].toFixed(0)+'" text-anchor="middle">'+esc(String(z.name).slice(0,18))+'</text>'}});
+ g+='</g>';
+ /* 한강(첫 clip 그룹) 다음, 목적지·단지 핀 아래에 넣음. 선택 구역 이름은 맨 위 */
+ const first=svg.querySelector('g[clip-path]');if(first)first.insertAdjacentHTML('afterend',g);else svg.insertAdjacentHTML('afterbegin',g);
+ if(lab)svg.insertAdjacentHTML('beforeend','<g class="pj-layer-lab">'+lab+'</g>');
+ return {n:vis.length,kinds:[...kinds].sort()}}
+const legendHtml=(kinds,n,what)=>kinds.map(k=>'<span><i class="pj-sw pj-k-'+k+'"></i>'+KLAB[k]+'</span>').join('')+'<span><i class="pj-sw pj-done"></i>완료(준공·해산)</span>'
+ +'<span class="pj-src">정비구역 '+n+'곳('+what+') · 경계: 서울시 도시계획포털(UPIS) · 단계: 정비사업 정보몽땅 · '+esc(D?D.date:'')+' 기준'+(fail?' · '+esc(fail):'')+'</span>';
+function draw(){const svg=$('autoMap');if(!svg)return;svg.querySelectorAll('.pj-layer,.pj-layer-lab').forEach(n=>n.remove());
+ const lg=$('pjLegend');if(!st.on){if(lg)lg.hidden=true;return}
+ if(!D){load().then(draw);if(lg){lg.hidden=false;lg.textContent='정비구역 자료를 불러오는 중입니다'}return}
+ const r=paint(svg,C.items(),NEAR_KM,st.active);
+ if(lg){lg.hidden=false;lg.innerHTML=legendHtml(r.kinds,r.n,'선택 단지 '+NEAR_KM+'km 안')}}
+/* 범용: 구역 정보 상자 HTML(닫기 버튼 포함) */
+function infoHtml(id,items){const R=id&&D&&D.by.get(id);if(!R)return '';
+ const z=R.z,p=z.progress||{},its=(items||C.items()).filter(it=>Number.isFinite(it.x));
+ const ds=its.map(it=>({it,d:dist(it.x,it.y,R)})).sort((a,b)=>a.d-b.d).slice(0,2);
+ return '<button type="button" class="pj-x" aria-label="닫기">×</button><b class="pj-nm">'+esc(z.name)+'</b>'
+  +'<div class="pj-row"><span class="pj-chip pj-k-'+KCLS(z.type||'')+'">'+esc(z.typeDetail||z.type||'정비구역')+'</span><span class="pj-st'+(DONE.test(z.stage||'')?' done':'')+'">'+esc(z.stage||'단계 정보 없음')+'</span></div>'
+  +'<dl><dt>면적</dt><dd>'+fmtArea(z.areaM2)+'</dd><dt>위치</dt><dd>'+esc(z.gu||'—')+(z.guEst?'(추정)':'')+(p.jibun?' · '+esc(p.jibun):'')+'</dd>'
+  +(p.name?'<dt>사업장</dt><dd>'+esc(p.name)+(p.stale?' (이전 조회값)':'')+'</dd>':'')+(z.updated?'<dt>최근 고시</dt><dd>'+esc(z.updated.replace(/-/g,'.'))+'</dd>':'')
+  +(ds.length?'<dt>거리</dt><dd>'+ds.map(({it,d})=>esc(it.label||it.name)+' '+(d===0?'구역 안':d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km')).join(' · ')+'</dd>':'')+'</dl>'
+  +'<p class="pj-note">'+(z.stage?'진행단계는 정비사업 정보몽땅 공개 목록과 '+(p.match==='code'?'구역 코드로':'구역명으로')+' 연결한 값입니다.':'정보몽땅 사업장과 연결되지 않은 구역입니다(조합 미설립·공공 시행·소규모 등).')+' 경계는 결정고시 기준입니다.</p>'
+  +'<a href="https://map.naver.com/p/search/'+encodeURIComponent((z.gu||'')+' '+z.name)+'" target="_blank" rel="noopener">실제 지도 ↗</a> <a href="https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do" target="_blank" rel="noopener">정비사업 정보몽땅 ↗</a>'}
+function info(){const box=$('pjInfo');if(!box)return;const h=st.on?infoHtml(st.active):'';box.hidden=!h;box.innerHTML=h}
+function setActive(id){st.active=st.active===id?'':id;draw();info()}
+function setOn(on){on=!!on;if(st.on===on)return;st.on=on;if(!on)st.active='';draw();info();document.dispatchEvent(new CustomEvent('pj:toggle',{detail:{on}}))}
+function focus(id){const ow=$('oldMapWrap');st.active=id;if(ow&&!ow.open)ow.open=true;setOn(true);syncBtn();draw();info();const m=$('autoMap');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})}
+/* ---- 연결: 지도 다시 그릴 때마다 레이어 복원, 토글 버튼, 구역 클릭 ---- */
+const svg=$('autoMap');
+if(svg){new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>!(n.classList&&(n.classList.contains('pj-layer')||n.classList.contains('pj-layer-lab'))))))draw();const pt=$('projectToggle');if(pt&&pt.hidden)pt.hidden=false}).observe(svg,{childList:true});
+ const pick=e=>{const p=e.target.closest&&e.target.closest('.pj-zone');if(!p)return false;setActive(p.dataset.zone);return true};
+ svg.addEventListener('click',pick);svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&pick(e))e.preventDefault()})}
+const pt=$('projectToggle'),ow=$('oldMapWrap');
+function syncBtn(){if(!pt)return;pt.classList.toggle('on',st.on);pt.setAttribute('aria-pressed',st.on);pt.textContent='정비사업 지도 '+(st.on?'닫기':'보기')}
+if(pt){pt.hidden=false;pt.addEventListener('click',()=>{setOn(ow?ow.open:!st.on);syncBtn()})}
+if(ow)ow.addEventListener('toggle',()=>{setOn(ow.open);syncBtn()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pjInfo .pj-x')){st.active='';draw();info()}});
+window.PJ={load,near,dist,proj,focus,setOn,get on(){return st.on},get active(){return st.active},get data(){return D},kind:KCLS,KLAB,DONE,fmtArea,paint,infoHtml,legendHtml,COLOR:{rb:'#3d6fd8',rd:'#e8710a',dt:'#8b6d3f',rp:'#9b3fc2',ev:'#2e9a5b',etc:'#6b7684'},redraw:()=>{draw();info()}};
+if(window.PJ_DATA)load()})();
+</script><script>
+/* v6 T4-3: #projects 정비구역 지도. 네이버 Dynamic Map 바탕(화면에 가까워지면 비동기 로드) + 선택 단지 핀 + 반경 1km 정비구역 경계 + 구역 클릭 정보창.
+   스크립트 로드·인증 실패(등록 안 된 주소: file://, example.com 등)면 SVG 개념 지도(CMPMAP.svg + PJ.paint)로 자동 대체.
+   강제: 주소에 ?pjmap=svg(개념 지도) / ?pjmap=naver(등록 안 된 주소에서도 네이버 시도 -> 인증 실패 대체 시험) */
+(()=>{const C=window.CMP,V=window.CMPV,M=window.CMPMAP,PJ=window.PJ;if(!C||!V||!M||!PJ)return;
+const $=id=>document.getElementById(id),esc=V.esc,KEY='r9i0nub1q4',R_KM=1,HOSTS=/^(weilkod\.github\.io|localhost|127\.0\.0\.1)$/;
+const box=$('pjMapBox');if(!box)return;
+const st={mode:'',why:'',pick:'',active:'',map:null,objs:[],iw:null,started:false};
+box.innerHTML='<div class="pj-mhead"><b>정비구역 지도</b> <span class="small" id="pjNmode"></span></div><div class="pj-tabs" id="pjNtabs" role="group" aria-label="지도 중심 단지"></div>'
+ +'<div class="pj-nmap" id="pjNmap"><p class="small pj-load">지도를 준비하는 중입니다.</p></div><div class="pj-legend" id="pjNlegend"></div><div class="pj-info" id="pjNinfo" hidden aria-live="polite"></div>';
+const its=()=>C.items().filter(it=>Number.isFinite(it.x)&&Number.isFinite(it.y));
+const focusIt=()=>{const a=its();return a.find(it=>it.id===st.pick)||a[0]||null};
+function tabs(){const el=$('pjNtabs'),a=its(),f=focusIt();if(!el)return;
+ el.innerHTML=a.length>1?a.map(it=>'<button type="button" class="pj-tab '+esc(it.cls||'')+'" data-id="'+esc(it.id)+'" aria-pressed="'+(f&&f.id===it.id)+'"><i class="cx-dot"></i>'+esc(it.label||it.name)+'</button>').join(''):''}
+function modeNote(){const m=$('pjNmode');if(m)m.textContent=st.mode==='naver'?'· 바탕: 네이버 지도':st.mode==='svg'?'· 개념 지도(대략적 위치)'+(st.why?' · 네이버 지도 대신 표시: '+st.why:''):''}
+function legend(n,kinds){const lg=$('pjNlegend');if(lg)lg.innerHTML=PJ.legendHtml(kinds,n,(focusIt()?esc(focusIt().label||focusIt().name)+' ':'')+'반경 '+R_KM+'km 안')}
+function info(){const b=$('pjNinfo');if(!b)return;const h=PJ.infoHtml(st.active,its());b.hidden=!h;b.innerHTML=h}
+/* ---- 대체: SVG 개념 지도 ---- */
+function svgDraw(){const el=$('pjNmap'),it=focusIt();if(!el)return;el.classList.add('is-svg');
+ if(!it){el.innerHTML='<p class="small pj-load">좌표가 있는 선택 단지가 없습니다.</p>';legend(0,[]);return}
+ const r=M.svg([it],{});el.innerHTML='<svg class="map pj-svgmap" id="pjSvg" viewBox="0 0 720 510" role="group" aria-label="'+esc((it.label||it.name)+' 주변 정비구역 개념 지도')+'">'+r.html.replace(/amClip/g,'pjClip')+'</svg>';
+ const p=PJ.paint($('pjSvg'),[it],R_KM+.3,st.active);legend(p.n,p.kinds)}
+function fallback(why){st.mode='svg';st.why=why||'';if(st.map){try{st.objs.forEach(o=>o.setMap(null));st.map.destroy()}catch(e){}st.map=null;st.objs=[]}
+ /* 네이버가 넣은 인증 실패 안내·스타일이 남지 않게 지도 칸을 새 요소로 바꿈 */
+ const old=$('pjNmap');if(old){const n=document.createElement('div');n.id='pjNmap';n.className='pj-nmap';old.replaceWith(n)}
+ svgDraw();modeNote();info()}
+/* ---- 네이버 지도 ---- */
+function loadNaver(){return new Promise((res,rej)=>{const N=window.naver;if(N&&N.maps&&N.maps.Map)return res();
+ const t=setTimeout(()=>rej(new Error('응답 시간 초과')),10000);
+ const s=document.createElement('script');s.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+KEY;s.async=true;
+ s.onload=()=>{clearTimeout(t);window.naver&&naver.maps&&naver.maps.Map?res():rej(new Error('지도 스크립트 형식 이상'))};
+ s.onerror=()=>{clearTimeout(t);rej(new Error('지도 스크립트를 받지 못함'))};document.head.appendChild(s)})}
+function nDraw(){const N=naver.maps,el=$('pjNmap'),it=focusIt();if(!el||!it)return fallback('좌표 없음');
+ if(!st.map){el.innerHTML='';el.classList.remove('is-svg');
+  st.map=new N.Map(el,{center:new N.LatLng(it.y,it.x),zoom:15,scaleControl:true,mapDataControl:false,zoomControl:true,zoomControlOptions:{position:N.Position.TOP_RIGHT}});
+  st.iw=new N.InfoWindow({content:'',borderWidth:1,borderColor:'#d1d6db',backgroundColor:'#fff',anchorSize:new N.Size(10,8),pixelOffset:new N.Point(0,-4)})}
+ st.objs.forEach(o=>o.setMap(null));st.objs=[];if(st.iw)st.iw.close();
+ const seen=new Map();its().forEach(x=>PJ.near(x,R_KM).forEach(({R,d})=>{if(!seen.has(R.z.zoneId))seen.set(R.z.zoneId,R)}));const kinds=new Set();
+ const bounds=new N.LatLngBounds(new N.LatLng(it.y,it.x),new N.LatLng(it.y,it.x));
+ seen.forEach(R=>{const z=R.z,k=PJ.kind(z.type||''),col=PJ.COLOR[k],done=PJ.DONE.test(z.stage||''),act=st.active===z.zoneId;kinds.add(k);
+  R.polys.forEach(poly=>{const pg=new N.Polygon({map:st.map,paths:poly.map(r=>r.map(([x,y])=>new N.LatLng(y,x))),fillColor:col,fillOpacity:act?.5:done?.08:.22,
+    strokeColor:act?'#191f28':col,strokeWeight:act?3:1.5,strokeStyle:done&&!act?'shortdash':'solid',clickable:true,zIndex:act?20:10});
+   N.Event.addListener(pg,'click',e=>pick(z.zoneId,e&&e.coord));st.objs.push(pg)});
+  if(PJ.near(it,R_KM).some(n=>n.R===R)){bounds.extend(new N.LatLng(R.bb[1],R.bb[0]));bounds.extend(new N.LatLng(R.bb[3],R.bb[2]))}});
+ its().forEach(x=>{const mk=new N.Marker({map:st.map,position:new N.LatLng(x.y,x.x),title:x.label||x.name,zIndex:50,
+  icon:{content:'<div class="pj-npin '+esc(x.cls||'')+'"><i></i><span>'+esc(x.label||x.name)+'</span></div>',anchor:new N.Point(9,9)}});st.objs.push(mk)});
+ if(!st.kept){st.map.fitBounds(bounds,{top:24,right:24,bottom:24,left:24});if(st.map.getZoom()>16)st.map.setZoom(16)}st.kept=false;
+ legend(seen.size,[...kinds].sort());modeNote()}
+function pick(id,coord){st.active=st.active===id?'':id;info();
+ if(st.mode==='naver'){st.kept=true;nDraw();const R=PJ.data&&PJ.data.by.get(id);
+  if(st.active&&R&&st.iw){const z=R.z;st.iw.setContent('<div class="pj-iw"><b>'+esc(z.name)+'</b><br>'+esc(z.type||'정비구역')+' · '+esc(z.stage||'단계 정보 없음')+'<br>'+PJ.fmtArea(z.areaM2)+'</div>');
+   st.iw.open(st.map,coord||new naver.maps.LatLng(z.y,z.x))}}else svgDraw()}
+function draw(){tabs();if(!PJ.data||!st.mode)return;if(st.mode==='naver'){try{nDraw()}catch(e){fallback('지도 그리기 오류')}}else svgDraw();info()}
+function start(){if(st.started)return;st.started=true;PJ.load().then(()=>{
+ const q=location.search,why=/[?&]pjmap=svg/.test(q)?'주소 설정(pjmap=svg)':location.protocol==='file:'?'파일로 연 화면':!HOSTS.test(location.hostname)&&!/[?&]pjmap=naver/.test(q)?'등록 안 된 주소('+location.hostname+')':'';
+ if(why)return fallback(why);
+ window.navermap_authFailure=()=>fallback('네이버 지도 인증 실패');
+ loadNaver().then(()=>{if(st.mode==='svg')return;st.mode='naver';draw()}).catch(e=>fallback(e.message))})}
+/* ---- 연결 ---- */
+box.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.pj-tab');if(t){st.pick=t.dataset.id;st.active='';draw();return}
+ if(e.target.closest&&e.target.closest('#pjNinfo .pj-x')){st.active='';if(st.iw)st.iw.close();draw();return}
+ const z=e.target.closest&&e.target.closest('#pjSvg .pj-zone');if(z)pick(z.dataset.zone)});
+box.addEventListener('keydown',e=>{const z=(e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('#pjSvg .pj-zone');if(z){e.preventDefault();pick(z.dataset.zone)}});
+V.onAll(()=>{if(st.pick&&!its().some(it=>it.id===st.pick))st.pick='';st.active='';draw()});
+if(!('IntersectionObserver' in window))start();else{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();start()}},{rootMargin:'600px 0px'});io.observe(box)}
+tabs();window.PJMAP={start,get mode(){return st.mode},get why(){return st.why},focusZone(id,cid){if(cid)st.pick=cid;st.active=id||'';st.kept=false;start();draw();box.scrollIntoView({behavior:'smooth',block:'start'})}}})();
+</script><script>
+/* v6 T4-3: #projects '선택 단지 반경 1km 안 정비구역' 표 (window.PJ 데이터 사용). 단지별 접힘, 행의 '지도'는 #explore 레이어에서 그 구역 강조 */
+(()=>{const C=window.CMP,V=window.CMPV,PJ=window.PJ;if(!C||!V||!PJ)return;
+const $=id=>document.getElementById(id),esc=V.esc,R_KM=1;
+const openSet=new Set(),closed=new Set();let started=false;
+function dTxt(d){return d===0?'구역 안':d<1?Math.round(d*1000/10)*10+'m':d.toFixed(1)+'km'}
+function render(){const box=$('pjTable');if(!box)return;const D=PJ.data;
+ if(!D){box.innerHTML='<p class="small pj-load">정비구역 자료를 불러오는 중입니다.</p>';return}
+ const its=C.items();if(!D.list.length){box.innerHTML='<p class="small">정비구역 자료를 불러오지 못했습니다. <a href="https://cleanup.seoul.go.kr/" target="_blank" rel="noopener">정비사업 정보몽땅</a>에서 직접 확인하세요.</p>';return}
+ let total=0;const blocks=its.map(it=>{
+  if(!Number.isFinite(it.x)||!Number.isFinite(it.y))return '<details class="pj-blk"><summary><b>'+esc(it.label||it.name)+'</b> · 좌표 없음</summary></details>';
+  const rows=PJ.near(it,R_KM);total+=rows.length;
+  const act=rows.filter(r=>r.R.z.stage&&!PJ.DONE.test(r.R.z.stage)).length;
+  const tr=rows.map(({R,d})=>{const z=R.z,k=PJ.kind(z.type||''),done=PJ.DONE.test(z.stage||'');
+   return '<tr'+(done?' class="pj-done-row"':'')+'><td class="pj-nmc">'+esc(z.name)+(z.progress&&z.progress.name&&z.progress.name!==z.name?'<small>'+esc(z.progress.name)+'</small>':'')+'</td>'
+    +'<td><span class="pj-chip pj-k-'+k+'">'+esc(z.type||'정비구역')+'</span></td><td>'+(z.stage?'<span class="pj-st'+(done?' done':'')+'">'+esc(z.stage)+'</span>':'<span class="pj-none">정보 없음</span>')+'</td>'
+    +'<td class="num">'+(z.areaM2?Math.round(z.areaM2).toLocaleString()+'㎡':'—')+'</td><td class="num">'+dTxt(d)+'</td>'
+    +'<td><button type="button" class="pj-go" data-zone="'+esc(z.zoneId)+'" aria-label="'+esc(z.name)+' 지도에서 보기">지도</button></td></tr>'}).join('');
+  return '<details class="pj-blk" data-id="'+esc(it.id)+'"'+(openSet.has(it.id)||(it===its[0]&&!closed.has(it.id))?' open':'')+'><summary><b>'+esc(it.label||it.name)+'</b> <span class="pj-cnt">'+rows.length+'곳'+(act?' · 조합 등 진행 중 '+act:'')+'</span> <span class="small">'+esc((it.gu||'')+' '+(it.dong||''))+'</span></summary>'
+   +(rows.length?'<div class="scroll"><table class="tbl t-gen pj-tbl"><thead><tr><th>구역명</th><th>사업종류</th><th>진행단계</th><th>면적</th><th>거리</th><th></th></tr></thead><tbody>'+tr+'</tbody></table></div>'
+    :'<p class="small" style="margin:6px 0 10px">반경 1km 안에 서울시 지정 정비구역(재건축·재개발·재정비촉진·주거환경)이 없습니다. 가로주택·모아타운 등 소규모 사업은 이 목록에 없을 수 있습니다.</p>')+'</details>'});
+ const m=D.meta||{},bad=(m.sources||[]).filter(s=>!s.ok);
+ box.innerHTML='<h3>선택 단지 반경 1km 안 정비구역 <span class="tag b-blue">자동</span></h3>'
+  +'<p class="small pj-lead">단지 좌표에서 정비구역 경계까지 직선거리 1km 이내 · 모두 '+total+'곳(중복 포함) · 거리순 · '+esc(D.date)+' 기준 매일 갱신</p>'+blocks.join('')
+  +'<p class="small pj-foot">출처: 경계 = 서울시 도시계획포털(UPIS) 의제처리구역(정비구역·재정비촉진지구), 단계 = <a href="https://cleanup.seoul.go.kr/" target="_blank" rel="noopener">정비사업 정보몽땅</a> 사업장 목록(구역 코드·이름으로 연결, 연결 안 된 구역은 \'정보 없음\'), 결정고시 = 서울 열린데이터 OA-20281. 거리는 직선거리이며 사업 일정·규모는 바뀔 수 있습니다.'
+  +(bad.length?' <b class="pj-warn">오늘 갱신 실패: '+bad.map(s=>esc(s.name.split('(')[0])).join(', ')+'(이전 자료 표시)</b>':'')+'</p>'}
+function start(){if(started)return;started=true;PJ.load().then(render)}
+document.addEventListener('pj:data',render);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pjTable .pj-go');if(!b)return;const blk=b.closest('.pj-blk');if(window.PJMAP&&document.getElementById('pjMapBox'))PJMAP.focusZone(b.dataset.zone,blk&&blk.dataset.id);else PJ.focus(b.dataset.zone)});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pj-blk')&&d.dataset.id){if(d.open){openSet.add(d.dataset.id);closed.delete(d.dataset.id)}else{openSet.delete(d.dataset.id);closed.add(d.dataset.id)}}},true);
+V.onAll(()=>{if(PJ.data)render()});
+const sec=$('projects');
+if(window.PJ_DATA||!sec||!('IntersectionObserver' in window))start();
+else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'800px 0px'});io.observe(sec)}
+render()})();
 </script>
 </html>
