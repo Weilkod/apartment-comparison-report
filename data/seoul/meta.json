@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-05T18:05:42.684Z",
- "generatedAtKST": "2026-12-06 03:05",
+ "generatedAt": "2026-12-06T01:20:10.204Z",
+ "generatedAtKST": "2026-12-06 10:20",
  "window": {
   "from": "2026-06-06",
   "to": "2026-12-06",
@@ -15,15 +15,15 @@
   ]
  },
  "errors": [],
- "tradesUsed": 18328,
+ "tradesUsed": 18325,
  "priceFloor": 90000,
  "priceCeiling": 120000,
- "complexesInBudgetRange": 514,
+ "complexesInBudgetRange": 513,
  "newLookups": {
-  "building": 104,
-  "kakao": 69
+  "building": 7,
+  "kakao": 6
  },
- "candidates": 313,
+ "candidates": 319,
  "tmapVerified": 1,
  "defaultPass": {
   "total": 152,
