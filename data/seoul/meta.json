@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-06T03:25:09.919Z",
- "generatedAtKST": "2026-12-06 12:25",
+ "generatedAt": "2026-12-06T08:11:57.222Z",
+ "generatedAtKST": "2026-12-06 17:11",
  "window": {
   "from": "2026-06-06",
   "to": "2026-12-06",
@@ -19,22 +19,44 @@
  "priceFloor": 90000,
  "priceCeiling": 120000,
  "complexesInBudgetRange": 513,
+ "ps3Near": {
+  "tried": 319,
+  "filled": 319,
+  "none": 0,
+  "failed": 0,
+  "left": 0
+ },
  "newLookups": {
   "building": 0,
   "kakao": 0
  },
  "candidates": 319,
- "tmapVerified": 1,
+ "manualBld": {
+  "file": true,
+  "updatedAt": "2026-12-06T07:49:20.164Z",
+  "vlRat": 51,
+  "pkFill": 53,
+  "pkReplace": 3,
+  "pkHidden": 0
+ },
+ "refs": {
+  "vlRat": 312,
+  "vlRatManual": 51,
+  "pk": 312,
+  "pkManual": 56,
+  "ps3Near": 319
+ },
+ "naverMeasured": 154,
  "defaultPass": {
   "total": 152,
   "g1": 94,
   "g2": 58,
-  "verified": 1
+  "verified": 152
  },
  "trend": {
-  "newCalls": 751,
-  "cacheWritten": 850,
-  "cacheHit": 0,
+  "newCalls": 0,
+  "cacheWritten": 0,
+  "cacheHit": 850,
   "missing": 0,
   "items": 319,
   "errors": []
