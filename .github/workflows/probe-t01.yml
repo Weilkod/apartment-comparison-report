@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash --noprofile --norc {0}  # 코디네이터: 한 단계 실패해도 다음 단계 계속(-e 제거)
 jobs:
   probe:
     runs-on: ubuntu-latest
