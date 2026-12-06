@@ -6,6 +6,7 @@
 // 담긴 단지의 면적대는 전부 남기고(화면 표시용) 각 면적대에 inRange(중위가가 범위 안인지)를 붙인다. 점수는 inRange 면적대만 씁다(seoul_score.mjs sdPickSize).
 import { readFile, writeFile } from 'node:fs/promises';
 import { sdScore, sdPass, SD_DEFAULTS } from './seoul_score.mjs';
+import { runTrend } from './trend.mjs'; // v6: 시세 추세(2023-12~, 분기) → data/seoul/trend.json
 
 const DIR = 'data/seoul';
 const CFG = JSON.parse(await readFile(`${DIR}/config.json`, 'utf8'));
@@ -116,14 +117,16 @@ async function geoLookup(g) {
 // ---------- 실행 ----------
 const status = { generatedAt: new Date().toISOString(), generatedAtKST: iso(NOW) + ' ' + new Date(Date.now() + 9 * 3600e3).toISOString().slice(11, 16), window: { from: cutoff, to: today, months }, errors: [] };
 let trades = [];
+const WIN = new Map(); // v6 추세용: "<LAWD>_<YYYYMM>" → 이번에 받기 성공한 구·월 거래(추가 호출 없이 재사용)
 if (OFFLINE) {
   trades = JSON.parse(await readFile(OFFLINE, 'utf8'));
   status.offline = true;
+  for (const t of trades) { const k = `${t.sggCd}_${t.ymd.slice(0, 7).replace('-', '')}`; if (!WIN.has(k)) WIN.set(k, []); WIN.get(k).push(t); }
 } else {
   if (!KEY) { log('DATA_GO_KR_KEY가 없습니다. 저장소 Settings > Secrets에 DATA_GO_KR_SERVICE_KEY_DECODING을 등록하세요.'); process.exit(1); }
   const jobs = Object.keys(CFG.gu).flatMap(g => months.map(m => [g, m]));
   for (const [g, m] of jobs) {
-    try { trades.push(...await fetchTrades(g, m)); } catch (e) { status.errors.push(safe(e.message)); }
+    try { const r = await fetchTrades(g, m); trades.push(...r); WIN.set(`${g}_${m}`, r); } catch (e) { status.errors.push(safe(e.message)); }
   }
   log(`실거래 ${trades.length}건 (${jobs.length}회 중 실패 ${status.errors.length})`);
   if (status.errors.length > jobs.length * 0.2) {
@@ -213,6 +216,12 @@ const ranked = items.map(it => ({ it, r: sdScore(it, o) })).filter(x => x.r).sor
 const passing = ranked.filter(x => sdPass(x.it, x.r, SD_DEFAULTS.filter));
 status.defaultPass = { total: passing.length, g1: passing.filter(x => x.r.size.grp === 1).length, g2: passing.filter(x => x.r.size.grp === 2).length, verified: passing.filter(x => x.r.verified).length };
 const queue = passing.filter(x => !x.r.verified).slice(0, CFG.queueSize).map((x, i) => ({ rank: i + 1, id: x.it.id, nm: x.it.nm, gu: x.it.gu, dong: x.it.dong, x: x.it.x, y: x.it.y, score: +x.r.score.toFixed(1), estMin: x.it.estMin }));
+
+// v6 시세 추세: 실패해도 기존 결과(후보·대기열·meta)는 그대로 저장한다.
+try {
+  status.trend = await runTrend({ cfg: CFG, ids: items.map(i => i.id), windowTrades: WIN, io: { fetchTrades: (g, m) => fetchTrades(g, m), log, dir: DIR, now: NOW, offline: !!OFFLINE } });
+  if (status.trend.errors) status.trend.errors = status.trend.errors.map(safe);
+} catch (e) { status.trend = { error: safe(e.message).slice(0, 300) }; log('추세 계산 실패(기존 데이터는 저장):', status.trend.error); }
 
 await writeJson(`${DIR}/candidates.json`, { generatedAt: status.generatedAt, window: status.window, priceFloor: PRICE_FLOOR, priceCeiling: CFG.priceCeilingManwon, destinations: D.map(d => d.n), items });
 await writeJson(`${DIR}/commute_queue.json`, { generatedAt: status.generatedAt, note: '기본 조건 통과 단지 중 TMAP 미확인, 점수 높은 순. Aside 루틴이 앞에서부터 하루 5개씩 확인한다.', destinations: D, queue }, true);
