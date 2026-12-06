@@ -1,0 +1,494 @@
+(() => {
+  'use strict';
+
+  const root = document.getElementById('market-stats');
+  if (!root) return;
+
+  const DATA_URL = 'data/seoul/market.json';
+  const PAGES_DATA_URL = 'https://raw.githubusercontent.com/Weilkod/apartment-comparison-report/main/data/seoul/market.json';
+  const API_URL = 'https://www.data.go.kr/data/15126468/openapi.do';
+  const INDEX_URL = 'https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T244183132827305.do';
+  const PERIODS = [
+    ['week', '전주 대비', 'WoW'],
+    ['month', '전월 대비', 'MoM'],
+    ['year', '전년 동기 대비', 'YoY'],
+  ];
+  const BANDS = [['all', '전체 면적'], ['59', '59㎡형'], ['84', '84㎡형']];
+  const DISTRICTS = [
+    ['11110', '종로구'], ['11140', '중구'], ['11170', '용산구'], ['11200', '성동구'],
+    ['11215', '광진구'], ['11230', '동대문구'], ['11260', '중랑구'], ['11290', '성북구'],
+    ['11305', '강북구'], ['11320', '도봉구'], ['11350', '노원구'], ['11380', '은평구'],
+    ['11410', '서대문구'], ['11440', '마포구'], ['11470', '양천구'], ['11500', '강서구'],
+    ['11530', '구로구'], ['11545', '금천구'], ['11560', '영등포구'], ['11590', '동작구'],
+    ['11620', '관악구'], ['11650', '서초구'], ['11680', '강남구'], ['11710', '송파구'], ['11740', '강동구'],
+  ];
+  const numbers = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+  const signed = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 4, signDisplay: 'exceptZero' });
+  const axisNumbers = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+  const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function el(tag, text, attrs = {}) {
+    const node = document.createElement(tag);
+    if (text !== null && text !== undefined) node.textContent = text;
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+    return node;
+  }
+
+  function svgEl(tag, attrs = {}, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function valid(value) { return Number.isFinite(value); }
+  function count(value) { return valid(value) ? `${numbers.format(value)}건` : '미집계'; }
+  function price(value, n) {
+    if (valid(value)) return `${numbers.format(value)}만원`;
+    return n === 0 ? '거래 없음' : '미집계';
+  }
+  function date(value) { return datePattern.test(value) ? el('time', value, { datetime: value }) : el('span', '미제공'); }
+  function range(period) {
+    const span = el('span', null, { class: 'ms-range' });
+    if (!datePattern.test(period?.from) || !datePattern.test(period?.to)) {
+      span.append('기간 미제공');
+      return span;
+    }
+    span.append(date(period.from), ' ~ ', date(period.to));
+    if (period.provisional === true) span.append(' ', el('span', '잠정', { class: 'ms-tag' }));
+    return span;
+  }
+
+  function change(value, current, previous) {
+    if (current == null || previous == null || !valid(value) || previous === 0) {
+      return el('span', previous === 0 ? '비교 불가 (기준 0)' : '비교 불가', { class: 'ms-missing' });
+    }
+    const tone = value > 0 ? 'ms-up' : value < 0 ? 'ms-down' : '';
+    return el('span', `${signed.format(value)}%`, { class: `ms-change ${tone}` });
+  }
+
+  function sourceLinks(data) {
+    const box = el('div', null, { class: 'ms-sources' });
+    if (typeof data?.source === 'string' && data.source.trim()) {
+      const source = el('p', null, { class: 'ms-note' });
+      source.append('데이터 출처 표기: ', el('span', data.source.trim()));
+      box.append(source);
+    }
+    const note = el('p', null, { class: 'ms-note' });
+    note.append('집계 원자료 안내: ', el('a', '국토교통부 아파트 매매 실거래가 상세 API', { href: API_URL }),
+      '. 계약일 기준으로 집계합니다. 신고 지연·계약 해제로 최근 수치가 바뀔 수 있습니다.');
+    if (data?.mode === 'live' || data?.mode === 'cache') note.append(' 직거래는 포함하고 해제 신고된 거래는 제외합니다.');
+    const official = el('p', null, { class: 'ms-note' });
+    official.append('공식 가격지수: ', el('a', '한국부동산원 R-ONE 전국주택가격동향조사 아파트 매매가격지수', { href: INDEX_URL }),
+      '. 이 페이지의 평균·중위가격은 신고 실거래 표본을 집계한 값으로, 공식 매매가격지수와 다릅니다.');
+    box.append(note, official);
+    return box;
+  }
+
+  function info(text, kind = '') {
+    return el('p', text, { class: `ms-info ${kind}` });
+  }
+
+  function tableShell(label, headings, className = '') {
+    const wrap = el('div', null, { class: 'ms-scroll' });
+    const table = el('table', null, { class: `ms-table ${className}` });
+    table.append(el('caption', label));
+    const thead = el('thead');
+    const tr = el('tr');
+    for (const heading of headings) {
+      const th = el('th', null, { scope: 'col' });
+      th.append(heading);
+      tr.append(th);
+    }
+    thead.append(tr);
+    const tbody = el('tbody');
+    table.append(thead, tbody);
+    wrap.append(table);
+    return { wrap, tbody };
+  }
+
+  function scrollable(wrap, label) {
+    // Keep scroll areas keyboard-accessible when they actually overflow.
+    function sync() {
+      if (wrap.scrollWidth > wrap.clientWidth + 1 || wrap.scrollHeight > wrap.clientHeight + 1) {
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', label);
+      } else {
+        for (const attr of ['tabindex', 'role', 'aria-label']) wrap.removeAttribute(attr);
+      }
+    }
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(sync);
+      observer.observe(wrap);
+    }
+    requestAnimationFrame(sync);
+    return wrap;
+  }
+
+  function bandControls(data, bands) {
+    return bands.map(([key, title]) => [key, typeof data.bands?.[key] === 'string' && data.bands[key].trim()
+      ? data.bands[key].trim()
+      : title]);
+  }
+
+  function selectControl(id, label, items, value) {
+    const group = el('div', null, { class: 'ms-control' });
+    const input = el('select', null, { id });
+    for (const [key, text] of items) input.append(el('option', text, { value: key }));
+    input.value = value;
+    group.append(el('label', label, { for: id }), input);
+    return { group, input };
+  }
+
+  function getMetric(scope, phase, band) { return scope?.metrics?.[phase]?.[band]; }
+
+  function metricTable(data, scope, label) {
+    const grid = el('div', null, { class: 'ms-period-grid' });
+    for (const [phase, name, acronym] of PERIODS) {
+      const period = data.periods?.[phase];
+      const block = el('div', null, { class: 'ms-period' });
+      block.append(el('h4', `${name} (${acronym})`));
+      const ranges = el('dl', null, { class: 'ms-period-ranges' });
+      for (const [key, text] of [['current', '집계'], ['previous', '비교']]) {
+        const row = el('div');
+        const dd = el('dd');
+        dd.append(range(period?.[key]));
+        row.append(el('dt', text), dd);
+        ranges.append(row);
+      }
+      block.append(ranges);
+      const title = `${label} ${name}: 현재 및 비교 거래량·평균가격`;
+      const { wrap, tbody } = tableShell(title, ['전용면적', '거래량', '평균가격'], 'ms-metrics');
+      for (const [band, bandName] of BANDS) {
+        const metric = getMetric(scope, phase, band);
+        const current = metric?.current;
+        const previous = metric?.previous;
+        const row = el('tr');
+        const transactions = el('td');
+        const average = el('td');
+        transactions.append(el('strong', count(current?.n)), el('small', `비교: ${count(previous?.n)}`),
+          change(metric?.countPct, current?.n, previous?.n));
+        average.append(el('strong', price(current?.avg, current?.n)), el('small', `비교: ${price(previous?.avg, previous?.n)}`),
+          change(metric?.pricePct, current?.avg, previous?.avg));
+        row.append(el('th', bandName, { scope: 'row' }), transactions, average);
+        tbody.append(row);
+      }
+      block.append(scrollable(wrap, title));
+      grid.append(block);
+    }
+    return grid;
+  }
+
+  function districtCoverage(district) {
+    return PERIODS.some(([period]) => BANDS.some(([band]) => {
+      const m = getMetric(district, period, band);
+      return [m?.current?.n, m?.current?.avg, m?.previous?.n, m?.previous?.avg].some(valid);
+    })) || ['59', '84'].some((band) => Array.isArray(district?.rankings?.[band]));
+  }
+
+  function plotFigure(months, complex) {
+    const figure = el('figure', null, { class: 'ms-figure' });
+    const caption = el('figcaption', `${complex.name} 월별 매매 중위가격 (만원)`);
+    figure.append(caption);
+    const points = months.map((month, i) => {
+      const entry = complex.series?.[i];
+      return { month, n: entry?.n, median: entry?.median, i };
+    });
+    const observed = points.filter((point) => point.n !== 0 && valid(point.median));
+    if (!observed.length) {
+      figure.append(info('이 단지의 월별 중위가격을 그릴 수 없습니다. 아래 표에서 거래건수와 미집계 여부를 확인하세요.'));
+      return figure;
+    }
+    const W = 620; const H = 210; const left = 80; const right = 22; const top = 16; const bottom = 35;
+    const width = W - left - right; const height = H - top - bottom;
+    const lo = Math.min(...observed.map((p) => p.median));
+    const hi = Math.max(...observed.map((p) => p.median));
+    const padding = hi === lo ? Math.max(1000, Math.abs(hi) * 0.025) : (hi - lo) * 0.08;
+    const min = Math.max(0, lo - padding);
+    const max = hi + padding;
+    const x = (i) => left + (i / Math.max(1, months.length - 1)) * width + (months.length === 1 ? width / 2 : 0);
+    const y = (value) => top + (1 - (value - min) / (max - min)) * height;
+    const chart = svgEl('svg', { class: 'ms-chart', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-labelledby': 'ms-chart-title ms-chart-desc' });
+    chart.append(svgEl('title', { id: 'ms-chart-title' }, `${complex.name} 월별 중위가격`),
+      svgEl('desc', { id: 'ms-chart-desc' }, `${months.length}개월 중 ${observed.length}개월 가격이 있습니다. ` +
+        '거래 없음 또는 가격 미집계인 달은 선이 끊기며, 잠정 월에는 빈 점을 표시합니다. 전체 값과 거래건수는 아래 표에서 확인할 수 있습니다.'));
+    for (const month of points) {
+      if (!month.month?.provisional) continue;
+      const cellWidth = Math.min(18, width / Math.max(1, months.length - 1) * 0.45);
+      chart.append(svgEl('rect', { x: x(month.i) - cellWidth, y: top, width: cellWidth * 2, height, class: 'ms-chart-provisional' }));
+    }
+    for (let t = 0; t < 4; t += 1) {
+      const value = min + (max - min) * t / 3;
+      const py = y(value);
+      chart.append(svgEl('line', { x1: left, x2: W - right, y1: py, y2: py, class: 'ms-chart-guide' }),
+        svgEl('text', { x: left - 7, y: py + 4, 'text-anchor': 'end' }, axisNumbers.format(value)));
+    }
+    const tickEvery = Math.ceil(Math.max(1, months.length - 1) / 6);
+    for (const point of points) {
+      const last = months.length - 1;
+      if (point.i !== last && (point.i % tickEvery || (point.i !== 0 && last - point.i < tickEvery * 0.65))) continue;
+      chart.append(svgEl('text', { x: x(point.i), y: H - 10, 'text-anchor': point.i === last && last !== 0 ? 'end' : 'middle' },
+        point.month?.month || ''));
+    }
+    let previous;
+    for (const point of points) {
+      if (point.n === 0 || !valid(point.median)) {
+        previous = undefined;
+        continue;
+      }
+      if (previous) {
+        chart.append(svgEl('line', { x1: x(previous.i), x2: x(point.i), y1: y(previous.median), y2: y(point.median), class: 'ms-chart-line' }));
+      }
+      previous = point;
+    }
+    for (const point of observed) {
+      const dot = svgEl('circle', { cx: x(point.i), cy: y(point.median), r: 4, class: point.month?.provisional ? 'ms-chart-dot ms-chart-open' : 'ms-chart-dot' });
+      dot.append(svgEl('title', {}, `${point.month?.month || ''}: ${price(point.median, point.n)}, ${count(point.n)}${point.month?.provisional ? ', 잠정' : ''}`));
+      chart.append(dot);
+    }
+    const chartWrap = el('div', null, { class: 'ms-scroll ms-plot-scroll' });
+    chartWrap.append(chart);
+    figure.append(scrollable(chartWrap, `${complex.name} 월별 중위가격 그래프`),
+      el('p', '빈 점과 옅은 음영은 잠정 월입니다. 거래가 없거나 가격이 미집계된 달에는 선을 잇지 않습니다.', { class: 'ms-note' }));
+    return figure;
+  }
+
+  function rankingPanel(data, district, districtName, band) {
+    const panel = el('div', null, { class: 'ms-ranking-panel' });
+    const minimum = Number.isInteger(data.ranking?.minTrades) && data.ranking.minTrades > 0 ? data.ranking.minTrades : 3;
+    const method = el('p', null, { class: 'ms-note' });
+    method.append('순위 산정 기간: ', range(data.ranking), `. 직전 확정 달력월 6개월 동안 같은 전용면적대 매매가 ${minimum}건 이상인 단지를 중위가격이 높은 순으로 최대 10개 선정합니다. 월별 표와 그래프는 이 단지 목록을 고정하여 비교합니다.`);
+    panel.append(method);
+    const entries = district?.rankings?.[band];
+    if (!Array.isArray(entries)) {
+      panel.append(info('선택한 구·면적대의 순위 집계 자료가 없습니다. 거래가 없다는 뜻이 아닙니다.'));
+      return panel;
+    }
+    const rows = entries.filter((entry) => entry && valid(entry.count) && entry.count >= minimum && valid(entry.median))
+      .sort((a, b) => b.median - a.median).slice(0, 10);
+    if (!rows.length) {
+      panel.append(info(`순위 산정 기간에 해당 면적대 거래가 ${minimum}건 이상인 단지가 없습니다.`));
+      return panel;
+    }
+    const bandName = BANDS.find(([key]) => key === band)[1];
+    const title = `${districtName} ${bandName} 중위가격 TOP ${rows.length}`;
+    const topTable = tableShell(title, ['순위·단지', '동', '6개월 중위가격', '6개월 거래량'], 'ms-top');
+    rows.forEach((entry, i) => {
+      const tr = el('tr');
+      tr.append(el('th', `${i + 1}. ${entry.name}`, { scope: 'row' }), el('td', entry.neighborhood || '미제공'),
+        el('td', price(entry.median, entry.count)), el('td', count(entry.count)));
+      topTable.tbody.append(tr);
+    });
+    panel.append(scrollable(topTable.wrap, title));
+    const months = Array.isArray(data.months) ? data.months : [];
+    if (!months.length) {
+      panel.append(info('월별 추이 자료가 없습니다.'));
+      return panel;
+    }
+    const plotControls = selectControl('ms-complex', '그래프로 볼 단지', rows.map((entry, i) => [i, `${i + 1}. ${entry.name}${entry.neighborhood ? ` (${entry.neighborhood})` : ''}`]), '0');
+    const plot = el('div', null, { class: 'ms-plot' });
+    plotControls.input.addEventListener('change', () => plot.replaceChildren(plotFigure(months, rows[Number(plotControls.input.value)])));
+    plot.append(plotFigure(months, rows[0]));
+    panel.append(plotControls.group, plot);
+    const monthTitle = `${districtName} ${bandName} 순위 단지별 월 중위가격·거래량`;
+    const monthly = tableShell(monthTitle, ['단지', ...months.map((month) => {
+      const label = el('span', month?.month || '월 미제공');
+      if (month?.provisional) label.append(el('small', '잠정', { class: 'ms-tag' }));
+      return label;
+    })], 'ms-monthly');
+    rows.forEach((entry, rowIndex) => {
+      const tr = el('tr');
+      tr.append(el('th', `${rowIndex + 1}. ${entry.name}`, { scope: 'row' }));
+      for (let i = 0; i < months.length; i += 1) {
+        const point = entry.series?.[i];
+        const cell = el('td');
+        cell.append(el('strong', price(point?.median, point?.n)), el('small', count(point?.n)));
+        tr.append(cell);
+      }
+      monthly.tbody.append(tr);
+    });
+    const notes = el('p', '표의 각 칸은 월 중위가격과 거래건수입니다. 0건은 거래 없음, 미집계는 자료 없음입니다.', { class: 'ms-note' });
+    panel.append(notes, scrollable(monthly.wrap, monthTitle));
+    return panel;
+  }
+
+  function render(data, localFallback = false) {
+    const city = el('div', null, { class: 'ms-block' });
+    city.append(el('h3', '서울 전체'), metricTable(data, data.city, '서울 전체'));
+    const districtData = new Map((Array.isArray(data.districts) ? data.districts : []).filter(Boolean).map((d) => [String(d.code), d]));
+    const hasData = districtCoverage(data.city) || DISTRICTS.some(([code]) => districtCoverage(districtData.get(code)));
+    const first = DISTRICTS.find(([code]) => districtCoverage(districtData.get(code))) ?? DISTRICTS[0];
+    const comparison = el('div', null, { class: 'ms-block' });
+    comparison.append(el('h3', '서울 25개 구 비교'));
+    const summaryControls = el('div', null, { class: 'ms-controls' });
+    const periodSelect = selectControl('ms-period', '비교 기준', PERIODS.map(([key, name, acronym]) => [key, `${name} (${acronym})`]), 'week');
+    const sizeSelect = selectControl('ms-size', '비교 전용면적', bandControls(data, BANDS), 'all');
+    summaryControls.append(periodSelect.group, sizeSelect.group);
+    const summary = el('div');
+    comparison.append(summaryControls, summary);
+    const detail = el('div', null, { class: 'ms-block', id: 'ms-detail' });
+    const detailTitle = el('h3', '구별 상세', { id: 'ms-detail-title', tabindex: '-1' });
+    const detailJump = el('a', '구별 상세 바로가기', { href: '#ms-detail-title', class: 'ms-detail-jump' });
+    detailJump.addEventListener('click', (event) => {
+      event.preventDefault();
+      detailTitle.focus({ preventScroll: true });
+      detailTitle.scrollIntoView({ block: 'start' });
+    });
+    summaryControls.append(detailJump);
+    const detailControls = el('div', null, { class: 'ms-controls' });
+    const districtSelect = selectControl('ms-district', '상세 통계 시·군·구', DISTRICTS, first[0]);
+    detailControls.append(districtSelect.group);
+    const metrics = el('div');
+    const ranking = el('div', null, { class: 'ms-ranking' });
+    const rankingTitle = el('h4', '시세 TOP 10 및 월별 추이');
+    const rankingSelect = selectControl('ms-rank-size', '순위 전용면적', bandControls(data, BANDS.slice(1)), '59');
+    const rankingContent = el('div');
+    ranking.append(rankingTitle, rankingSelect.group, rankingContent);
+    detail.append(detailTitle, detailControls, metrics, ranking);
+    let districtCode = first[0];
+    let districtButtons = new Map();
+
+    function paintSummary() {
+      const period = periodSelect.input.value;
+      const band = sizeSelect.input.value;
+      const periodMeta = PERIODS.find(([key]) => key === period);
+      const phase = data.periods?.[period];
+      const ranges = el('p', null, { class: 'ms-note ms-summary-ranges' });
+      ranges.append(el('span', null), el('span', null));
+      ranges.children[0].append('집계: ', range(phase?.current));
+      ranges.children[1].append('비교: ', range(phase?.previous));
+      const label = `서울 25개 구 ${periodMeta[1]} ${BANDS.find(([key]) => key === band)[1]}`;
+      const { wrap, tbody } = tableShell(label, ['자치구', '거래량', '거래량 변화', '평균가격', '평균가격 변화'], 'ms-summary');
+      wrap.classList.add('ms-summary-scroll');
+      districtButtons = new Map();
+      for (const [code, name] of DISTRICTS) {
+        const m = getMetric(districtData.get(code), period, band);
+        const row = el('tr');
+        const cell = el('th', null, { scope: 'row' });
+        const button = el('button', name, { type: 'button', 'aria-pressed': String(code === districtCode), 'aria-label': `${name} 상세 통계`, 'aria-controls': 'ms-detail', class: 'ms-district-button' });
+        button.addEventListener('click', () => chooseDistrict(code, true));
+        districtButtons.set(code, button);
+        cell.append(button);
+        const deals = el('td');
+        deals.append(el('strong', count(m?.current?.n)), el('small', `비교: ${count(m?.previous?.n)}`));
+        const avg = el('td');
+        avg.append(el('strong', price(m?.current?.avg, m?.current?.n)), el('small', `비교: ${price(m?.previous?.avg, m?.previous?.n)}`));
+        const dealsChange = el('td');
+        dealsChange.append(change(m?.countPct, m?.current?.n, m?.previous?.n));
+        const avgChange = el('td');
+        avgChange.append(change(m?.pricePct, m?.current?.avg, m?.previous?.avg));
+        row.append(cell, deals, dealsChange, avg, avgChange);
+        tbody.append(row);
+      }
+      summary.replaceChildren(ranges, scrollable(wrap, label));
+    }
+
+    function selectedName() { return DISTRICTS.find(([code]) => code === districtCode)[1]; }
+    function paintRanking() { rankingContent.replaceChildren(rankingPanel(data, districtData.get(districtCode), selectedName(), rankingSelect.input.value)); }
+    function paintDetail() {
+      const name = selectedName();
+      detailTitle.textContent = `${name} 상세 통계`;
+      rankingTitle.textContent = `${name} 아파트 TOP 10 및 월별 추이`;
+      metrics.replaceChildren(metricTable(data, districtData.get(districtCode), name));
+      paintRanking();
+    }
+    function chooseDistrict(code, moveFocus = false) {
+      if (districtCode !== code) {
+        districtButtons.get(districtCode)?.setAttribute('aria-pressed', 'false');
+        districtCode = code;
+        districtSelect.input.value = code;
+        districtButtons.get(code)?.setAttribute('aria-pressed', 'true');
+        paintDetail();
+      }
+      if (moveFocus) {
+        detailTitle.focus({ preventScroll: true });
+        detailTitle.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    const method = el('p', '주간은 직전 완료 주(월~일), 월간은 직전 완료 달력월, 전년 대비는 그 달의 작년 동월과 비교합니다. 기간 종료 후 약 31일 이내 수치는 신고 지연 등을 고려해 잠정으로 표시합니다.', { class: 'ms-note' });
+    const averageNote = el('p', '평균가격은 기간 내 신고 매매가격의 평균으로, 거래 면적·단지·층 구성에 따라 달라질 수 있습니다. 자료가 없으면 미집계, 비교 자료가 없거나 기준값이 0이면 비교 불가로 표시합니다.', { class: 'ms-note' });
+    const bandNote = el('p', null, { class: 'ms-note' });
+    bandNote.append('전용면적 기준: ', bandControls(data, BANDS).map(([key, label]) => {
+      const short = BANDS.find(([k]) => k === key)[1];
+      return label === short ? short : `${short} = ${label}`;
+    }).join(' / '));
+    const meta = el('p', null, { class: 'ms-meta' });
+    meta.append('데이터 기준일 ', date(data.asOf), ' · 계약일 기준 · 가격 단위 만원');
+    root.append(meta);
+    if (data.mode === 'fixture') root.append(info('테스트용 예시 데이터입니다. 실제 서울 시장 수치가 아니며 투자 판단에 사용하지 마세요.', 'ms-banner'));
+    if (data.mode === 'cache') root.append(info('저장된 데이터를 표시 중입니다. 기준일 이후의 신고나 정정은 반영되지 않을 수 있습니다.', 'ms-banner'));
+    if (localFallback) root.append(info('공개 저장소의 최신 파일을 불러오지 못해 이 페이지에 포함된 파일을 표시합니다. 데이터 기준일을 확인하세요.', 'ms-banner'));
+    if (!hasData) root.append(info('표시할 서울 아파트 실거래 통계가 아직 없습니다. 미집계는 0건을 뜻하지 않습니다.'));
+    root.append(method, averageNote, bandNote, city, comparison, detail, sourceLinks(data));
+    periodSelect.input.addEventListener('change', paintSummary);
+    sizeSelect.input.addEventListener('change', paintSummary);
+    districtSelect.input.addEventListener('change', () => chooseDistrict(districtSelect.input.value));
+    rankingSelect.input.addEventListener('change', paintRanking);
+    paintSummary();
+    paintDetail();
+  }
+
+  const heading = el('h2', '서울 시장 통계', { id: 'market-stats-title' });
+  const intro = el('p', '서울 전체와 25개 자치구의 아파트 매매 실거래를 비교합니다. 리포트의 개인 조건 필터는 이 통계에 적용되지 않습니다.', { class: 'ms-intro' });
+  const feedback = el('div', null, { role: 'status' });
+  const loadStatus = info('서울 시장 통계를 불러오는 중입니다.');
+  feedback.append(loadStatus);
+  root.replaceChildren(heading, intro, feedback);
+
+  function isObject(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
+
+  async function readData(url, signal) {
+    const response = await fetch(url, { cache: 'no-cache', signal });
+    if (!response.ok) throw new Error('market data HTTP error');
+    const data = await response.json();
+    if (!data || data.version !== 1 || !datePattern.test(data.asOf) || !['fixture', 'live', 'cache'].includes(data.mode) ||
+        typeof data.source !== 'string' || ![data.city?.metrics, data.periods, data.bands, data.ranking].every(isObject) ||
+        !Array.isArray(data.districts) || !Array.isArray(data.months)) {
+      throw new Error('unsupported market data');
+    }
+    return data;
+  }
+
+  async function load() {
+    const active = document.activeElement === feedback.querySelector('button');
+    feedback.replaceChildren(loadStatus);
+    root.setAttribute('aria-busy', 'true');
+    try {
+      const isPublishedPages = location.hostname === 'weilkod.github.io' && location.pathname === '/apartment-comparison-report/';
+      let data;
+      if (isPublishedPages) {
+        // Commits made by a workflow can update the public branch without rebuilding Pages.
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+        try {
+          data = await readData(PAGES_DATA_URL, controller.signal);
+        } catch {
+          // The local published file may be older; keep its actual as-of date and say so.
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+      const localFallback = isPublishedPages && !data;
+      if (!data) data = await readData(DATA_URL);
+      render(data, localFallback);
+      feedback.replaceChildren(el('span', '서울 시장 통계를 불러왔습니다.', { class: 'ms-sr-only' }));
+      if (active) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus();
+      }
+    } catch {
+      root.replaceChildren(heading, intro, feedback);
+      const retry = el('button', '다시 불러오기', { type: 'button', class: 'ms-retry' });
+      retry.addEventListener('click', load);
+      feedback.replaceChildren(info('서울 시장 통계를 불러오지 못했습니다. 통계 파일이 아직 없거나 연결에 문제가 있을 수 있습니다.'), retry);
+      root.append(sourceLinks());
+      if (active) retry.focus();
+    } finally {
+      root.removeAttribute('aria-busy');
+    }
+  }
+  load();
+})();

@@ -28,11 +28,19 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 실거래·건축물대장·카카오 조회 후 후보 계산 + 시세 추세
+      - name: 서울 시장 과거 실거래 캐시 복원
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/market-trade-cache
+          key: seoul-market-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: seoul-market-v1-
+
+      - name: 실거래·건축물대장·카카오 조회, 후보 계산·시세 추세·서울 시장 통계
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY_DECODING }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           TREND_MAX_NEW_CALLS: ${{ github.event.inputs.trend_max_calls }}
+          MARKET_CACHE_DIR: ${{ runner.temp }}/market-trade-cache
         run: node scripts/update_data.mjs
 
       - name: 바뀐 데이터 커밋

@@ -8,6 +8,7 @@
 //       ② 가장 가까운 어린이집·유치원 ps3Near {n,m}(ps3_near.mjs, cache_geo 보강 단계) ③ 통근: 실측은 화면이 data/seoul/commute_naver.json을 직접 읽고, 후보에는 직선거리 추정(estMin)만 넣는다
 import { readFile, writeFile } from 'node:fs/promises';
 import { sdScore, sdPass, SD_DEFAULTS } from './seoul_score.mjs';
+import { runMarketStats } from './market_stats.mjs';
 import { runTrend } from './trend.mjs'; // v6: 시세 추세(2023-12~, 분기) → data/seoul/trend.json
 import { mergeBld } from './manual_bld.mjs'; // v6-5 R4
 import { backfillPs3Near, PS3_NEAR_DEFAULTS } from './ps3_near.mjs'; // v6-5 R6
@@ -52,22 +53,28 @@ async function getText(url, opts = {}, tries = 4) {
 
 // 1) 국토부 아파트 매매 실거래(상세)
 async function fetchTrades(lawd, ymd) {
-  const out = []; let page = 1, total = 0;
+  const out = []; let page = 1, total = 0, perPage = 1000;
   do {
     const u = `https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev?serviceKey=${encodeURIComponent(KEY)}&LAWD_CD=${lawd}&DEAL_YMD=${ymd}&pageNo=${page}&numOfRows=1000`;
     const { text, error, status } = await getText(u);
     if (!/<resultCode>0+<\/resultCode>/.test(text)) throw new Error(`${lawd}-${ymd}: ${error || tag(text, 'returnAuthMsg') || tag(text, 'errMsg') || tag(text, 'resultMsg') || 'HTTP ' + status}`);
-    total = +tag(text, 'totalCount') || 0;
-    for (const it of text.match(/<item>[\s\S]*?<\/item>/g) || []) out.push({
+    const count = tag(text, 'totalCount');
+    if (!/^\d+$/.test(count)) throw new Error(`${lawd}-${ymd}: 실거래 전체 건수 누락`);
+    total = +count;
+    const size = +tag(text, 'numOfRows');
+    if (page === 1 && Number.isInteger(size) && size > 0) perPage = size;
+    const items = text.match(/<item>[\s\S]*?<\/item>/g) || [];
+    if (items.length !== Math.max(0, Math.min(perPage, total - out.length))) throw new Error(`${lawd}-${ymd}: 실거래 페이지 건수 불일치`);
+    for (const it of items) out.push({
       aptNm: tag(it, 'aptNm'), aptSeq: tag(it, 'aptSeq'), sggCd: tag(it, 'sggCd'), umdCd: tag(it, 'umdCd'), umdNm: tag(it, 'umdNm'),
       bonbun: tag(it, 'bonbun'), bubun: tag(it, 'bubun'), jibun: tag(it, 'jibun'), buildYear: +tag(it, 'buildYear'),
       area: +tag(it, 'excluUseAr'), amt: +tag(it, 'dealAmount').replace(/,/g, ''), floor: +tag(it, 'floor'),
       ymd: `${tag(it, 'dealYear')}-${tag(it, 'dealMonth').padStart(2, '0')}-${tag(it, 'dealDay').padStart(2, '0')}`,
-      cdeal: tag(it, 'cdealType'), roadNm: tag(it, 'roadNm'), aptDong: tag(it, 'aptDong'), dealingGbn: tag(it, 'dealingGbn')
+      cdeal: tag(it, 'cdealType'), cancelDate: tag(it, 'cdealDay'), roadNm: tag(it, 'roadNm'), aptDong: tag(it, 'aptDong'), dealingGbn: tag(it, 'dealingGbn')
     });
     page++;
     await sleep(CFG.delayMs);
-  } while ((page - 1) * 1000 < total);
+  } while (out.length < total);
   return out;
 }
 
@@ -237,5 +244,11 @@ try {
 } catch (e) { status.trend = { error: safe(e.message).slice(0, 300) }; log('추세 계산 실패(기존 데이터는 저장):', status.trend.error); }
 
 await writeJson(`${DIR}/candidates.json`, { generatedAt: status.generatedAt, window: status.window, priceFloor: PRICE_FLOOR, priceCeiling: CFG.priceCeilingManwon, destinations: D.map(d => d.n), items });
+// 서울 시장은 후보 파일 저장 후 실행. 샘플 입력(OFFLINE_TRADES)이 운영용 통계를 덮지 않게 차단.
+if (!OFFLINE && process.env.MARKET_CACHE_DIR) {
+  try {
+    status.market = await runMarketStats({ gu: CFG.gu, windowTrades: WIN, fetchTrades, asOf: today, dir: DIR, cacheDir: process.env.MARKET_CACHE_DIR, log });
+  } catch (e) { status.market = { published: false }; log('시장 통계 집계를 건너뜀(후보 파일 유지):', safe(e.message)); }
+}
 await writeJson(`${DIR}/meta.json`, status, true);
 log(`가격 범위 ${PRICE_FLOOR / 10000}~${CFG.priceCeilingManwon / 10000}억 단지 ${groups.length}개 · 후보 ${items.length}개 · 기본 조건 통과 ${status.defaultPass.total}개(①${status.defaultPass.g1} ②${status.defaultPass.g2}) · 네이버 실측 ${status.naverMeasured}개 · 조사값 용적률 ${mstat.vlRat} 주차 ${mstat.pkFill + mstat.pkReplace}(이상값 교체 ${mstat.pkReplace}, 숨김 ${mstat.pkHidden}) · 어린이집 최단 ${status.refs.ps3Near}개(이번 보강 ${status.ps3Near?.filled ?? 0}) · 새 조회 건축물대장 ${nb} 카카오 ${ng}`);
