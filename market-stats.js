@@ -338,7 +338,7 @@
     });
     summaryControls.append(detailJump);
     const detailControls = el('div', null, { class: 'ms-controls' });
-    const districtSelect = selectControl('ms-district', '상세 통계 시·군·구', DISTRICTS, first[0]);
+    const districtSelect = selectControl('ms-district', '구 선택', DISTRICTS, first[0]);
     detailControls.append(districtSelect.group);
     const metrics = el('div');
     const ranking = el('div', null, { class: 'ms-ranking' });
