@@ -641,20 +641,23 @@ function get(it){if(!it)return null;load();const key=it.id+'|'+ver+'|'+(it.tmap?
  cache.set(key,r);return r}
 const dd=d=>d?String(d).slice(2).replace(/-/g,'.'):'';
 /* 표시 글자: 네이버 07:30 실측(26.12.06 조회) / TMAP 07:50 확인 / 추정(직선거리) */
-function label(c){if(!c)return '';if(c.src==='naver')return '네이버 '+(c.at||'07:30')+' 실측'+(c.qdate?'('+dd(c.qdate)+' 조회)':'');if(c.src==='tmap')return 'TMAP '+(c.at||'07:50')+' 확인';return '추정(직선거리)'}
+function fullD(c){const a=c&&c.date?dd(c.date)+' 시간표 기준':'',b=c&&c.qdate?dd(c.qdate)+' 조회':'';return a||b?'('+[a,b].filter(Boolean).join(', ')+')':''}
+function full(c){if(!c)return '';if(c.src==='naver')return '네이버 평일 '+(c.at||'07:30')+' 출발'+fullD(c);return label(c)}
+function fullNote(){if(!NV||!NV.items)return '';let d='';for(const k in NV.items){const l=NV.items[k].ttuk||NV.items[k].bong;if(l&&l.date){d=l.date;break}}return fullD({date:d,qdate:NV.generatedAt?kst(NV.generatedAt):''})}
+function label(c){if(!c)return '';if(c.src==='naver')return '네이버 '+(c.at||'07:30')+' 실측';if(c.src==='tmap')return 'TMAP '+(c.at||'07:50')+' 확인';return '추정(직선거리)'}
 function short(c){return c?(c.src==='naver'?'네이버 실측':c.src==='tmap'?'TMAP':'추정'):''}
 function txt(it){const c=get(it);if(!c)return '—';return (c.src==='est'?'약 ':'')+c.min+'분('+label(c)+')'}
 function tag(it){const c=get(it);if(!c||c.src==='est')return '';return '<span class="tag '+(c.src==='naver'?'b-green':'b-blue')+'">'+short(c)+' '+c.min+'분</span>'}
 function html(it,o){const c=get(it);if(!c)return '—';o=o||{};
- return '<span class="ts-cm ts-cm-'+c.src+'"'+(c.src==='est'?' title="직선거리로 만든 대략값(실측 전)"':'')+'>'+(c.src==='est'?'약 ':'')+c.min+'분</span> <small class="ts-cm-src">'+esc(label(c))+'</small>'+
+ return '<span class="ts-cm ts-cm-'+c.src+'"'+(c.src==='est'?' title="직선거리로 만든 대략값(실측 전)"':'')+'>'+(c.src==='est'?'약 ':'')+c.min+'분</span> <small class="ts-cm-src" title="'+esc(full(c))+'">'+esc(label(c))+'</small>'+
   (o.legs&&c.ttuk!=null?'<small class="ts-cm-legs">뚝섬 '+c.ttuk+' · 봉은사 '+c.bong+'분</small>':'')}
 /* #seoul 목록 칸(기존 cm() 대체) */
 function cell(it){const c=get(it);if(!c)return '<div data-l="통근(먼 곳)" class="sd-cm">—</div>';
- return '<div data-l="통근(먼 곳)" class="sd-cm'+(c.src==='est'?'':' ok')+' ts-cm-'+c.src+'" title="'+esc(c.src==='est'?'직선거리로 추정한 값입니다. 실측 전이며 실제와 다를 수 있습니다.':label(c)+' · 뚝섬 '+c.ttuk+'분 · 봉은사 '+c.bong+'분')+'">'+(c.src==='est'?'약 ':'')+c.min+'분<small>'+esc(short(c))+'</small></div>'}
+ return '<div data-l="통근(먼 곳)" class="sd-cm'+(c.src==='est'?'':' ok')+' ts-cm-'+c.src+'" title="'+esc(c.src==='est'?'직선거리로 추정한 값입니다. 실측 전이며 실제와 다를 수 있습니다.':full(c)+' · 뚝섬 '+c.ttuk+'분 · 봉은사 '+c.bong+'분')+'">'+(c.src==='est'?'약 ':'')+c.min+'분<small>'+esc(short(c))+'</small></div>'}
 function onLoad(f){subs.push(f)}
 /* 네이버 자료가 늦게 오면 기존 렌더를 다시 돌림 */
 onLoad(()=>{ver++;cache.clear();try{window.CMP_REC&&CMP_REC();window.CMP_EVAL&&CMP_EVAL();window.CMPV&&CMPV.later&&CMPV.later();window.MX&&MX.later&&MX.later()}catch(e){console.error(e)}});
-window.COMMUTE={get,label,short,txt,tag,html,cell,onLoad,naver:()=>(load(),NV),LIMITED,reset:()=>{ver++;cache.clear()}};
+window.COMMUTE={get,label,full,fullNote,short,txt,tag,html,cell,onLoad,naver:()=>(load(),NV),LIMITED,reset:()=>{ver++;cache.clear()}};
 })();
 </script><script>
 /* v5-B: 비교 단지 선택 공유 상태 window.CMP
@@ -1612,7 +1615,7 @@ const BASIC=[
  {k:'money',l:'부족/잔여 · 월 원리금',dir:1,f:x=>x.m?{v:x.m.margin,h:sig(x.m.margin)+'<small class="mx-sub">필요 '+fmt(x.m.need)+' · 대출 '+fmt(x.m.loan)+' · 월 '+won(x.m.pmt)+'</small>'+(x.m.dsrWarn?'<span class="tag warn">DSR 40% 초과</span>':'')}:{h:'—'}},
  {k:'commute',l:'통근 (먼 목적지)',dir:-1,f:x=>{const c=x.cm;if(!c)return {h:'—'};const over=x.p.commuteMax&&c.min>x.p.commuteMax;
   return {v:c.min,est:c.src==='est',h:'<span class="mx-v">'+(c.src==='est'?'약 ':'')+c.min+'분</span> <span class="tag '+(c.src==='naver'?'b-green':c.src==='tmap'?'b-blue':'b-grey')+'">'+MX.CM_LABEL[c.src]+'</span>'+(over?' <span class="tag warn">상한 '+x.p.commuteMax+'분 초과</span>':'')+
-  '<small class="mx-sub">'+(c.ttuk!=null?'뚝섬 '+c.ttuk+' · 봉은사 '+c.bong+'분':'직선거리로 만든 대략값')+(c.src==='naver'?' · 평일 '+esc(c.at||'07:30')+(c.date?' ('+dd(c.date)+')':''):'')+'</small>'}}},
+  '<small class="mx-sub"'+(c.src==='naver'&&window.COMMUTE&&COMMUTE.full?' title="'+esc(COMMUTE.full(c))+'"':'')+'>'+(c.ttuk!=null?'뚝섬 '+c.ttuk+' · 봉은사 '+c.bong+'분':'직선거리로 만든 대략값')+'</small>'}}},
  {k:'future',l:'미래가치 점수',dir:1,f:x=>x.a?{v:x.a.s5[0],est:x.it.vlRat==null,h:'<span class="mx-v">'+x.a.s5[0].toFixed(1)+'</span><small> / 10</small>'+(x.it.vlRat==null?'<small class="mx-sub">용적률 미확인(5점 처리)</small>':'')}:{h:'—'}}];
 function man(x){return x.man?'<small class="mx-sub mx-est">수동 평가 '+x.man.score.toFixed(1)+' · 2026-12-04</small>':''}
 const GROUPS=[
@@ -1800,7 +1803,7 @@ MX.commute=CM.get;
 if(MX.CM_LABEL)MX.CM_LABEL.naver='네이버 07:30 실측';
 MX.risks=function(it,o){o=o||{};const c=o.commute!==undefined?o.commute:CM.get(it);
  const out=origRisks(it,Object.assign({},o,{commute:c}));
- if(c&&c.src==='naver'&&c.qdate)out.forEach(r=>{if(r.key==='commute')r.text=r.text.replace('네이버 실측','네이버 07:30 실측 '+c.qdate.slice(2).replace(/-/g,'.')+' 조회')});
+ if(c&&c.src==='naver'&&c.qdate)out.forEach(r=>{if(r.key==='commute')r.text=r.text.replace('네이버 실측','네이버 07:30 실측')});
  return out};
 MX.warnCount=it=>MX.risks(it).filter(r=>r.level==='warn').length;
 /* 2) 배지 */
@@ -1892,8 +1895,8 @@ function mapCommute(its){const box=$('cmpStation');if(!box||!CM)return;
  h.innerHTML='선택 단지 통근 <span class="tag b-green">실측 우선</span>';
  tb.className='tbl t-gen t-gcm ts-gcm';
  tb.innerHTML='<thead><tr><th>단지</th><th>뚝섬역 직선</th><th>봉은사역 직선</th><th>통근(먼 곳)</th><th>뚝섬 · 봉은사</th><th>근거</th></tr></thead><tbody>'+its.map(it=>{const d=it.dist||[],c=CM.get(it);
-  return '<tr class="'+(c&&c.src==='est'?'ts-est':'')+'"><td>'+(V?V.nameCell(it):esc(it.name))+'</td><td class="num">'+km(d[0])+'</td><td class="num">'+km(d[1])+'</td><td class="num"><b>'+(c?(c.src==='est'?'약 ':'')+c.min+'분':'—')+'</b></td><td class="num">'+(c&&c.ttuk!=null?c.ttuk+' · '+c.bong+'분':'—')+'</td><td>'+(c?'<span class="tag '+(c.src==='naver'?'b-green':c.src==='tmap'?'b-blue':'b-grey')+'">'+esc(CM.label(c))+'</span>':'—')+'</td></tr>'}).join('')+'</tbody>';
- const p=wrap.nextElementSibling;if(p&&p.matches('p.small'))p.innerHTML='표시 규칙(비교표·점수·지도·서울 후보 공통): <b>네이버 지도 대중교통 평일 07:30 출발 실측</b> → 없으면 TMAP(평일 07:50) → 없으면 직선거리 추정(회색, 실제와 크게 다를 수 있음). 심야·새벽 전용·맞춤 버스(N○○, 8○○○ 등) 같은 시간대 제한 경로는 실측에서 뺐습니다. 날짜는 조회일.'}
+  return '<tr class="'+(c&&c.src==='est'?'ts-est':'')+'"><td>'+(V?V.nameCell(it):esc(it.name))+'</td><td class="num">'+km(d[0])+'</td><td class="num">'+km(d[1])+'</td><td class="num"><b>'+(c?(c.src==='est'?'약 ':'')+c.min+'분':'—')+'</b></td><td class="num">'+(c&&c.ttuk!=null?c.ttuk+' · '+c.bong+'분':'—')+'</td><td>'+(c?'<span class="tag '+(c.src==='naver'?'b-green':c.src==='tmap'?'b-blue':'b-grey')+'" title="'+esc(CM.full?CM.full(c):CM.label(c))+'">'+esc(CM.label(c))+'</span>':'—')+'</td></tr>'}).join('')+'</tbody>';
+ const p=wrap.nextElementSibling;if(p&&p.matches('p.small'))p.innerHTML='표시 규칙(비교표·점수·지도·서울 후보 공통): <b>네이버 지도 대중교통 평일 07:30 출발 실측</b>'+(window.COMMUTE&&COMMUTE.fullNote?COMMUTE.fullNote():'')+' → 없으면 TMAP(평일 07:50) → 없으면 직선거리 추정(회색, 실제와 크게 다를 수 있음). 심야·새벽 전용·맞춤 버스(N○○, 8○○○ 등) 같은 시간대 제한 경로는 실측에서 뺐습니다.'}
 /* --- 예전 4개 단지 조사 블록 라벨 --- */
 function curLabel(its){const o=its.filter(it=>it.origKey),names=o.map(it=>it.label||it.name);
  document.querySelectorAll('.cmp-cur').forEach(d=>{const sm=d.querySelector(':scope>summary');if(!sm)return;
@@ -2377,5 +2380,171 @@ const sec=$('projects');
 if(window.PJ_DATA||!sec||!('IntersectionObserver' in window))start();
 else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'800px 0px'});io.observe(sec)}
 render()})();
+</script>
+<style>
+/* v6 L-polish T5-1: 상단 고정 비교 단지 바(#poBar) 1개. 섹션별 .cmp-bar는 숨김(요소·내용은 그대로 남아 다른 코드가 참조해도 됨) */
+.content .cmp-bar{display:none!important}
+.po-bar{position:sticky;top:var(--po-top,0px);z-index:15;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px);-webkit-backdrop-filter:saturate(1.4) blur(6px);border-radius:14px;padding:8px 12px;margin:0 0 16px;font-size:13px;color:var(--g700);box-shadow:0 1px 0 var(--g100)}
+.po-bar.po-stuck{border-radius:0 0 14px 14px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.po-bar .po-lab{font-weight:700;color:var(--g900);white-space:nowrap;flex:none}
+.po-chip{display:inline-flex;align-items:center;gap:2px;flex:none;max-width:220px;min-height:32px;padding:0 2px 0 4px;border-radius:999px;background:var(--g50);border:1px solid var(--g200)}
+.po-chip .po-go{display:inline-flex;align-items:center;gap:5px;min-width:0;min-height:30px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--g900);padding:0 4px 0 6px;cursor:pointer;border-radius:999px}
+.po-chip .po-go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.po-chip .po-go:hover{text-decoration:underline}
+.po-chip .cx-dot{margin:0;flex:none}
+.po-chip .po-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--g600);font:inherit;font-size:17px;line-height:1;cursor:pointer}
+.po-chip .po-x:hover{background:var(--g200);color:var(--g900)}
+.po-chip .po-x:disabled{opacity:.35;cursor:not-allowed}
+.po-bar .po-acts{display:inline-flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.po-bar .po-acts a,.po-bar .po-undo{font-weight:700;color:var(--blue700);text-decoration:none;white-space:nowrap;font-size:13px}
+.po-bar .po-undo{border:0;background:var(--blue50,#e8f3ff);border-radius:8px;padding:4px 8px;cursor:pointer;font-family:inherit}
+.po-bar .po-msg{flex-basis:100%;font-size:12px;color:var(--g600);margin:0}
+.po-bar .po-msg:empty{display:none}
+section[id],div[id^="pf"],#cmpPick{scroll-margin-top:calc(var(--po-top,0px) + var(--po-h,56px) + 8px)}
+@media(max-width:760px){
+ .po-bar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 0 12px;border-radius:12px;padding:6px 10px}
+ .po-bar::-webkit-scrollbar{display:none}
+ .po-bar.po-stuck{border-radius:0 0 12px 12px}
+ .po-bar .po-msg{display:none}
+ .po-chip{max-width:150px}
+ .po-bar .po-acts{margin-left:4px}
+}
+/* T5-2 산점도 */
+.po-sc{margin:16px 0 0;border-top:1px solid var(--g100);padding-top:12px}
+.po-sc>summary{cursor:pointer;font-weight:700;color:var(--g900);font-size:15px;list-style-position:inside;padding:4px 0}
+.po-sc>summary small{font-weight:400;color:var(--g600);font-size:12px;margin-left:4px}
+.po-sc svg{display:block;width:100%;height:auto;max-width:860px;margin:6px auto 0;overflow:visible}
+.po-sc .po-ax{stroke:var(--g300,#d1d6db);stroke-width:1}
+.po-sc .po-grid{stroke:var(--g100);stroke-width:1}
+.po-sc .po-tk{font-size:11px;fill:var(--g600)}
+.po-sc .po-al{font-size:12px;fill:var(--g700);font-weight:600}
+.po-sc .po-cash{stroke:var(--blue500,#3182f6);stroke-width:1.5;stroke-dasharray:5 4}
+.po-sc .po-cashl{font-size:11px;fill:var(--blue700,#1b64da);font-weight:700}
+.po-sc .po-ok{fill:rgba(49,130,246,.05)}
+.po-sc .po-pt{fill:var(--c,#6b7684);stroke:var(--c,#6b7684);stroke-width:2;fill-opacity:.85}
+.po-sc .po-pt.po-few{fill:#fff;fill-opacity:1;stroke-width:2.5}
+.po-sc .po-lb{font-size:12px;fill:var(--c,var(--g900));font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.po-sc .po-lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--g600);margin:6px 0 0}
+.po-sc .po-lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g600);vertical-align:-1px;margin-right:4px}
+.po-sc .po-lgd i.o{background:#fff;border:2px solid var(--g600);width:6px;height:6px}
+.po-sc .po-lgd i.l{width:14px;height:0;border-radius:0;border-top:2px dashed var(--blue500,#3182f6);background:none}
+.po-sc .po-miss{font-size:12px;color:var(--g600);margin:4px 0 0}
+/* T5-3 모바일 표 고정 열: 고정 첫 열을 스크롤 상자 왼쪽 끝에 붙임(--po-pl = 상자 왼쪽 여백, po_table.js) + 첫 열 폭 제한·줄바꿈 → 둘째 열이 보이게 */
+.po-tw>table th:first-child,.po-tw>table td:first-child{left:calc(-1 * var(--po-pl,0px))}
+@media(max-width:760px){
+ table th:first-child:not([colspan]),table td:first-child:not([colspan]){width:var(--po-c1,104px);min-width:var(--po-c1,104px);max-width:var(--po-c1,104px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;box-shadow:inset -1px 0 0 var(--g100),6px 0 6px -6px rgba(0,0,0,.18)}
+ table th:first-child:not([colspan]) *,table td:first-child:not([colspan]) *{white-space:normal}
+ table td:first-child:not([colspan]) .tag,table td:first-child:not([colspan]) .pill{white-space:nowrap}
+ .mx-tbl .mx-k{width:var(--po-c1,104px);min-width:var(--po-c1,104px);max-width:var(--po-c1,104px);padding-left:8px;padding-right:8px;box-shadow:inset -1px 0 0 var(--g200),6px 0 6px -6px rgba(0,0,0,.18)}
+}
+</style><script>
+/* v6 L-polish T5-1: 상단 고정 비교 단지 바(#poBar) 1개
+   - 섹션마다 반복되던 .cmp-bar(v5-B bars()가 채움)는 CSS로 숨김. 요소·내용은 남겨 두어 다른 코드(L-trust 등)가 참조해도 오류 없음
+   - 칩: 단지명(누르면 비교표로 이동·그 열 강조) · ×(빼기, 1개 남으면 비활성) · 뺀 직후 [되돌리기] · [단지 바꾸기](#cmpPick) · [비교표](#matrixSec)
+   - .content 맨 위에 넣고 position:sticky. 1099px 이하에서는 위쪽 고정 메뉴(.toc) 높이만큼 아래(--po-top)에 붙음. 모바일은 한 줄 가로 스크롤 */
+(()=>{const C=window.CMP;const content=document.querySelector('.content');if(!C||!content||document.getElementById('poBar'))return;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bar=document.createElement('div');bar.id='poBar';bar.className='po-bar';bar.setAttribute('role','region');bar.setAttribute('aria-label','비교 중인 단지');
+content.insertBefore(bar,content.firstElementChild);
+let undo=null,undoT=0,msgT=0;
+function say(t){const m=bar.querySelector('.po-msg');if(m)m.textContent=t||'';clearTimeout(msgT);if(t)msgT=setTimeout(()=>{const m2=bar.querySelector('.po-msg');if(m2)m2.textContent=''},4000)}
+function paint(){let its=[];try{its=C.items()||[]}catch(e){its=[]}const one=its.length<=C.MIN;const keepMsg=(bar.querySelector('.po-msg')||{}).textContent||'';
+ bar.innerHTML='<span class="po-lab">비교 중 '+its.length+'개</span>'+its.map(it=>'<span class="po-chip '+esc(it.cls)+'" data-po-id="'+esc(it.id)+'"><button type="button" class="po-go" data-po-go="'+esc(it.id)+'" title="비교표에서 '+esc(it.name)+' 보기"><i class="cx-dot"></i><span>'+esc(it.name)+'</span></button>'
+  +'<button type="button" class="po-x" data-po-x="'+esc(it.id)+'" aria-label="'+esc(it.name)+' 비교에서 빼기" title="'+(one?'비교 단지는 최소 '+C.MIN+'개':'빼기')+'"'+(one?' disabled':'')+'>×</button></span>').join('')
+  +'<span class="po-acts">'+(undo?'<button type="button" class="po-undo" data-po-undo>되돌리기</button>':'')+'<a href="#cmpPick">'+(its.length<C.MAX?'단지 담기·바꾸기':'단지 바꾸기')+'</a><a href="#matrixSec">비교표</a></span>'
+  +'<p class="po-msg" role="status" aria-live="polite">'+esc(keepMsg)+'</p>';
+ measure()}
+function flash(id){const sec=document.getElementById('matrixSec')||document.getElementById('matrix');if(!sec)return;sec.scrollIntoView({behavior:'smooth',block:'start'});
+ const its=C.items();const i=its.findIndex(x=>x.id===id);const tb=sec.querySelector('table');if(!tb||i<0)return;
+ const ths=tb.tHead?[...tb.tHead.rows[0].cells]:[];const off=ths.length>its.length?ths.length-its.length:1;const col=i+off;
+ [...tb.rows].forEach(r=>{const c=r.cells[col];if(c&&r.cells.length>col){c.style.transition='background-color .3s';c.style.backgroundColor='rgba(49,130,246,.12)';setTimeout(()=>{c.style.backgroundColor=''},1600)}});
+ const w=tb.parentElement;const th=ths[col];if(w&&th&&w.scrollWidth>w.clientWidth){const k=tb.querySelector('th:first-child,td:first-child');w.scrollLeft=Math.max(0,th.offsetLeft-(k?k.offsetWidth:0)-4)}}
+bar.addEventListener('click',e=>{const x=e.target.closest('[data-po-x]'),g=e.target.closest('[data-po-go]'),u=e.target.closest('[data-po-undo]');
+ if(x){const id=x.dataset.poX,nm=C.labelOf(id),prev=C.ids;if(!C.remove(id)){say('비교 단지는 최소 '+C.MIN+'개가 있어야 합니다.');return}
+  undo=prev;clearTimeout(undoT);undoT=setTimeout(()=>{undo=null;paint()},10000);paint();say(nm+' 비교에서 뺐습니다. (지금 '+C.ids.length+'개)');
+  const nx=bar.querySelector('.po-x:not([disabled])')||bar.querySelector('.po-undo');if(nx)nx.focus({preventScroll:true});return}
+ if(u){const p=undo;undo=null;clearTimeout(undoT);if(p&&C.set(p)){paint();say('되돌렸습니다. (지금 '+C.ids.length+'개)')}else paint();return}
+ if(g){flash(g.dataset.poGo)}});
+/* 고정 위치: 1099px 이하에서는 .toc가 top:0 sticky → 그 아래에 붙음 */
+const toc=document.querySelector('.toc');const mq=window.matchMedia?matchMedia('(max-width:1099px)'):{matches:false};
+function measure(){const root=document.documentElement;let top=0;
+ if(toc&&mq.matches){const cs=getComputedStyle(toc);if(cs.position==='sticky'||cs.position==='fixed'){top=Math.round(toc.getBoundingClientRect().height)}}
+ root.style.setProperty('--po-top',top+'px');root.style.setProperty('--po-h',Math.round(bar.getBoundingClientRect().height)+'px');stuck()}
+let raf=0;function stuck(){raf=0;const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--po-top'))||0;
+ bar.classList.toggle('po-stuck',bar.getBoundingClientRect().top<=top+0.5&&window.scrollY>0)}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(stuck)},{passive:true});
+addEventListener('resize',measure);
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>measure());if(toc)ro.observe(toc);ro.observe(bar)}
+C.onChange(paint);document.addEventListener('prefs:change',measure);if(C.ready)C.ready.then(paint);paint();
+window.PO=Object.assign(window.PO||{},{bar:{el:bar,paint,measure}});
+})();
+</script><script>
+/* v6 L-polish T5-2: 비교표(#matrixSec) 아래 보조 산점도. SVG만 사용
+   x = 필요 자기자금 PREFS.money(P).need (대표 면적대 · 현재 기준가 PREFS.basis, 비교표와 같은 MX.ctx 계산)
+   y = 미래가치 점수(자동 점수 s5[0], 0~10) · 점 크기 = 대표 면적대 6개월 거래 수 · 3건 미만은 속 빈 점
+   세로 기준선 = 쓸 수 있는 돈(보유자금+예비자금). 390px 등 좁은 화면은 접힘(details). cmp:change · prefs:change에 다시 그림 */
+(()=>{const MX=window.MX,C=window.CMP,sec=document.getElementById('matrixSec');if(!MX||!C||!sec||document.getElementById('poScatter'))return;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=v=>(Math.round(v*100)/100).toFixed(2);
+const box=document.createElement('details');box.id='poScatter';box.className='po-sc';
+const mq=window.matchMedia?matchMedia('(max-width:760px)'):{matches:false};let userSet=false;box.open=!mq.matches;
+box.innerHTML='<summary>자기자금 × 미래가치 한눈에 보기<small>점 크기 = 거래 수 · 속 빈 점 = 거래 3건 미만</small></summary><div class="po-sc-body"></div>';
+const mx=document.getElementById('matrix');if(mx&&mx.parentElement===sec)mx.after(box);else sec.appendChild(box);
+box.querySelector('summary').addEventListener('click',()=>{userSet=true});
+if(mq.addEventListener)mq.addEventListener('change',()=>{if(!userSet)box.open=!mq.matches});
+const body=box.querySelector('.po-sc-body');
+function data(){let its=[];try{its=C.items()||[]}catch(e){its=[]}if(!its.length)return {pts:[],miss:[]};
+ let cx;try{cx=MX.ctx(its)}catch(e){console.error(e);return {pts:[],miss:its.map(it=>it.name)}}
+ const pts=[],miss=[];cx.list.forEach(x=>{const y=x.a&&x.a.s5?x.a.s5[0]:null;if(!x.m||y==null||!x.s){miss.push(x.it.name);return}
+  pts.push({id:x.it.id,name:x.it.name,cls:x.it.cls||'',need:x.m.need,y,n:x.s.n||0,b:x.s.b,P:x.pr?x.pr.P:null,src:x.pr?x.pr.src:'',margin:x.m.margin,est:x.it.vlRat==null})});
+ return {pts,miss,p:cx.p}}
+function render(){const {pts,miss,p}=data();const P=p||(window.PREFS?PREFS.get():{cash:6,reserve:.3});const cash=(+P.cash||0)+(+P.reserve||0);
+ const basis=(MX.basisLabel?MX.basisLabel(P.basis):(P.basis==='recent'?'최근 실거래':'6개월 중위가'));
+ if(!pts.length){body.innerHTML='<p class="po-miss">점을 찍을 수 있는 단지가 없습니다'+(miss.length?' ('+esc(miss.join(', '))+': 자동 점수 또는 범위 안 면적대 없음)':'')+'.</p>';return}
+ const cw=Math.round(body.clientWidth||box.clientWidth||720),W=Math.max(320,Math.min(720,cw)),H=W<520?300:340,L=W<520?38:46,R=W<520?14:24,T=18,B=46,iw=W-L-R,ih=H-T-B;
+ let lo=Math.min(cash,...pts.map(q=>q.need)),hi=Math.max(cash,...pts.map(q=>q.need));const pad=Math.max(.3,(hi-lo)*.12);lo=Math.max(0,Math.floor((lo-pad)*2)/2);hi=Math.ceil((hi+pad)*2)/2;if(hi-lo<1)hi=lo+1;
+ const X=v=>L+(v-lo)/(hi-lo)*iw,Y=v=>T+(1-v/10)*ih;
+ const step=(hi-lo)>6?1:.5;let s='';
+ const cxp=X(cash);s+='<rect class="po-ok" x="'+L+'" y="'+T+'" width="'+Math.max(0,cxp-L).toFixed(1)+'" height="'+ih+'"/>';
+ for(let v=0;v<=10;v+=2)s+='<line class="po-grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="po-tk" x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step){const xx=X(v);s+='<line class="po-ax" x1="'+xx+'" x2="'+xx+'" y1="'+(T+ih)+'" y2="'+(T+ih+4)+'"/><text class="po-tk" x="'+xx+'" y="'+(T+ih+16)+'" text-anchor="middle">'+(step<1?v.toFixed(1):v)+'</text>'}
+ s+='<line class="po-ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ih)+'" y2="'+(T+ih)+'"/><line class="po-ax" x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(T+ih)+'"/>';
+ s+='<text class="po-al" x="'+(L+iw/2)+'" y="'+(H-6)+'" text-anchor="middle">필요 자기자금(억) · '+esc(basis)+' 기준 →</text>';
+ s+='<text class="po-al" transform="translate(12 '+(T+ih/2)+') rotate(-90)" text-anchor="middle">미래가치 점수(10점) →</text>';
+ s+='<line class="po-cash" x1="'+cxp+'" x2="'+cxp+'" y1="'+(T-4)+'" y2="'+(T+ih)+'"/><text class="po-cashl" x="'+(cxp+(cxp>W-150?-5:5))+'" y="'+(T+8)+'" text-anchor="'+(cxp>W-150?'end':'start')+'">쓸 수 있는 돈 '+f2(cash)+'억</text>';
+ const rr=n=>Math.min(16,5+Math.sqrt(Math.max(0,n))*2.2);
+ const sorted=pts.slice().sort((a,b)=>rr(b.n)-rr(a.n));
+ sorted.forEach(q=>{q.px=X(q.need);q.py=Y(q.y);q.r=rr(q.n)});
+ sorted.forEach(q=>{s+='<circle class="po-pt '+esc(q.cls)+(q.n<3?' po-few':'')+'" cx="'+q.px.toFixed(1)+'" cy="'+q.py.toFixed(1)+'" r="'+q.r.toFixed(1)+'"><title>'+esc(q.name)+' '+esc(MX.SIZE&&MX.SIZE[q.b]||q.b)+' · 기준가 '+(q.P?f2(q.P)+'억':'—')+' · 필요 자기자금 '+f2(q.need)+'억 ('+(q.margin<0?'부족 ':'잔여 ')+f2(Math.abs(q.margin))+'억) · 미래가치 '+q.y.toFixed(1)+(q.est?'(용적률 미확인)':'')+' · 거래 '+q.n+'건</title></circle>'});
+ /* 라벨: 점 오른쪽(오른쪽 끝이면 왼쪽), 겹치면 아래·위로 비킴 */
+ const used=pts.map(q=>({x1:q.px-q.r,x2:q.px+q.r,y1:q.py-q.r,y2:q.py+q.r}));pts.slice().sort((a,b)=>a.py-b.py).forEach(q=>{const wTxt=Math.min(150,q.name.length*12+6);const yc=y=>Math.min(H-B+10,Math.max(T+10,y));
+  /* 후보 위치: 오른쪽·왼쪽·위·아래(점에 붙은 순서) → 조금씩 위아래로 비킴. 글자색 = 점 색이라 어느 점 이름인지 구분됨 */
+  const C2=[['s',q.px+q.r+4,q.py+4],['e',q.px-q.r-4,q.py+4],['m',q.px,q.py-q.r-4],['m',q.px,q.py+q.r+13]];
+  const box=(a,x,y)=>({x1:a==='s'?x:a==='e'?x-wTxt:x-wTxt/2,x2:a==='s'?x+wTxt:a==='e'?x:x+wTxt/2,y1:y-12,y2:y+3});const hit=b=>b.x1<2||b.x2>W-2||used.some(u=>b.x1<u.x2&&u.x1<b.x2&&b.y1<u.y2&&u.y1<b.y2);
+  let pick=null;for(const d of [0,8,-8,16,-16,26,-26]){for(const [a,x,y0] of C2){const y=yc(y0+d);if(!hit(box(a,x,y))){pick=[a,x,y];break}}if(pick)break}
+  if(!pick)pick=q.px+q.r+4+wTxt<W-4?['s',q.px+q.r+4,yc(q.py+4)]:['e',q.px-q.r-4,yc(q.py+4)];
+  const [an,lx,ly]=pick;used.push(box(an,lx,ly));s+='<text class="po-lb '+esc(q.cls)+'" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+({s:'start',e:'end',m:'middle'})[an]+'">'+esc(q.name)+'</text>'});
+ body.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="비교 단지 '+pts.length+'개의 필요 자기자금과 미래가치 점수">'+s+'</svg>'
+  +'<div class="po-lgd"><span><i></i>거래 3건 이상(클수록 많음)</span><span><i class="o"></i>거래 3건 미만</span><span><i class="l"></i>쓸 수 있는 돈(보유+예비) · 왼쪽 파란 영역 = 자기자금 안</span><span>대표 면적대 · 자금 계산은 비교표와 같음</span></div>'
+  +(miss.length?'<p class="po-miss">점으로 못 그린 단지: '+esc(miss.join(', '))+' (자동 점수 또는 범위 안 면적대 없음)</p>':'')}
+let q=0;const later=()=>{clearTimeout(q);q=setTimeout(()=>{try{render()}catch(e){console.error(e)}},60)};
+document.addEventListener('cmp:change',later);document.addEventListener('prefs:change',later);box.addEventListener('toggle',()=>{if(box.open)later()});
+let lastW=0;addEventListener('resize',()=>{const w=box.clientWidth;if(Math.abs(w-lastW)>8){lastW=w;later()}});
+if(MX.onRender)MX.onRender(later);if(C.ready)C.ready.then(later);later();
+window.PO=Object.assign(window.PO||{},{scatter:{el:box,render}});
+})();
+</script><script>
+/* v6 L-polish T5-3: 표 첫 열 고정(sticky left:0)이 스크롤 상자의 안쪽 여백(.scroll padding 20px) 안쪽에 붙어
+   왼쪽 틈으로 뒤 열 글자가 비치고 둘째 열이 가려 보이던 문제 → 스크롤 상자마다 왼쪽 여백을 --po-pl로 재서 첫 열을 상자 끝에 붙임(po.css)
+   첫 열 폭 제한(≤760px)은 po.css. 표가 나중에 다시 그려져도 CSS 변수는 부모(스크롤 상자)에 있으므로 유지됨 */
+(()=>{let q=0;
+function fix(){q=0;document.querySelectorAll('table').forEach(t=>{const sc=t.parentElement;if(!sc||sc===document.body)return;
+ const cs=getComputedStyle(sc);if(!/(auto|scroll)/.test(cs.overflowX))return;const pl=parseFloat(cs.paddingLeft)||0;const v=pl?pl+'px':'0px';
+ if(sc.style.getPropertyValue('--po-pl')!==v)sc.style.setProperty('--po-pl',v);sc.classList.add('po-tw')})}
+const later=()=>{if(!q)q=setTimeout(fix,80)};
+addEventListener('resize',later);document.addEventListener('cmp:change',later);document.addEventListener('prefs:change',later);
+if(window.MutationObserver){new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='TABLE'||n.querySelector&&n.querySelector('table')))))later()}).observe(document.body,{childList:true,subtree:true})}
+if(window.CMP&&CMP.ready)CMP.ready.then(later);fix();
+})();
 </script>
 </html>
