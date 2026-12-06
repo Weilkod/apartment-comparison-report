@@ -41,28 +41,32 @@ export function sdPickSize(it, o) {
   if (g1.length) return g1[0];
   return ev.sort((a, b) => a.need - b.need)[0];
 }
-export function sdTmapMax(it) {
-  const t = it.tmap;
-  return t && t.ttuk && t.bong && t.ttuk.min != null && t.bong.min != null ? Math.max(t.ttuk.min, t.bong.min) : null;
+// v6-5 C2: 가중 평균. 값이 null(미확인)인 항목은 빼고 남은 가중치 합으로 나눈다(빈칸을 5점으로 메우지 않음). 전부 null이면 null
+export function sdWavg(parts) {
+  let a = 0, w = 0;
+  for (const [wt, v] of parts) if (v != null && !Number.isNaN(v) && wt > 0) { a += wt * v; w += wt; }
+  return w > 0 ? a / w : null;
 }
 // 5개 항목(미래가치/육아·학군/가격·대출/교통·통근/생활·주차) 0~10점, 종합 = Σ(점수×가중치)×10/Σ가중치 (#evaluate judge()와 같은 환산)
+// v6-5 C2: 용적률·대지지분·주차가 빈칸이면 그 세부 항목을 빼고 같은 항목 안 나머지 가중치로 환산(miss = 빠진 세부 항목). 규칙: lanes/v65/L65-data/SCORE_RULE.md
+// 통근 실측(분) = o.commuteOf(it)(update_data.mjs = 네이버 실측 commute_naver.json, 화면 = COMMUTE). 없으면 직선거리 추정 estMin
 export function sdScore(it, o) {
   const s = sdPickSize(it, o);
   if (!s) return null;
   const C = SD_CURVES;
   const age = (o.year || new Date().getFullYear()) - it.year;
-  const sFut = 0.35 * (sdLin(it.vlRat, C.vlRat) ?? 5) + 0.25 * sdLin(age, C.age) + 0.25 * (sdLin(it.landPerHh, C.land) ?? 5) + 0.15 * sdLin(it.hhld, C.hhld);
+  const sFut = sdWavg([[0.35, sdLin(it.vlRat, C.vlRat)], [0.25, sdLin(age, C.age)], [0.25, sdLin(it.landPerHh, C.land)], [0.15, sdLin(it.hhld, C.hhld)]]);
   const sKid = 0.6 * sdLin(it.school ? it.school.m : 2000, C.school) + 0.4 * sdLin(it.ps3 ?? 0, C.ps3);
   const sPrice = Math.max(0, Math.min(10, 5 + s.margin * 10));
-  const tm = sdTmapMax(it);
+  const tm = o.commuteOf ? o.commuteOf(it) ?? null : null;
   const commute = tm ?? it.estMin;
   const sTr = 0.7 * sdLin(commute, C.commute) + 0.3 * sdLin(it.station ? it.station.m : 1500, C.station);
-  const sLife = 0.6 * (sdLin(it.pkPerHh, C.parking) ?? 5) + 0.4 * sdLin(it.mart ? it.mart.m : 2000, C.mart);
+  const sLife = sdWavg([[0.6, sdLin(it.pkPerHh, C.parking)], [0.4, sdLin(it.mart ? it.mart.m : 2000, C.mart)]]);
   const s5 = [sFut, sKid, sPrice, sTr, sLife];
   const w = o.w || [30, 25, 20, 15, 10];
-  const wsum = w.reduce((a, b) => a + Math.max(0, b), 0) || 1;
-  const score = s5.reduce((a, v, i) => a + v * Math.max(0, w[i]), 0) * 10 / wsum;
-  return { size: s, s5, score, commute, verified: tm != null };
+  const score = (sdWavg(s5.map((v, i) => [Math.max(0, w[i]), v])) ?? 0) * 10;
+  const miss = [['vlRat', it.vlRat], ['landPerHh', it.landPerHh], ['pkPerHh', it.pkPerHh]].filter(([, v]) => v == null).map(([k]) => k);
+  return { size: s, s5, score, commute, verified: tm != null, miss };
 }
 // 필터. f: { minHh, schoolMax, stationMax, commuteMax, estSlack, verifiedOnly, groups:[1,2] }
 export function sdPass(it, r, f) {

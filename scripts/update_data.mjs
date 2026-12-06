@@ -4,9 +4,13 @@
 // 키 값은 어떤 로그·파일에도 남기지 않는다(safe()로 가림).
 // 가격 범위(v5): 면적대 중위가가 config priceFloorManwon~priceCeilingManwon 안이고 거래 minTradesPerSize건 이상인 면적대가 있는 단지만 담는다.
 // 담긴 단지의 면적대는 전부 남기고(화면 표시용) 각 면적대에 inRange(중위가가 범위 안인지)를 붙인다. 점수는 inRange 면적대만 씁다(seoul_score.mjs sdPickSize).
+// v6-5: ① 용적률·주차 조사값 병합(data/seoul/manual_bld.json, manual_bld.mjs): 대장 우선, 빈칸·주차 이상값만 조사값, 근거 vlRatRef·pkRef
+//       ② 가장 가까운 어린이집·유치원 ps3Near {n,m}(ps3_near.mjs, cache_geo 보강 단계) ③ 통근: 실측은 화면이 data/seoul/commute_naver.json을 직접 읽고, 후보에는 직선거리 추정(estMin)만 넣는다
 import { readFile, writeFile } from 'node:fs/promises';
 import { sdScore, sdPass, SD_DEFAULTS } from './seoul_score.mjs';
 import { runTrend } from './trend.mjs'; // v6: 시세 추세(2023-12~, 분기) → data/seoul/trend.json
+import { mergeBld } from './manual_bld.mjs'; // v6-5 R4
+import { backfillPs3Near, PS3_NEAR_DEFAULTS } from './ps3_near.mjs'; // v6-5 R6
 
 const DIR = 'data/seoul';
 const CFG = JSON.parse(await readFile(`${DIR}/config.json`, 'utf8'));
@@ -90,7 +94,7 @@ async function bldLookup(t) {
   return rb || tb ? { src: 'none', hhld: null } : null; // null = 호출 실패(다음 실행에서 다시 시도)
 }
 
-// 3) 카카오 로컬: 좌표, 가까운 역·초등학교·대형마트, 500m 안 어린이집·유치원 수
+// 3) 카카오 로컬: 좌표, 가까운 역·초등학교·대형마트, 500m 안 어린이집·유치원 수(가장 가까운 곳 ps3Near는 아래 보강 단계)
 const hav = (x1, y1, x2, y2) => { const R = 6371000, r = d => d * Math.PI / 180; const a = Math.sin(r(y2 - y1) / 2) ** 2 + Math.cos(r(y1)) * Math.cos(r(y2)) * Math.sin(r(x2 - x1) / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(a)); };
 async function kget(u) {
   const { text, status } = await getText(u, { headers: { Authorization: 'KakaoAK ' + KAKAO } });
@@ -167,7 +171,7 @@ status.complexesInBudgetRange = groups.length; // 가격 범위 안 면적대가
 // 캐시 보강
 const BLD = await readJson(`${DIR}/cache_bld.json`, {});
 const GEO = await readJson(`${DIR}/cache_geo.json`, {});
-let nb = 0, ng = 0;
+let nb = 0, ng = 0, kfail = false;
 if (!OFFLINE) {
   for (const g of groups) {
     if (BLD[g.jk] || nb >= CFG.maxNewLookups) continue;
@@ -177,8 +181,13 @@ if (!OFFLINE) {
   if (KAKAO) {
     for (const g of groups) {
       if (GEO[g.jk] || (BLD[g.jk]?.hhld || 0) < CFG.minHouseholds || ng >= CFG.maxNewLookups) continue;
-      try { const v = await geoLookup(g); ng++; if (v) GEO[g.jk] = v; } catch (e) { status.errors.push(safe(e.message)); break; }
+      try { const v = await geoLookup(g); ng++; if (v) GEO[g.jk] = v; } catch (e) { status.errors.push(safe(e.message)); kfail = true; break; }
       await sleep(60);
+    }
+    // v6-5 R6: 가장 가까운 어린이집·유치원(ps3Near) 보강. 후보가 될 단지 중 캐시에 ps3Near가 없는 곳만 1회씩(한 실행 상한 config ps3NearMaxPerRun)
+    if (!kfail) {
+      const keys = groups.filter(g => (BLD[g.jk]?.hhld || 0) >= CFG.minHouseholds && GEO[g.jk] && !GEO[g.jk].nogeo).map(g => g.jk);
+      status.ps3Near = await backfillPs3Near({ keys, GEO, kget, max: +(CFG.ps3NearMaxPerRun ?? PS3_NEAR_DEFAULTS.maxPerRun), radius: +(CFG.ps3NearRadius || PS3_NEAR_DEFAULTS.radius), sleep, errors: status.errors, safe });
     }
   } else status.errors.push('KAKAO_REST_KEY 없음: 새 단지 위치 조회를 건너뜀');
   await writeJson(`${DIR}/cache_bld.json`, BLD);
@@ -186,8 +195,10 @@ if (!OFFLINE) {
 }
 status.newLookups = { building: nb, kakao: ng };
 
-// TMAP 통근(Aside 루틴이 채움)
-const TM = await readJson(`${DIR}/commute_tmap.json`, { items: {} });
+// v6-5 R4: 용적률·주차 조사값(브라우저 조사, 근거 포함). 파일이 없으면 빈 객체 → 대장 값만(근거 필드만 추가)
+const MANF = await readJson(`${DIR}/manual_bld.json`, null);
+const MAN = MANF && MANF.items && typeof MANF.items === 'object' ? MANF.items : {};
+const mstat = { file: !!MANF, updatedAt: MANF?.updatedAt || null, vlRat: 0, pkFill: 0, pkReplace: 0, pkHidden: 0 };
 const D = CFG.destinations;
 const items = [];
 for (const g of groups) {
@@ -196,34 +207,35 @@ for (const g of groups) {
   const name = Object.entries(g.names).sort((a, b) => b[1] - a[1])[0][0];
   const dist = D.map(d => Math.round(hav(ge.x, ge.y, d.x, d.y)));
   const maxKm = Math.max(...dist) / 1000;
-  const t = TM.items?.[g.jk];
+  const mb = mergeBld(bl, MAN[g.jk], mstat);
   items.push({
     id: g.jk, nm: name, alt: Object.keys(g.names).filter(n => n !== name), gu: CFG.gu[g.sggCd], dong: g.umdNm, jibun: g.jibun, road: ge.road || g.road,
-    year: g.year, hhld: bl.hhld, vlRat: bl.vlRat && bl.vlRat > 50 ? +bl.vlRat.toFixed(1) : null,
-    landPerHh: bl.platArea && bl.hhld ? +(bl.platArea / bl.hhld).toFixed(1) : null, pkPerHh: bl.pk && bl.hhld ? +(bl.pk / bl.hhld).toFixed(2) : null,
-    x: ge.x, y: ge.y, station: ge.station, school: ge.school, ps3: ge.ps3, mart: ge.mart, dist,
+    year: g.year, hhld: bl.hhld, vlRat: mb.vlRat, vlRatRef: mb.vlRatRef,
+    landPerHh: bl.platArea && bl.hhld ? +(bl.platArea / bl.hhld).toFixed(1) : null, pkPerHh: mb.pkPerHh, pkRef: mb.pkRef,
+    x: ge.x, y: ge.y, station: ge.station, school: ge.school, ps3: ge.ps3, ps3Near: ge.ps3Near ?? null, mart: ge.mart, dist,
     estMin: Math.round(CFG.estimate.base + CFG.estimate.perKm * maxKm + (ge.station ? ge.station.m : 1500) / CFG.estimate.walkMPerMin),
-    tmap: t ? { ttuk: t.ttuk || null, bong: t.bong || null, depart: t.depart || null, at: t.at || null } : null,
     sizes: g.sizes.filter(s => s.n >= 1)
   });
 }
 status.candidates = items.length;
-status.tmapVerified = items.filter(i => i.tmap?.ttuk && i.tmap?.bong).length;
+status.manualBld = mstat;
+status.refs = { vlRat: items.filter(i => i.vlRat != null).length, vlRatManual: items.filter(i => i.vlRatRef && i.vlRatRef.src !== '건축물대장').length, pk: items.filter(i => i.pkPerHh != null).length, pkManual: items.filter(i => i.pkRef && i.pkRef.src !== '건축물대장').length, ps3Near: items.filter(i => i.ps3Near).length };
 
-// 기본 조건(보유 6억 등)으로 통과하는 단지와 TMAP 확인 대기열
-const o = { ...SD_DEFAULTS.money, year: +today.slice(0, 4) };
+// 기본 조건(보유 6억 등)으로 통과하는 단지 수(meta.json 요약용). 통근 = 네이버 실측(commute_naver.json, 화면이 직접 읽는 파일) → 없으면 직선거리 추정(estMin)
+const NV = await readJson(`${DIR}/commute_naver.json`, { items: {} });
+const nvMax = it => { const n = NV.items?.[it.id], ok = l => l && l.min != null && !l.limited && !l.excluded; return n && ok(n.ttuk) && ok(n.bong) ? Math.max(n.ttuk.min, n.bong.min) : null; };
+status.naverMeasured = items.filter(i => nvMax(i) != null).length;
+const o = { ...SD_DEFAULTS.money, year: +today.slice(0, 4), commuteOf: nvMax };
 const ranked = items.map(it => ({ it, r: sdScore(it, o) })).filter(x => x.r).sort((a, b) => b.r.score - a.r.score);
 const passing = ranked.filter(x => sdPass(x.it, x.r, SD_DEFAULTS.filter));
 status.defaultPass = { total: passing.length, g1: passing.filter(x => x.r.size.grp === 1).length, g2: passing.filter(x => x.r.size.grp === 2).length, verified: passing.filter(x => x.r.verified).length };
-const queue = passing.filter(x => !x.r.verified).slice(0, CFG.queueSize).map((x, i) => ({ rank: i + 1, id: x.it.id, nm: x.it.nm, gu: x.it.gu, dong: x.it.dong, x: x.it.x, y: x.it.y, score: +x.r.score.toFixed(1), estMin: x.it.estMin }));
 
-// v6 시세 추세: 실패해도 기존 결과(후보·대기열·meta)는 그대로 저장한다.
+// v6 시세 추세: 실패해도 기존 결과(후보·meta)는 그대로 저장한다.
 try {
   status.trend = await runTrend({ cfg: CFG, ids: items.map(i => i.id), windowTrades: WIN, io: { fetchTrades: (g, m) => fetchTrades(g, m), log, dir: DIR, now: NOW, offline: !!OFFLINE } });
   if (status.trend.errors) status.trend.errors = status.trend.errors.map(safe);
 } catch (e) { status.trend = { error: safe(e.message).slice(0, 300) }; log('추세 계산 실패(기존 데이터는 저장):', status.trend.error); }
 
 await writeJson(`${DIR}/candidates.json`, { generatedAt: status.generatedAt, window: status.window, priceFloor: PRICE_FLOOR, priceCeiling: CFG.priceCeilingManwon, destinations: D.map(d => d.n), items });
-await writeJson(`${DIR}/commute_queue.json`, { generatedAt: status.generatedAt, note: '기본 조건 통과 단지 중 TMAP 미확인, 점수 높은 순. Aside 루틴이 앞에서부터 하루 5개씩 확인한다.', destinations: D, queue }, true);
 await writeJson(`${DIR}/meta.json`, status, true);
-log(`가격 범위 ${PRICE_FLOOR / 10000}~${CFG.priceCeilingManwon / 10000}억 단지 ${groups.length}개 · 후보 ${items.length}개 · 기본 조건 통과 ${status.defaultPass.total}개(①${status.defaultPass.g1} ②${status.defaultPass.g2}) · TMAP 확인 ${status.tmapVerified}개 · 새 조회 건축물대장 ${nb} 카카오 ${ng}`);
+log(`가격 범위 ${PRICE_FLOOR / 10000}~${CFG.priceCeilingManwon / 10000}억 단지 ${groups.length}개 · 후보 ${items.length}개 · 기본 조건 통과 ${status.defaultPass.total}개(①${status.defaultPass.g1} ②${status.defaultPass.g2}) · 네이버 실측 ${status.naverMeasured}개 · 조사값 용적률 ${mstat.vlRat} 주차 ${mstat.pkFill + mstat.pkReplace}(이상값 교체 ${mstat.pkReplace}, 숨김 ${mstat.pkHidden}) · 어린이집 최단 ${status.refs.ps3Near}개(이번 보강 ${status.ps3Near?.filled ?? 0}) · 새 조회 건축물대장 ${nb} 카카오 ${ng}`);
