@@ -1022,6 +1022,24 @@ $('rcForm').addEventListener('submit',e=>{e.preventDefault();const area=+$('rcMA
 C.onChange(render);C.ready.then(render);window.CMP_REC=render;render()})();
 </script>
 <script>
+/* 어린이집 공시 window.CHILDCARE: data/seoul/childcare.json (서울시 어린이집 정보, 서울 열린데이터광장 · 별도 워크플로가 매일 생성).
+   한 번만 읽음(cache:no-cache). 파일이 없거나(첫 실행 전 404) 읽기 실패면 빈 자료 → 기존 화면은 그대로, 새 칸만 '준비 중'.
+   get(후보 id) → {n500,pub500,pub1k,near,pubNear,pubList} | null · ready: Promise(항상 resolve) · ok: 자료 있음 · done: 읽기 끝남 · meta: dataDate 등 */
+(()=>{if(window.CHILDCARE)return;let items={},meta=null,ok=false,done=false;
+const num=v=>v==null||v===''||!isFinite(+v)?null:+v;
+const CC={get ok(){return ok},get done(){return done},get meta(){return meta},
+ get:id=>ok&&id!=null&&Object.prototype.hasOwnProperty.call(items,String(id))?(items[String(id)]||null):null,
+ num,dist:m=>num(m)==null?'':Math.round(+m).toLocaleString()+'m',
+ capCur:o=>{if(!o||(num(o.cap)==null&&num(o.cur)==null))return '';const f=v=>num(v)==null?'—':String(num(v));return '정원 '+f(o.cap)+'/현원 '+f(o.cur)},
+ note:()=>'출처: 서울시 어린이집 정보(서울 열린데이터광장)'+(meta&&meta.dataDate?' · 기준일 '+meta.dataDate:'')+' · 정원·현원은 공시 기준이며 실제 입소 대기와 다를 수 있음'};
+const SD=window.SEOUL_DATA;
+CC.ready=Promise.resolve().then(()=>SD&&SD.childcare?SD.childcare:fetch('data/seoul/childcare.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('childcare.json '+r.status);return r.json()}))
+ .then(d=>{if(d&&d.items&&typeof d.items==='object'&&!Array.isArray(d.items)){items=d.items;meta={version:d.version,generatedAt:d.generatedAt||null,generatedAtKST:d.generatedAtKST||null,dataDate:d.dataDate||null,source:d.source||'',radius:d.radius||null,stats:d.stats||null};ok=true}})
+ .catch(e=>{console.info('CHILDCARE: 어린이집 공시 데이터 준비 중(없음)',e&&e.message||e)})
+ .then(()=>{done=true;return CC});
+window.CHILDCARE=CC})();
+</script>
+<script>
 /* v4: 서울 후보 단지 (#seoul). 데이터 data/seoul/*.json 은 GitHub Actions가 매일 채운다. 통근은 네이버 평일 07:30 출발 기준(COMMUTE) → 직선거리 추정.
    점수·필터 코드는 scripts/seoul_score.mjs와 같다(이 파일에는 export만 뺀 사본). */
 (()=>{const $=id=>document.getElementById(id);if(!$('seoul'))return;
@@ -1142,7 +1160,7 @@ function cmpBtn(it){const on=!!(window.CMP&&window.CMP.has(it.id));return '<butt
 function row(x,i){const it=x.it,r=x.r,s=r.size,rc=s.recent||{};
 const map='https://map.kakao.com/link/map/'+encodeURIComponent(it.nm)+','+it.y+','+it.x;
 const t2=[it.gu+' '+it.dong,it.year+'년',it.hhld.toLocaleString()+'세대',SD_SIZE_LABEL[s.b]+(rc.ar?' (전용 '+rc.ar+'㎡)':''),'6개월 '+s.n+'건',rc.d?'최근 '+rc.d.slice(2).replace(/-/g,'.')+' '+rc.f+'층 '+fmt(rc.a/1e4):''].filter(Boolean).join(' · ');
-const t3=[it.school?'초등 '+esc(it.school.n.replace(/^서울/,''))+' '+it.school.m+'m':'초등 정보 없음',it.station?esc(it.station.n)+' '+it.station.m+'m':'',it.ps3!=null?'어린이집·유치원 '+it.ps3+'곳(500m'+(it.ps3Near&&it.ps3Near.m!=null?', 가장 가까운 곳 '+it.ps3Near.m+'m':'')+')':'',window.BLDREF?'용적률 '+BLDREF.html(it,'vlRat'):it.vlRat!=null?'용적률 '+Math.round(it.vlRat)+'%':'',window.BLDREF?'주차 '+BLDREF.html(it,'pk',{fmt:v=>v+'대/세대'}):it.pkPerHh!=null?'주차 '+it.pkPerHh+'대/세대':''].filter(Boolean).join(' · ')+' · <a href="'+map+'" target="_blank" rel="noopener">지도</a>';
+const t3=[it.school?'초등 '+esc(it.school.n.replace(/^서울/,''))+' '+it.school.m+'m':'초등 정보 없음',it.station?esc(it.station.n)+' '+it.station.m+'m':'',it.ps3!=null?'어린이집·유치원 '+it.ps3+'곳(500m'+(it.ps3Near&&it.ps3Near.m!=null?', 가장 가까운 곳 '+it.ps3Near.m+'m':'')+')':'',(()=>{const c=ccOf(it);if(!c||c.pub500==null)return '';const m=ccPubM(it);return '국공립 '+c.pub500+'곳(500m'+(m!=null?', 가장 가까운 곳 '+Math.round(m)+'m':'')+')'})(),window.BLDREF?'용적률 '+BLDREF.html(it,'vlRat'):it.vlRat!=null?'용적률 '+Math.round(it.vlRat)+'%':'',window.BLDREF?'주차 '+BLDREF.html(it,'pk',{fmt:v=>v+'대/세대'}):it.pkPerHh!=null?'주차 '+it.pkPerHh+'대/세대':''].filter(Boolean).join(' · ')+' · <a href="'+map+'" target="_blank" rel="noopener">지도</a>';
 return '<div class="rc-item sd-item" data-g="'+s.grp+'"><div class="rc-main"><div class="t1"><span class="sd-rank">'+(i+1)+'</span><b>'+esc(it.nm)+'</b><span class="tag '+GL[s.grp][1]+'">'+GL[s.grp][0]+'</span>'+flags(it,r)+cmpBtn(it)+'</div><div class="t2">'+esc(t2)+'</div><div class="t3">'+t3+'</div></div>'+
 '<div data-l="'+(window.TS?TS.bl():'6개월 중위가')+'">'+fmt(s.P)+(window.TS?TS.nb(s.n):'')+'</div><div data-l="필요 자기자금">'+fmt(s.need)+'</div><div data-l="잔여/부족">'+signed(s.margin)+'</div>'+cm(it,r)+'<div data-l="점수" class="v-score" title="미래가치 '+(r.s5[0]==null?'미확인':r.s5[0].toFixed(1))+' · 육아·학군 '+r.s5[1].toFixed(1)+' · 가격·대출 '+r.s5[2].toFixed(1)+' · 교통·통근 '+r.s5[3].toFixed(1)+' · 생활·주차 '+r.s5[4].toFixed(1)+(window.BLDREF&&BLDREF.missTxt(r,'all')?' · '+BLDREF.missTxt(r,'all'):'')+'">'+r.score.toFixed(1)+'</div></div>'}
 const TH='<div class="rc-item rc-th" aria-hidden="true"><div class="rc-main">단지 · 후보 평형</div><div>6개월 중위가</div><div>필요 자기자금</div><div>잔여/부족</div><div>통근(먼 곳)</div><div>점수</div></div>';
@@ -1158,6 +1176,9 @@ const ltRecent=s=>s.recent&&Number.isFinite(+s.recent.a)&&+s.recent.a>0?+s.recen
 const ltRef=(it,k)=>window.BLDREF?BLDREF.ref(it,k):(k==='vlRat'?(it.vlRat!=null?{v:it.vlRat}:null):(it.pkPerHh!=null?{v:it.pkPerHh}:null));
 const ltN=v=>v==null||v===''||(typeof v==='number'&&!isFinite(v));
 /* 열: k 키 · h 머리글 · sub 작은 글자 · w 폭 · n 숫자(오른쪽 정렬) · d 처음 누를 때 방향(1 오름, -1 내림) · v 정렬값 · s 글자 정렬 · v2 같을 때 다음 값(오름) */
+/* 국공립 어린이집(window.CHILDCARE). 정렬값 = 가장 가까운 국공립 거리(오름, 빈 값 맨 아래) */
+const ccOf=it=>window.CHILDCARE?CHILDCARE.get(it.id):null;
+const ccPubM=it=>{const c=ccOf(it),p=c&&c.pubNear;return p&&window.CHILDCARE.num(p.m)!=null?+p.m:null};
 const LT_COLS=[
  {k:'rank',h:'순위',w:46,n:1,d:1,v:x=>x.rk,t:'지금 조건을 통과한 단지 중 점수 순위'},
  {k:'nm',h:'단지',sub:'배지 · ⚠ · 비교',w:240,d:1,s:1,v:x=>x.it.nm},
@@ -1172,6 +1193,7 @@ const LT_COLS=[
  {k:'st',h:'역',sub:'거리 · 이름',w:118,n:1,d:1,v:x=>x.it.station?x.it.station.m:null},
  {k:'sc',h:'초등학교',sub:'거리 · 이름',w:122,n:1,d:1,v:x=>x.it.school?x.it.school.m:null},
  {k:'ps3',h:'어린이집·유치원',sub:'500m 안 · 가장 가까운 곳',w:150,n:1,d:-1,v:x=>x.it.ps3,v2:x=>x.it.ps3Near?x.it.ps3Near.m:null},
+ {k:'pub',h:'국공립 어린이집',sub:'500m · 가장 가까운 곳',w:220,d:1,v:x=>ccPubM(x.it),v2:x=>{const c=ccOf(x.it);return c&&c.pub500!=null?-c.pub500:null},t:'서울시 어린이집 정보(서울 열린데이터광장) 공시 · 가장 가까운 국공립 어린이집 거리'},
  {k:'vl',h:'용적률',sub:'근거',w:136,n:1,d:1,v:x=>{const r=ltRef(x.it,'vlRat');return r?r.v:null}},
  {k:'pk',h:'주차',sub:'대/세대 · 근거',w:128,n:1,d:-1,v:x=>{const r=ltRef(x.it,'pk');return r?r.v:null}},
  {k:'score',h:'점수',w:88,n:1,d:-1,v:x=>x.r.score}];
@@ -1193,6 +1215,12 @@ function ltHead(){const e=ltEff();
 const ltF2=v=>v==null||!isFinite(v)?'—':v.toFixed(1);
 function ltScoreTip(r){const n=['미래가치','육아·학군','가격·대출','교통·통근','생활·주차'];const m=window.BLDREF?BLDREF.missTxt(r,'all'):'';
  return n.map((x,i)=>x+' '+(r.s5[i]==null?'미확인':ltF2(r.s5[i]))).join(' · ')+(m?' · '+m:'')}
+function ltPub(it){const CC=window.CHILDCARE,c=ccOf(it);
+ if(!c||c.pub500==null){const wait=CC&&CC.done&&!CC.ok;return '<td class="lt-pub" title="'+(wait?'어린이집 공시 데이터 준비 중':CC&&CC.ok?'이 단지는 어린이집 공시 자료 없음':'')+'">—'+(wait?'<small>어린이집 공시 데이터 준비 중</small>':'')+'</td>'}
+ const p=c.pubNear,R=CC.meta&&CC.meta.radius,mx=R&&R.max?R.max:2000,cc=p?CC.capCur(p):'';
+ const l2=p?'가장 가까운 '+esc(p.nm||'')+' '+CC.dist(p.m)+(p.ext?' <span class="tag b-green ccp-ext">연장</span>':'')+(cc?' · '+cc:''):(mx/1000)+'km 안 국공립 없음';
+ const tip='국공립 어린이집 500m '+c.pub500+'곳'+(c.pub1k!=null?' · 1km '+c.pub1k+'곳':'')+(p?' · 가장 가까운 '+(p.nm||'')+' '+CC.dist(p.m)+(cc?' · '+cc:'')+(p.ext?' · 연장보육':'')+(p.spec?' · '+p.spec:''):'')+(CC.meta&&CC.meta.dataDate?' · 기준일 '+CC.meta.dataDate:'');
+ return '<td class="lt-pub" title="'+esc(tip)+'">500m '+c.pub500+'곳<small>'+l2+'</small></td>'}
 function ltRow(x){const it=x.it,r=x.r,s=r.size,rc=s.recent||{},sm=v=>'<small>'+v+'</small>';
  const map='https://map.kakao.com/link/map/'+encodeURIComponent(it.nm)+','+it.y+','+it.x;
  let wb='';if(window.TSR&&TSR.badge){const i2=it.inDb===undefined?Object.assign({},it,{inDb:true}):it;wb=TSR.badge(i2,{rk:TSR.list(i2,s)})}
@@ -1215,6 +1243,7 @@ function ltRow(x){const it=x.it,r=x.r,s=r.size,rc=s.recent||{},sm=v=>'<small>'+v
   td('n',st?st.m.toLocaleString()+'m'+sm(esc(st.n)):'—',st?st.n:'')+
   td('n',sc?sc.m.toLocaleString()+'m'+sm(esc(sc.n.replace(/^서울/,''))):'—',sc?sc.n:'')+
   td('n',it.ps3!=null?it.ps3+'곳'+sm(nr&&nr.m!=null?'가장 가까운 곳 '+nr.m.toLocaleString()+'m':'—'):'—',nr&&nr.n?'가장 가까운 어린이집·유치원: '+nr.n+' '+nr.m+'m':'')+
+   ltPub(it)+
   td('n lt-ref',window.BLDREF?BLDREF.html(it,'vlRat'):it.vlRat!=null?Math.round(it.vlRat)+'%':'—')+
   td('n lt-ref',window.BLDREF?BLDREF.html(it,'pk',{fmt:v=>v+'대'}):it.pkPerHh!=null?it.pkPerHh+'대':'—')+
   td('n v-score','<b>'+r.score.toFixed(1)+'</b>'+(fna?'<small class="cl-na">미래가치 미확인</small>':''),ltScoreTip(r))+'</tr>'}
@@ -1279,6 +1308,7 @@ A.addEventListener('input',()=>{B.value=A.value;B.dispatchEvent(new Event('input
 let q=0;const later=()=>{if(q)return;q=setTimeout(()=>{q=0;render()},30)};
 document.addEventListener('input',e=>{const t=e.target;if(t&&(t.matches('[data-weight],[data-rcw]')||['cash','ltv','reserve','rcCash','rcLtv','rcReserve','rcTol'].includes(t.id)))later()});
 const rs=$('rcSummary');if(rs&&window.MutationObserver)new MutationObserver(later).observe(rs,{childList:true});
+if(window.CHILDCARE&&CHILDCARE.ready)CHILDCARE.ready.then(()=>{if(S.data)render()});/* 어린이집 공시 읽힌 뒤 표·카드 다시 그림(점수·필터·정렬 기준은 그대로) */
 if(window.SEOUL_DATA){S.data=window.SEOUL_DATA.candidates;S.meta=window.SEOUL_DATA.meta;render();return}
 const get=f=>fetch('data/seoul/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 Promise.all([get('candidates.json'),get('meta.json').catch(()=>null)]).then(([c,m])=>{S.data=c;S.meta=m;render()}).catch(()=>{$('sdList').innerHTML='<div class="rc-empty">후보 데이터를 불러오지 못했습니다. <a href="https://weilkod.github.io/apartment-comparison-report/#seoul">GitHub Pages 주소</a>에서 열어 주세요. 파일을 직접 열면 브라우저가 데이터 파일 읽기를 막습니다.</div>'})})();
@@ -1535,12 +1565,23 @@ function life(its){const box=$('cmpLife');if(!box)return;
  box.innerHTML='<h3 style="margin-top:12px">선택 단지 생활권 <span class="tag b-blue">자동</span></h3>'+tbl('t-glf',['단지','가까운 초등학교','500m 안 어린이집·유치원','가까운 대형마트·슈퍼','세대당 주차','세대수'],r)
   +'<p class="small">거리는 단지 대표 좌표 기준 직선 거리(카카오 장소 검색). 가까운 초등학교가 배정 학교라는 보장은 없습니다. 주차는 건축물대장 주차대수 ÷ 세대수(대장에 없으면 K-apt 등 조사값, 옆에 출처·확인일).</p>'+V.noDb(its)}
 /* 어린이집·유치원·초등학교 */
+/* 국공립 어린이집 블록(window.CHILDCARE). 자료 없으면 '준비 중' 한 줄 */
+function ccPub(its){const CC=window.CHILDCARE;if(!CC)return '';const h='<h3 style="margin-top:18px">선택 단지 국공립 어린이집 <span class="tag b-blue">자동</span></h3>';
+ if(!CC.done)return h+'<p class="small">어린이집 공시 데이터를 불러오는 중입니다.</p>';
+ if(!CC.ok)return h+'<p class="small">어린이집 공시 데이터 준비 중</p>';
+ const db=its.filter(it=>it.inDb);if(!db.length)return '';const R=CC.meta&&CC.meta.radius,mx=R&&R.max?R.max:2000,n=v=>v==null?'—':v+'곳';
+ const cards=db.map(it=>{const c=CC.get(it.id);if(!c)return '<div class="ccp-c"><div class="ccp-h">'+V.nameCell(it)+'</div><p class="small">이 단지는 공시 자료 없음</p></div>';
+  const L=(Array.isArray(c.pubList)&&c.pubList.length?c.pubList:c.pubNear?[c.pubNear]:[]).slice(0,3);
+  return '<div class="ccp-c"><div class="ccp-h">'+V.nameCell(it)+'</div><div class="ccp-n">국공립 어린이집 500m <b>'+n(c.pub500)+'</b> · 1km <b>'+n(c.pub1k)+'</b></div>'+
+   (L.length?'<ul class="ccp-l">'+L.map(p=>{const cc=CC.capCur(p);return '<li><span class="ccp-nm">'+esc(p.nm||'')+'</span> <small>'+[CC.dist(p.m),cc].filter(Boolean).join(' · ')+'</small>'+(p.ext?' <span class="tag b-green">연장·야간</span>':'')+(p.spec?' <small class="ccp-sp">'+esc(String(p.spec).replace(/,\s*/g,', '))+'</small>':'')+'</li>'}).join('')+'</ul>':'<p class="small">'+(mx/1000)+'km 안 국공립 어린이집 없음</p>')+'</div>'});
+ return h+'<div class="ccp-g">'+cards.join('')+'</div><p class="small">'+esc(CC.note())+'</p>'}
 function child(its){const box=$('cmpChild');if(!box)return;
  const lv=m=>m==null?'—':m<=500?'<span class="tag b-green">가까움</span>':m<=1000?'<span class="tag">보통</span>':'<span class="tag warn">멂</span>';
  const r=its.map(it=>{const m=it.school&&it.school.m;return '<tr><td>'+V.nameCell(it)+'</td><td>'+(it.school?esc(it.school.n):'—')+'</td><td class="num">'+(m!=null?m+'m':'—')+'</td><td class="num">'+V.walk(m)+'</td><td>'+lv(m)+'</td><td class="num">'+(it.ps3!=null?it.ps3+'곳':'—')+'</td></tr>'});
  box.innerHTML='<h3 style="margin-top:12px">선택 단지 통학·보육 <span class="tag b-blue">자동</span></h3>'+tbl('t-gch',['단지','가까운 초등학교','직선 거리','도보 추정','통학','500m 안 어린이집·유치원'],r)
-  +'<p class="small">초등학교 500m 이하 가까움 · 1km 이하 보통 · 그 이상 멂(직선 거리 기준). 어린이집·유치원 수는 카카오 장소 검색 집계라 정원·현원·대기는 <a href="https://info.childcare.go.kr/">어린이집 정보공개포털</a>, <a href="https://e-childschoolinfo.moe.go.kr/main.do">유치원알리미</a>에서 확인.</p>'+V.noDb(its)}
-V.onAll(its=>{price(its);station(its);life(its);child(its)})})();
+  +'<p class="small">초등학교 500m 이하 가까움 · 1km 이하 보통 · 그 이상 멂(직선 거리 기준). 어린이집·유치원 수는 카카오 장소 검색 집계라 정원·현원·대기는 <a href="https://info.childcare.go.kr/">어린이집 정보공개포털</a>, <a href="https://e-childschoolinfo.moe.go.kr/main.do">유치원알리미</a>에서 확인.</p>'+ccPub(its)+V.noDb(its)}
+V.onAll(its=>{price(its);station(its);life(its);child(its)});
+if(window.CHILDCARE&&CHILDCARE.ready)CHILDCARE.ready.then(()=>{if(C.loaded)try{child(C.items())}catch(e){console.error(e)}})})();
 </script><script>
 /* v5-C: #projects #rebuild #history #future #money #inspection #decision 선택 단지 자동 내용 */
 (()=>{const C=window.CMP,V=window.CMPV;if(!C||!V)return;const $=id=>document.getElementById(id),esc=V.esc,fmt=V.fmt;
@@ -1882,6 +1923,7 @@ const GROUPS=[
   {l:'역 · 도보',dir:-1,f:x=>{const s=x.it.station;return s&&s.m!=null?{v:s.m,h:esc(s.n)+'<small class="mx-sub">'+s.m+'m · 도보 약 '+Math.max(1,Math.round(s.m/80))+'분</small>'}:{h:'—'}}},
   {l:'초등학교',dir:-1,f:x=>{const s=x.it.school;return s&&s.m!=null?{v:s.m,h:s.m+'m<small class="mx-sub">'+esc(String(s.n).replace(/^서울/,''))+'</small>'}:{h:'—'}}},
   {l:'어린이집·유치원(500m)',dir:1,f:x=>x.it.ps3!=null?{v:x.it.ps3,h:x.it.ps3+'곳'}:{h:'—'}},
+   {l:'국공립 어린이집(500m)',dir:1,f:x=>{const CC=window.CHILDCARE,c=CC&&CC.get(x.it.id);if(!c||c.pub500==null)return {h:CC&&CC.done&&!CC.ok?'<span class="mx-na">공시 데이터 준비 중</span>':'—'};const p=c.pubNear;return {v:+c.pub500,h:c.pub500+'곳'+(p&&CC.num(p.m)!=null?'<small class="mx-sub">가장 가까운 곳 '+CC.dist(p.m)+'</small>':'')}}},
   {l:'세대당 주차',dir:1,f:x=>{const h=window.BLDREF?BLDREF.html(x.it,'pk'):null;return x.it.pkPerHh!=null?{v:x.it.pkPerHh,h:h||x.it.pkPerHh+'대'}:{h:h||'<span class="mx-na">미확인</span>'}}},
   {l:'세대수',dir:1,f:x=>x.it.hhld?{v:x.it.hhld,h:x.it.hhld.toLocaleString()+'세대'}:{h:'—'}}]},
  {g:'future',l:'미래',rows:[
@@ -1911,7 +1953,8 @@ box.addEventListener('click',e=>{const t=e.target.closest('[data-mx-tog],[data-m
  const g=t.dataset.mxTog||t.dataset.mxOpen;if(t.dataset.mxTog&&open.has(g))open.delete(g);else open.add(g);render();
  if(t.dataset.mxOpen){const r=box.querySelector('[data-g="'+g+'"]');if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest'})}});
 MX.renderMatrix=render;MX.ctx=ctx;
-MX.onRender(render);render()})();
+MX.onRender(render);render();
+if(window.CHILDCARE&&CHILDCARE.ready)CHILDCARE.ready.then(()=>{try{render()}catch(e){console.error(e)}})})();
 </script><script>
 /* v6 L-matrix T2-3: 핵심 결론 카드 3장(#summary). 종합 1위 / 바로 살 수 있는 최저가 / 통근 최단 + ⚠ 요약
    기존 #summary 자동 블록(#cmpSummary)을 대체. '기존 4개 단지 메모'(#cmpMemo) 접힘 블록은 그대로 두고 표시 조건만 이어받음
@@ -3048,6 +3091,16 @@ window.NVMAP={start,fit,get mode(){return st.mode},get why(){return st.why},get 
 #sdList .lt td.v-score .cl-na{display:block;font-size:10.5px}
 #sdList .lt-sr th{height:0;padding:0;border:0;font-size:0;line-height:0;overflow:hidden}
 @media(max-width:760px){#sdList .lt-wrap{display:none}}
+#sdList .lt .ccp-ext{min-height:16px;padding:0 4px;font-size:10px;line-height:16px;vertical-align:1px}
+#cmpChild .ccp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;margin:8px 0}
+#cmpChild .ccp-c{min-width:0;padding:10px 12px;border:1px solid var(--g200);border-radius:10px;background:#fff}
+#cmpChild .ccp-h{font-weight:700;color:var(--g900);overflow-wrap:anywhere}
+#cmpChild .ccp-n{margin-top:4px;font-size:13px;color:var(--g700)}
+#cmpChild .ccp-l{margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+#cmpChild .ccp-l li{padding:4px 0;border-top:1px solid var(--g100);overflow-wrap:anywhere;color:var(--g800)}
+#cmpChild .ccp-l small{color:var(--g600)}
+#cmpChild .ccp-l .tag{min-height:18px;padding:0 6px;font-size:11px}
+#cmpChild .ccp-c .small{margin:4px 0 0}
 /* v6-6 rc-lt: #recommend ①②③ 그룹 표(PC 761px 이상). 모바일은 기존 카드(.rc-item). 페이지 폭은 그대로, 표 상자 안에서만 가로 스크롤 */
 #rcGroups .rc-lt-tw{position:relative;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--g200);scrollbar-width:thin;scrollbar-color:var(--g300,#d1d6db) transparent}
 #rcGroups .rc-lt-tw::-webkit-scrollbar{height:8px}
