@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 20 * * *'   # 매일 05:00 KST
   workflow_dispatch:
+    inputs:
+      trend_max_calls:
+        description: '추세 과거 달 신규 호출 상한(비우면 config.json trendMaxNewCalls, 0이면 과거 달 받지 않음)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -15,7 +20,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60   # v6: 첫 실행에 추세 과거 달(약 750회) 받기. 이후 매일은 추가 호출 0
     steps:
       - uses: actions/checkout@v4
 
@@ -23,17 +28,18 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 실거래·건축물대장·카카오 조회 후 후보 계산
+      - name: 실거래·건축물대장·카카오 조회 후 후보 계산 + 시세 추세
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY_DECODING }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          TREND_MAX_NEW_CALLS: ${{ github.event.inputs.trend_max_calls }}
         run: node scripts/update_data.mjs
 
       - name: 바뀐 데이터 커밋
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/seoul
+          git add data/seoul   # trend.json, cache_trades/ 포함(하위 폴더까지)
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0
