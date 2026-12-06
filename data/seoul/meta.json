@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-06T08:11:57.222Z",
- "generatedAtKST": "2026-12-06 17:11",
+ "generatedAt": "2026-12-06T10:31:35.779Z",
+ "generatedAtKST": "2026-12-06 19:31",
  "window": {
   "from": "2026-06-06",
   "to": "2026-12-06",
@@ -20,8 +20,8 @@
  "priceCeiling": 120000,
  "complexesInBudgetRange": 513,
  "ps3Near": {
-  "tried": 319,
-  "filled": 319,
+  "tried": 0,
+  "filled": 0,
   "none": 0,
   "failed": 0,
   "left": 0
@@ -59,6 +59,11 @@
   "cacheHit": 850,
   "missing": 0,
   "items": 319,
+  "errors": []
+ },
+ "market": {
+  "published": true,
+  "missing": [],
   "errors": []
  }
 }
