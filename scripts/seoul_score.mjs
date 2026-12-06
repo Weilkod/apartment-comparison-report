@@ -75,6 +75,7 @@ export function sdPass(it, r, f) {
   if ((it.hhld || 0) < f.minHh) return false;
   if (f.schoolMax && (!it.school || it.school.m > f.schoolMax)) return false;
   if (f.stationMax && (!it.station || it.station.m > f.stationMax)) return false;
+  if (f.vlMax && !(it.vlRat >= 50 && it.vlRat <= 2000 && it.vlRat <= f.vlMax)) return false; // 미확인·이상값은 상한 적용 시 제외
   if (r.verified) { if (r.commute > f.commuteMax) return false; }
   else { if (f.verifiedOnly) return false; if (it.estMin > f.commuteMax + (f.estSlack ?? 15)) return false; }
   return f.groups.includes(r.size.grp);

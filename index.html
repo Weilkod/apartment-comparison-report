@@ -457,9 +457,9 @@ const PRESET_NAME={default:'기본(맞벌이 육아)',commute:'실거주 통근 
 const STRESS={var:3.0,mix5:2.4,cycle5:1.2,fixed:0};
 const RATE_NAME={var:'변동형',mix5:'5년 혼합형',cycle5:'5년 주기형',fixed:'전 기간 고정'};
 const DEF={cash:6,reserve:0.3,ltv:40,rate:4.3,rateType:'cycle5',tol:0.5,firstHome:false,income:null,basis:'med',
- gu:[],minArea:59,minHh:300,schoolMax:800,stationMax:1000,commuteMax:70,low:true,w:[30,25,20,15,10],preset:'default'};
+ gu:[],minArea:59,minHh:300,schoolMax:800,stationMax:1000,commuteMax:70,vlMax:0,low:true,w:[30,25,20,15,10],preset:'default'};
 const KEYS=Object.keys(DEF);
-const OPT={minArea:[59,70,84],minHh:[300,500,1000],schoolMax:[500,800,1000,0],stationMax:[500,1000,1500,0],commuteMax:[60,70,80]};
+const OPT={minArea:[59,70,84],minHh:[300,500,1000],schoolMax:[500,800,1000,0],stationMax:[500,1000,1500,0],commuteMax:[60,70,80],vlMax:[200,250,300,0]};
 const numIn=(v,d,lo,hi)=>{v=typeof v==='string'&&v.trim()===''?NaN:Number(v);if(!isFinite(v))return d;if(lo!=null&&v<lo)v=lo;if(hi!=null&&v>hi)v=hi;return v};
 function clean(o,base){const p={...base};if(!o||typeof o!=='object')return p;
  if('cash' in o)p.cash=numIn(o.cash,base.cash,0,200);if('reserve' in o)p.reserve=numIn(o.reserve,base.reserve,0,200);
@@ -526,7 +526,7 @@ window.PREFS={get:copy,set,reset(){const changed=KEYS.filter(k=>!same(st[k],DEF[
 <div class="rc-row" role="group" aria-label="초등학교 거리"><span class="rc-label">초등학교</span><button type="button" class="filter" data-pf-opt="schoolMax" data-v="500">500m 이내</button><button type="button" class="filter" data-pf-opt="schoolMax" data-v="800">800m 이내</button><button type="button" class="filter" data-pf-opt="schoolMax" data-v="1000">1km 이내</button><button type="button" class="filter" data-pf-opt="schoolMax" data-v="0">제한 없음</button></div>
 <div class="rc-row" role="group" aria-label="지하철역 거리"><span class="rc-label">지하철역</span><button type="button" class="filter" data-pf-opt="stationMax" data-v="500">500m 이내</button><button type="button" class="filter" data-pf-opt="stationMax" data-v="1000">1km 이내</button><button type="button" class="filter" data-pf-opt="stationMax" data-v="1500">1.5km 이내</button><button type="button" class="filter" data-pf-opt="stationMax" data-v="0">제한 없음</button></div>
 <div class="rc-row" role="group" aria-label="통근 상한"><span class="rc-label">통근</span><button type="button" class="filter" data-pf-opt="commuteMax" data-v="60">60분 이내</button><button type="button" class="filter" data-pf-opt="commuteMax" data-v="70">70분 이내</button><button type="button" class="filter" data-pf-opt="commuteMax" data-v="80">80분 이내</button></div>
-<div class="rc-row" role="group" aria-label="저층 거래"><span class="rc-label">저층</span><button type="button" class="filter" data-pf-opt="low" data-v="1">1~3층 포함</button><button type="button" class="filter" data-pf-opt="low" data-v="0">1~3층 제외</button></div>
+<div class="rc-row" role="group" aria-label="용적률 상한"><span class="rc-label">용적률</span><button type="button" class="filter" data-pf-opt="vlMax" data-v="200">200% 이하</button><button type="button" class="filter" data-pf-opt="vlMax" data-v="250">250% 이하</button><button type="button" class="filter" data-pf-opt="vlMax" data-v="300">300% 이하</button><button type="button" class="filter" data-pf-opt="vlMax" data-v="0">제한 없음</button></div> <div class="rc-row" role="group" aria-label="저층 거래"><span class="rc-label">저층</span><button type="button" class="filter" data-pf-opt="low" data-v="1">1~3층 포함</button><button type="button" class="filter" data-pf-opt="low" data-v="0">1~3층 제외</button></div>
 <div class="rc-row" role="group" aria-label="가격 기준"><span class="rc-label">가격 기준</span><button type="button" class="filter" data-pf-opt="basis" data-v="med">6개월 중위가</button><button type="button" class="filter" data-pf-opt="basis" data-v="recent">최근 실거래</button></div>
 <p class="small">통근 = 뚝섬역·봉은사역 중 먼 곳(네이버 평일 07:30 출발 기준 → 없으면 직선거리 추정, 추정은 회색). 1~3층·가격 기준은 비교표·평형별 집중 비교·서울 후보 단지·자금계획·갈아타기·점수에 모두 같이 적용됩니다.</p></div>
 <div class="pf-card" id="pfWeight"><h3><span class="pf-no">3</span>중요도</h3>
@@ -540,7 +540,7 @@ window.PREFS={get:copy,set,reset(){const changed=KEYS.filter(k=>!same(st[k],DEF[
 <div class="rc-row" role="group" aria-label="면적"><span class="rc-label">면적</span><button type="button" class="filter on" data-sd="minArea" data-v="59" aria-pressed="true">59㎡급 이상</button><button type="button" class="filter" data-sd="minArea" data-v="70" aria-pressed="false">70㎡급 이상</button><button type="button" class="filter" data-sd="minArea" data-v="84" aria-pressed="false">84㎡급 이상</button></div>
 <div class="rc-row" role="group" aria-label="세대수"><span class="rc-label">세대수</span><button type="button" class="filter on" data-sd="minHh" data-v="300" aria-pressed="true">300세대 이상</button><button type="button" class="filter" data-sd="minHh" data-v="500" aria-pressed="false">500세대 이상</button><button type="button" class="filter" data-sd="minHh" data-v="1000" aria-pressed="false">1,000세대 이상</button></div>
 <div class="rc-row" role="group" aria-label="초등학교 거리"><span class="rc-label">초등학교</span><button type="button" class="filter" data-sd="schoolMax" data-v="500" aria-pressed="false">500m 이내</button><button type="button" class="filter on" data-sd="schoolMax" data-v="800" aria-pressed="true">800m 이내</button><button type="button" class="filter" data-sd="schoolMax" data-v="1000" aria-pressed="false">1km 이내</button><button type="button" class="filter" data-sd="schoolMax" data-v="0" aria-pressed="false">제한 없음</button></div>
-<div class="rc-row" role="group" aria-label="지하철역 거리"><span class="rc-label">지하철역</span><button type="button" class="filter" data-sd="stationMax" data-v="500" aria-pressed="false">500m 이내</button><button type="button" class="filter on" data-sd="stationMax" data-v="1000" aria-pressed="true">1km 이내</button><button type="button" class="filter" data-sd="stationMax" data-v="1500" aria-pressed="false">1.5km 이내</button><button type="button" class="filter" data-sd="stationMax" data-v="0" aria-pressed="false">제한 없음</button></div>
+<div class="rc-row" role="group" aria-label="지하철역 거리"><span class="rc-label">지하철역</span><button type="button" class="filter" data-sd="stationMax" data-v="500" aria-pressed="false">500m 이내</button><button type="button" class="filter on" data-sd="stationMax" data-v="1000" aria-pressed="true">1km 이내</button><button type="button" class="filter" data-sd="stationMax" data-v="1500" aria-pressed="false">1.5km 이내</button><button type="button" class="filter" data-sd="stationMax" data-v="0" aria-pressed="false">제한 없음</button></div><div class="rc-row" role="group" aria-label="용적률 상한"><span class="rc-label">용적률</span><button type="button" class="filter" data-sd="vlMax" data-v="200" aria-pressed="false">200% 이하</button><button type="button" class="filter" data-sd="vlMax" data-v="250" aria-pressed="false">250% 이하</button><button type="button" class="filter" data-sd="vlMax" data-v="300" aria-pressed="false">300% 이하</button><button type="button" class="filter on" data-sd="vlMax" data-v="0" aria-pressed="true">제한 없음</button></div>
 <div class="rc-row" role="group" aria-label="통근"><span class="rc-label">통근</span><button type="button" class="filter" data-sd="commuteMax" data-v="60" aria-pressed="false">60분 이내</button><button type="button" class="filter on" data-sd="commuteMax" data-v="70" aria-pressed="true">70분 이내</button><button type="button" class="filter" data-sd="commuteMax" data-v="80" aria-pressed="false">80분 이내</button></div>
 <div class="rc-row" role="group" aria-label="표시"><span class="rc-label">표시</span><button type="button" class="filter on" data-sd="show3" data-v="0" aria-pressed="true">① 바로 가능 · ② 조금 부족</button><button type="button" class="filter" data-sd="show3" data-v="1" aria-pressed="false">③ 예산 초과까지</button></div>
 <div class="rc-row" role="group" aria-label="정렬"><span class="rc-label">정렬</span><button type="button" class="filter on" data-sd="sort" data-v="score" aria-pressed="true">점수 높은 순</button><button type="button" class="filter" data-sd="sort" data-v="price" aria-pressed="false">가격 낮은 순</button><button type="button" class="filter" data-sd="sort" data-v="commute" aria-pressed="false">통근 짧은 순</button></div></div>
@@ -1121,6 +1121,7 @@ function sdPass(it, r, f) {
   if ((it.hhld || 0) < f.minHh) return false;
   if (f.schoolMax && (!it.school || it.school.m > f.schoolMax)) return false;
   if (f.stationMax && (!it.station || it.station.m > f.stationMax)) return false;
+  if (f.vlMax && !(it.vlRat >= 50 && it.vlRat <= 2000 && it.vlRat <= f.vlMax)) return false; // 미확인·이상값은 상한 적용 시 제외
   if (r.verified) { if (r.commute > f.commuteMax) return false; }
   else { if (f.verifiedOnly) return false; if (it.estMin > f.commuteMax + (f.estSlack ?? 15)) return false; }
   return f.groups.includes(r.size.grp);
@@ -1147,7 +1148,7 @@ const ab=box.querySelector('[data-gu-all]');ab.classList.toggle('on',all);ab.set
 box.querySelectorAll('[data-gu]').forEach(b=>{const g=b.dataset.gu,on=guSel.has(g),n=cnt[g]||0;b.classList.toggle('on',on);b.classList.toggle('zero',!n);b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=n});
 box.querySelectorAll('[data-reg]').forEach(b=>{const gs=SD_REG.find(r=>r[0]===b.dataset.reg)[1];const on=gs.every(g=>guSel.has(g));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 $('sdGuNote').textContent=all?'여러 구를 함께 고를 수 있습니다 · 숫자는 지금 조건을 통과한 단지 수':'선택: '+guLabel()+' · 다시 누르면 빠집니다'}
-const S={data:null,meta:null,limit:50,f:{minArea:59,minHh:300,schoolMax:800,stationMax:1000,commuteMax:70,show3:0,sort:'score'}};
+const S={data:null,meta:null,limit:50,f:{minArea:59,minHh:300,schoolMax:800,stationMax:1000,commuteMax:70,vlMax:0,show3:0,sort:'score'}};
 const num=(id,d)=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)?v:d};
 function money(){const D=SD_DEFAULTS.money;let w=[...document.querySelectorAll('[data-weight]')].map(x=>Math.max(0,+x.value||0));if(w.length!==5)w=D.w;
 return {cash:num('cash',D.cash),ltv:Math.max(0,Math.min(90,num('ltv',D.ltv))),reserve:num('reserve',D.reserve),tol:Math.max(0,num('rcTol',D.tol)),w,minTrades:2,year:new Date().getFullYear()}}
@@ -1278,7 +1279,7 @@ if(maxP>ceil)$('sdCond').innerHTML+=' <b>지금 조건으로는 약 '+fmt(maxP)+
 else if(flo&&maxP<flo)$('sdCond').innerHTML+=' · 데이터는 면적대 중위가 '+rg+' 단지만 담고 있어, 지금 조건(약 '+fmt(maxP)+'까지, \'조금 부족\' 포함)으로는 ① 바로 가능 단지가 적거나 없을 수 있습니다.';
 const groups=f.show3?[1,2,3]:[1,2];
 const all=S.data.items.map(it=>({it,r:sdScore(it,{...o,minArea:f.minArea})})).filter(x=>x.r);
-const passAll=all.filter(x=>sdPass(x.it,x.r,{minHh:f.minHh,schoolMax:f.schoolMax,stationMax:f.stationMax,commuteMax:f.commuteMax,estSlack:15,groups}));
+const passAll=all.filter(x=>sdPass(x.it,x.r,{minHh:f.minHh,schoolMax:f.schoolMax,stationMax:f.stationMax,vlMax:f.vlMax,commuteMax:f.commuteMax,estSlack:15,groups}));
 const guCnt={};passAll.forEach(x=>{guCnt[x.it.gu]=(guCnt[x.it.gu]||0)+1});paintGu(guCnt);
 const pass=guSel.size?passAll.filter(x=>guSel.has(x.it.gu)):passAll;
 if(guSel.size)$('sdCond').innerHTML+=' · 지역 <b>'+esc(guLabel())+'</b>';
@@ -1695,7 +1696,7 @@ const wc=$('weightControls');if(wc){hide(wc);const n=wc.nextElementSibling;if(n&
 const cg=$('cash')&&$('cash').closest('.grid');if(cg){hide(cg);line(cg,'pfSumMoney')}
 const bd=$('budget');if(bd&&!$('pfMoneyDsr')){const d=document.createElement('p');d.className='small';d.id='pfMoneyDsr';bd.after(d)}
 const sp=document.querySelector('#seoul .rc-panel');
-if(sp){hide(sp.querySelector('.sd-money'));['minArea','minHh','schoolMax','stationMax'].forEach(k=>{const b=sp.querySelector('[data-sd="'+k+'"]');hide(b&&b.closest('.rc-row'))});
+if(sp){hide(sp.querySelector('.sd-money'));['minArea','minHh','schoolMax','stationMax','vlMax'].forEach(k=>{const b=sp.querySelector('[data-sd="'+k+'"]');hide(b&&b.closest('.rc-row'))});
  sp.querySelectorAll('[data-sd="commuteMax"]').forEach(hide);line(sp,'pfSumSeoul','afterbegin')}
 /* 구 선택: #seoul의 구 칩(#sdGu, 기존 코드·건수 표시 그대로)을 내 조건 ②로 옮김 */
 const gu=$('sdGu'),slot=$('pfGuSlot');if(gu&&slot){slot.innerHTML='';slot.appendChild(gu);
@@ -1709,7 +1710,7 @@ function paintSums(p){const s=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
  s('pfSumEval',sumHtml(p,' · '+(p.preset==='custom'?'중요도 직접 설정':P.PRESET_NAME[p.preset])));
  s('pfSumMoney',sumHtml(p,' · 금리 '+p.rate+'%'));
  const g=p.gu.length?p.gu.length+'개 구':'서울 전체';
- s('pfSumSeoul',sumHtml(p,' · '+g+' · '+p.minArea+'㎡급↑ · '+p.minHh+'세대↑ · 초등 '+(p.schoolMax?p.schoolMax+'m':'제한 없음')+' · 역 '+(p.stationMax?p.stationMax+'m':'제한 없음')+' · 통근 '+p.commuteMax+'분'));
+ s('pfSumSeoul',sumHtml(p,' · '+g+' · '+p.minArea+'㎡급↑ · '+p.minHh+'세대↑ · 초등 '+(p.schoolMax?p.schoolMax+'m':'제한 없음')+' · 역 '+(p.stationMax?p.stationMax+'m':'제한 없음')+' · 통근 '+p.commuteMax+'분'+(p.vlMax?' · 용적률 '+p.vlMax+'% 이하':'')));
  const d=$('pfMoneyDsr');if(d){const B=P.budget(),m=P.money(B);
   d.innerHTML=(p.firstHome?'<b>생애최초 적용</b>: 대출 = min(매매가×70%, 6억). ':'')+(p.income?'상한 가격('+f2(B)+') 기준 스트레스 금리 '+(Math.round(m.stressRate*100)/100)+'% · 연 상환 '+Math.round(m.annualPay).toLocaleString()+'만원 · DSR '+(m.dsr*100).toFixed(1)+'%'+(m.dsrWarn?' <span class="pf-dsr-w">⚠ 40% 초과, 소득 기준 대출 가능액 약 '+f2(m.dsrMaxLoan)+'</span>':' (40% 이내)'):'연소득을 <a href="#prefs">내 조건</a>에 넣으면 스트레스 DSR(40%)을 확인합니다.')+' '+esc(P.STRESS_NOTE)+'.'}}
 /* 3. PREFS → 숨은 기존 입력 */
@@ -1727,7 +1728,7 @@ function apply(p,changed,src){const all=!changed;const has=k=>all||changed.inclu
  if(has('low'))clickIf('[data-rc-low="'+(p.low?'1':'0')+'"]');
  if(has('minArea'))clickIf('[data-rc-area="'+(p.minArea>=84?'84':'all')+'"]');
  /* #seoul 필터 버튼 */
- ['minArea','minHh','schoolMax','stationMax','commuteMax'].forEach(k=>{if(has(k))clickIf('#seoul [data-sd="'+k+'"][data-v="'+p[k]+'"]')});
+ ['minArea','minHh','schoolMax','stationMax','commuteMax','vlMax'].forEach(k=>{if(has(k))clickIf('#seoul [data-sd="'+k+'"][data-v="'+p[k]+'"]')});
  if(has('gu')&&window.SD_GU&&JSON.stringify(window.SD_GU.get().slice().sort())!==JSON.stringify(p.gu.slice().sort()))window.SD_GU.set(p.gu);
  /* #upgrade 가용자금·금리 기본값(사용자가 직접 고치면 그 값 유지) */
  let up=false;if(has('cash')&&!upDirty.upCash&&setv($('upCash'),p.cash))up=true;if(has('rate')&&!upDirty.upRate&&setv($('upRate'),p.rate))up=true;if(up)fire($('upCash'));
@@ -1812,7 +1813,7 @@ const fmt=n=>Number.isFinite(n)?(Math.round(n*100)/100).toFixed(2)+'억':'—';
 const Y=new Date().getFullYear();
 const SIZE={'59':'59㎡급','70':'70㎡급','84':'84㎡급','90+':'90㎡ 초과'};
 const ORDER={'59':59,'70':70,'84':84,'90+':95};
-const DEF={cash:6,reserve:0.3,ltv:40,rate:4.3,tol:0.5,basis:'med',low:true,schoolMax:800,stationMax:1000,commuteMax:70,minHh:300,firstHome:false};
+const DEF={cash:6,reserve:0.3,ltv:40,rate:4.3,tol:0.5,basis:'med',low:true,schoolMax:800,stationMax:1000,commuteMax:70,minHh:300,vlMax:0,firstHome:false};
 /* 내 조건(없으면 기존 입력칸 → 기본값) */
 function prefs(){const P=window.PREFS;if(P&&P.get)return {...DEF,...P.get()};
  const n=(id,d)=>{const e=document.getElementById(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)?v:d};
@@ -1863,6 +1864,7 @@ function risks(it,o){o=o||{};const p=o.prefs||prefs(),out=[];const add=(level,ke
   else if(y30>Y)add('info','age30','30년 도래 '+y30+'년(앞으로 '+(y30-Y)+'년)')}
  if(it.vlRat==null)add('info',it.landPerHh==null?'futNull':'vlNull',it.landPerHh==null?'미래가치 미확인(용적률·대지지분 없음)':'용적률 미확인 · 점수 제외');
  else if(it.vlRat>=RULES.vlHigh)add('warn','vlHigh','용적률 '+Math.round(it.vlRat)+'% · 재건축 사업성 부담');
+ else if(p.vlMax&&it.vlRat>p.vlMax)add('warn','vlMax','용적률 '+Math.round(it.vlRat)+'% · 상한 '+p.vlMax+'% 초과');
  if(it.pkPerHh!=null&&it.pkPerHh<RULES.parkLow)add('info','parking','세대당 주차 '+it.pkPerHh+'대');
  if(/주공|시영/.test(it.nm||'')&&it.year<=1990)add('info','rebuildStage','재건축 추진 단계 확인 필요');
  return out.sort((a,b)=>(a.level==='warn'?0:1)-(b.level==='warn'?0:1))}
