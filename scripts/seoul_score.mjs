@@ -49,13 +49,14 @@ export function sdWavg(parts) {
 }
 // 5개 항목(미래가치/육아·학군/가격·대출/교통·통근/생활·주차) 0~10점, 종합 = Σ(점수×가중치)×10/Σ가중치 (#evaluate judge()와 같은 환산)
 // v6-5 C2: 용적률·대지지분·주차가 빈칸이면 그 세부 항목을 빼고 같은 항목 안 나머지 가중치로 환산(miss = 빠진 세부 항목). 규칙: lanes/v65/L65-data/SCORE_RULE.md
+// v6-5 C2-v2: 용적률과 대지지분이 둘 다 없으면 미래가치 sFut = null(미확인) → 종합은 sdWavg가 null을 빼고 나머지 4개 큰 항목 가중치로 환산. s5[0]은 null일 수 있음(표시·toFixed 전에 확인)
 // 통근 실측(분) = o.commuteOf(it)(update_data.mjs = 네이버 실측 commute_naver.json, 화면 = COMMUTE). 없으면 직선거리 추정 estMin
 export function sdScore(it, o) {
   const s = sdPickSize(it, o);
   if (!s) return null;
   const C = SD_CURVES;
   const age = (o.year || new Date().getFullYear()) - it.year;
-  const sFut = sdWavg([[0.35, sdLin(it.vlRat, C.vlRat)], [0.25, sdLin(age, C.age)], [0.25, sdLin(it.landPerHh, C.land)], [0.15, sdLin(it.hhld, C.hhld)]]);
+  const sFut = it.vlRat == null && it.landPerHh == null ? null : sdWavg([[0.35, sdLin(it.vlRat, C.vlRat)], [0.25, sdLin(age, C.age)], [0.25, sdLin(it.landPerHh, C.land)], [0.15, sdLin(it.hhld, C.hhld)]]);
   const sKid = 0.6 * sdLin(it.school ? it.school.m : 2000, C.school) + 0.4 * sdLin(it.ps3 ?? 0, C.ps3);
   const sPrice = Math.max(0, Math.min(10, 5 + s.margin * 10));
   const tm = o.commuteOf ? o.commuteOf(it) ?? null : null;
@@ -82,3 +83,4 @@ export const SD_DEFAULTS = {
   money: { cash: 6, ltv: 40, reserve: 0.3, tol: 0.5, w: [30, 25, 20, 15, 10], minArea: 59, minTrades: 2 },
   filter: { minHh: 300, schoolMax: 800, stationMax: 1000, commuteMax: 70, estSlack: 15, verifiedOnly: false, groups: [1, 2] }
 };
+
