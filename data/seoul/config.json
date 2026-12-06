@@ -1,5 +1,5 @@
 {
- "note": "서울 후보 단지 수집 설정. 바꾸면 다음 자동 실행부터 반영됩니다. 가격 범위(v5): 최근 6개월 실거래 면적대 중위가가 priceFloorManwon~priceCeilingManwon(만원, 9억~12억)이고 거래 minTradesPerSize건 이상인 면적대가 하나라도 있는 단지만 후보에 담습니다. 후보 단지의 다른 면적대도 함께 담되 inRange=false로 표시합니다.",
+ "note": "서울 후보 단지 수집 설정. 바꾸면 다음 자동 실행부터 반영됩니다. 가격 범위(v5): 최근 6개월 실거래 면적대 중위가가 priceFloorManwon~priceCeilingManwon(만원, 9억~12억)이고 거래 minTradesPerSize건 이상인 면적대가 하나라도 있는 단지만 후보에 담습니다. 후보 단지의 다른 면적대도 함께 담되 inRange=false로 표시합니다. 시세 추세(v6): trendFrom 계약월부터 분기별 면적대 중위가를 data/seoul/trend.json에 씁니다. 최근 recentMonths개월은 매일 새 값, 그 전 달은 data/seoul/cache_trades 캐시(한 번 받으면 다시 받지 않음). 첫 실행 등 캐시가 없을 때 신규 호출은 trendMaxNewCalls(페이지)·trendMaxMinutes(분)까지만, 나머지는 다음 실행에서 이어 받습니다.",
  "gu": {
   "11110": "종로구",
   "11140": "중구",
@@ -35,6 +35,10 @@
  "maxNewLookups": 1500,
  "queueSize": 60,
  "delayMs": 120,
+ "trendFrom": "2023-12",
+ "recentMonths": 3,
+ "trendMaxNewCalls": 1200,
+ "trendMaxMinutes": 25,
  "destinations": [
   {
    "id": "ttuk",
