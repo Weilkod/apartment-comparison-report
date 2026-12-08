@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-06T13:01:48.779Z",
- "basis": "용적률=네이버부동산(없으면 호갱노노 등 1회), 주차=K-apt 우선(없으면 네이버부동산). 같은 단지 확인: 주소+세대수±5%+사용승인연도±1. perHh=total/대상 hhld. 오케스트레이터 결정(2026-12-06): 지번·연도 일치·세대수만 다른 4개와 현대(관악) 2개는 출처 세대수 기준 perHh(perHhBase 필드)",
+ "updatedAt": "2026-12-08T18:09:39.337Z",
+ "basis": "용적률=네이버부동산(없으면 호갱노노 등 1회), 주차=K-apt 우선(없으면 네이버부동산). 같은 단지 확인: 주소+세대수±5%+사용승인연도±1. perHh=total/대상 hhld. 오케스트레이터 결정(2026-12-06): 지번·연도 일치·세대수만 다른 4개와 현대(관악) 2개는 출처 세대수 기준 perHh(perHhBase 필드) / v7(2026-12-09): 주차 K-apt 값은 공공데이터포털 K-apt 상세정보 API(AptBasisInfoServiceV5) kaptdPcnt+kaptdPcntu로 일괄 수집(같은 단지 기준 동일), 지번·사용승인연도 일치·세대수만 다른 단지(출처/대장 0.5~2배)는 기존 결정처럼 출처 세대수 기준 perHh(perHhBase). 용적률은 네이버부동산 단지정보 응답 floorAreaRatio.",
  "items": {
   "114101110003310000": {
    "nm": "홍제현대",
@@ -1487,6 +1487,5159 @@
     "at": "2026-12-06",
     "note": "건축물대장 API 표제부에 102동이 없어 399세대(101·103~107동 390 + 112동 상가동 9)만 잡힘 · KB부동산·부동산지인·부동산114·당근부동산 모두 490세대/7개동 · 차이 91세대 = 102동"
    }
+  },
+  "111101710000040000": {
+   "nm": "아남1",
+   "parking": {
+    "total": 438,
+    "ground": 130,
+    "under": 308,
+    "perHh": 1,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A11052201, K-apt 단지명 명륜아남1차, 지번 일치)",
+    "kaptCode": "A11052201",
+    "at": "2026-12-09"
+   }
+  },
+  "111101750000760000": {
+   "nm": "롯데캐슬천지인",
+   "parking": {
+    "total": 135,
+    "perHh": 0.32,
+    "perHhBase": 418,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/21909",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=21909) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버 / 세대수 집계 차이(대장 714 / 네이버 418), 주차 대/세대는 네이버 세대수 기준"
+  },
+  "111101740007030000": {
+   "nm": "창신쌍용2",
+   "parking": {
+    "total": 500,
+    "ground": 373,
+    "under": 127,
+    "perHh": 0.54,
+    "perHhBase": 919,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A11077101, K-apt 단지명 창신쌍용아파트2단지, 지번 일치)",
+    "kaptCode": "A11077101",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 500,
+     "url": "https://new.land.naver.com/complexes/796"
+    }
+   },
+   "note": "세대수 집계 차이(대장 1006 / K-apt 919), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 919 vs 대장 1006(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 243,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/796",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=796) buildingRatioInfo.floorAreaRatio (단지명 창신쌍용2단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "111401210002080000": {
+   "nm": "남산롯데캐슬아이리스",
+   "parking": {
+    "total": 760,
+    "ground": 0,
+    "under": 760,
+    "perHh": 1.97,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A10088102, K-apt 단지명 남산롯데캐슬아이리스, 지번 일치)",
+    "kaptCode": "A10088102",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 861,
+     "url": "https://new.land.naver.com/complexes/101771"
+    }
+   }
+  },
+  "111401620008400000": {
+   "nm": "현대",
+   "parking": {
+    "total": 753,
+    "ground": 753,
+    "under": 0,
+    "perHh": 0.8,
+    "perHhBase": 942,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A10045601, K-apt 단지명 신당현대, 지번 일치)",
+    "kaptCode": "A10045601",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 771,
+     "url": "https://new.land.naver.com/complexes/797"
+    }
+   },
+   "note": "세대수 집계 차이(대장 1038 / K-apt 942), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 942 vs 대장 1038(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 240,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/797",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=797) buildingRatioInfo.floorAreaRatio (단지명 현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "111701330002410021": {
+   "nm": "신동아",
+   "parking": {
+    "total": 1517,
+    "ground": 1517,
+    "under": 0,
+    "perHh": 1.14,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14024002, K-apt 단지명 서빙고신동아, 지번 일치)",
+    "kaptCode": "A14024002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1517,
+     "url": "https://new.land.naver.com/complexes/757"
+    }
+   },
+   "vlRat": {
+    "v": 196,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/757",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=757) buildingRatioInfo.floorAreaRatio (단지명 신동아)",
+    "at": "2026-12-09"
+   }
+  },
+  "111701300007290000": {
+   "nm": "남산대림",
+   "parking": {
+    "total": 530,
+    "ground": 258,
+    "under": 272,
+    "perHh": 1.3,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14086101, K-apt 단지명 남산대림아파트, 지번 일치)",
+    "kaptCode": "A14086101",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 500,
+     "url": "https://new.land.naver.com/complexes/772"
+    }
+   }
+  },
+  "111701180001180016": {
+   "nm": "산호",
+   "parking": {
+    "total": 514,
+    "ground": 514,
+    "under": 0,
+    "perHh": 0.89,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14085002, K-apt 단지명 원효산호, 지번 일치)",
+    "kaptCode": "A14085002",
+    "at": "2026-12-09"
+   }
+  },
+  "111701270000240000": {
+   "nm": "용산파크타워(24-0)",
+   "parking": {
+    "total": 2147,
+    "ground": 0,
+    "under": 2147,
+    "perHh": 2.42,
+    "perHhBase": 888,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14002501, K-apt 단지명 파크타워, 지번 일치)",
+    "kaptCode": "A14002501",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 2159,
+     "url": "https://new.land.naver.com/complexes/22693"
+    }
+   },
+   "note": "세대수 집계 차이(대장 597 / K-apt 888), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "111701300000220002": {
+   "nm": "청화1",
+   "parking": {
+    "total": 395,
+    "ground": 395,
+    "under": 0,
+    "perHh": 0.68,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14086001, K-apt 단지명 청화아파트, 지번 일치)",
+    "kaptCode": "A14086001",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1156,
+     "url": "https://new.land.naver.com/complexes/775"
+    }
+   },
+   "note": "주차 K-apt 395대 vs 네이버 1156대(+192.7%)",
+   "vlRat": {
+    "v": 196,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/775",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=775) buildingRatioInfo.floorAreaRatio (단지명 청화)",
+    "at": "2026-12-09"
+   }
+  },
+  "111701220000030003": {
+   "nm": "이안용산프리미어",
+   "parking": {
+    "total": 314,
+    "ground": 2,
+    "under": 312,
+    "perHh": 1.67,
+    "perHhBase": 188,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14010002, K-apt 단지명 이안용산프리미어, 지번 일치)",
+    "kaptCode": "A14010002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 433,
+     "url": "https://new.land.naver.com/complexes/17483"
+    }
+   },
+   "note": "주차 K-apt 314대 vs 네이버 433대(+37.9%) / 세대수 집계 차이(대장 314 / K-apt 188), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "111701310000720001": {
+   "nm": "한남동리첸시아",
+   "parking": {
+    "total": 373,
+    "ground": 0,
+    "under": 373,
+    "perHh": 1.01,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14021001, K-apt 단지명 한남동리첸시아, 지번 일치)",
+    "kaptCode": "A14021001",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 373,
+     "url": "https://new.land.naver.com/complexes/9575"
+    }
+   }
+  },
+  "112001080000970000": {
+   "nm": "대림(2차)",
+   "parking": {
+    "total": 293,
+    "ground": 293,
+    "under": 0,
+    "perHh": 0.7,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13385202, K-apt 단지명 응봉대림2차, 지번 일치)",
+    "kaptCode": "A13385202",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 369,
+     "url": "https://new.land.naver.com/complexes/571"
+    }
+   },
+   "note": "주차 K-apt 293대 vs 네이버 369대(+25.9%)"
+  },
+  "112001130002200001": {
+   "nm": "한남하이츠",
+   "parking": {
+    "total": 473,
+    "ground": 473,
+    "under": 0,
+    "perHh": 0.88,
+    "perHhBase": 535,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13375901, K-apt 단지명 한남하이츠, 지번 일치)",
+    "kaptCode": "A13375901",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 520,
+     "url": "https://new.land.naver.com/complexes/566"
+    }
+   },
+   "note": "세대수 집계 차이(대장 577 / K-apt 535), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 535 vs 대장 577(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 143,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/566",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=566) buildingRatioInfo.floorAreaRatio (단지명 한남하이츠)",
+    "at": "2026-12-09"
+   }
+  },
+  "112001130000040000": {
+   "nm": "현대",
+   "parking": {
+    "total": 357,
+    "ground": 301,
+    "under": 56,
+    "perHh": 0.63,
+    "perHhBase": 566,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13376702, K-apt 단지명 옥수현대, 지번 일치)",
+    "kaptCode": "A13376702",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 357,
+     "url": "https://new.land.naver.com/complexes/567"
+    }
+   },
+   "note": "세대수 집계 차이(대장 639 / K-apt 566), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 566 vs 대장 639(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 200,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/567",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=567) buildingRatioInfo.floorAreaRatio (단지명 옥수현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "112001130004280000": {
+   "nm": "극동",
+   "parking": {
+    "total": 882,
+    "ground": 882,
+    "under": 0,
+    "perHh": 0.98,
+    "perHhBase": 900,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13310004, K-apt 단지명 옥수극동, 지번 일치)",
+    "kaptCode": "A13310004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 900,
+     "url": "https://new.land.naver.com/complexes/562"
+    }
+   },
+   "note": "세대수 집계 차이(대장 1021 / K-apt 900), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "112151040002180001": {
+   "nm": "극동2",
+   "parking": {
+    "total": 795,
+    "ground": 795,
+    "under": 0,
+    "perHh": 0.89,
+    "perHhBase": 896,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14380414, K-apt 단지명 극동2차아파트, 지번 일치)",
+    "kaptCode": "A14380414",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 795,
+     "url": "https://new.land.naver.com/complexes/67"
+    }
+   },
+   "note": "세대수 집계 차이(대장 1344 / K-apt 896), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "112151050005790000": {
+   "nm": "우성1",
+   "parking": {
+    "total": 229,
+    "ground": 229,
+    "under": 0,
+    "perHh": 0.35,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14319011, K-apt 단지명 자양우성1차, 지번 일치)",
+    "kaptCode": "A14319011",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 228,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/90",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=90) buildingRatioInfo.floorAreaRatio (단지명 우성1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "112151040005540007": {
+   "nm": "현대5",
+   "parking": {
+    "total": 371,
+    "ground": 230,
+    "under": 141,
+    "perHh": 0.64,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14381512, K-apt 단지명 광장현대5단지, 지번 일치)",
+    "kaptCode": "A14381512",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 371,
+     "url": "https://new.land.naver.com/complexes/75"
+    }
+   },
+   "vlRat": {
+    "v": 234,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/75",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=75) buildingRatioInfo.floorAreaRatio (단지명 광장현대5단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "112151050005200002": {
+   "nm": "우성2",
+   "parking": {
+    "total": 144,
+    "ground": 144,
+    "under": 0,
+    "perHh": 0.36,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14386109, K-apt 단지명 자양우성2차, 지번 일치)",
+    "kaptCode": "A14386109",
+    "at": "2026-12-09"
+   }
+  },
+  "112301050000410000": {
+   "nm": "동서울한양",
+   "parking": {
+    "total": 329,
+    "ground": 244,
+    "under": 85,
+    "perHh": 0.66,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13003002, K-apt 단지명 답십리동서울한양, 지번 일치)",
+    "kaptCode": "A13003002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 400,
+     "url": "https://new.land.naver.com/complexes/337"
+    }
+   },
+   "vlRat": {
+    "v": 219,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/337",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=337) buildingRatioInfo.floorAreaRatio (단지명 동서울한양)",
+    "at": "2026-12-09"
+   }
+  },
+  "112301050000420000": {
+   "nm": "동답한신",
+   "parking": {
+    "total": 204,
+    "ground": 204,
+    "under": 0,
+    "perHh": 0.34,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13003405, K-apt 단지명 답십리동답한신, 지번 일치)",
+    "kaptCode": "A13003405",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 600,
+     "url": "https://new.land.naver.com/complexes/333"
+    }
+   },
+   "note": "주차 K-apt 204대 vs 네이버 600대(+194.1%)",
+   "vlRat": {
+    "v": 249,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/333",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=333) buildingRatioInfo.floorAreaRatio (단지명 동답한신)",
+    "at": "2026-12-09"
+   }
+  },
+  "112601040000130000": {
+   "nm": "신내",
+   "parking": {
+    "total": 560,
+    "ground": 302,
+    "under": 258,
+    "perHh": 0.52,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13184609, K-apt 단지명 신내4단지, 지번 일치)",
+    "kaptCode": "A13184609",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 560,
+     "url": "https://new.land.naver.com/complexes/10528"
+    }
+   }
+  },
+  "112601060004790000": {
+   "nm": "중앙하이츠",
+   "parking": {
+    "total": 440,
+    "ground": 295,
+    "under": 145,
+    "perHh": 0.63,
+    "perHhBase": 704,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13186907, K-apt 단지명 중앙하이츠, 지번 일치)",
+    "kaptCode": "A13186907",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 449,
+     "url": "https://new.land.naver.com/complexes/822"
+    }
+   },
+   "note": "세대수 집계 차이(대장 800 / K-apt 704), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 704 vs 대장 800(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 250,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/822",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=822) buildingRatioInfo.floorAreaRatio (단지명 중앙하이츠)",
+    "at": "2026-12-09"
+   }
+  },
+  "112601020000010000": {
+   "nm": "건영1",
+   "parking": {
+    "total": 362,
+    "ground": 157,
+    "under": 205,
+    "perHh": 0.89,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13185603, K-apt 단지명 신내건영1차, 지번 일치)",
+    "kaptCode": "A13185603",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 342,
+     "url": "https://new.land.naver.com/complexes/836"
+    }
+   }
+  },
+  "112601010001930001": {
+   "nm": "면목한신",
+   "parking": {
+    "total": 681,
+    "ground": 681,
+    "under": 0,
+    "perHh": 0.5,
+    "perHhBase": 1362,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13175103, K-apt 단지명 면목한신, 지번 일치)",
+    "kaptCode": "A13175103",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 681,
+     "url": "https://new.land.naver.com/complexes/802"
+    }
+   },
+   "note": "세대수 집계 차이(대장 1169 / K-apt 1362), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 1362 vs 대장 1169(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 232,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/802",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=802) buildingRatioInfo.floorAreaRatio (단지명 면목한신)",
+    "at": "2026-12-09"
+   }
+  },
+  "112601060004870000": {
+   "nm": "라이프미성",
+   "parking": {
+    "total": 215,
+    "ground": 182,
+    "under": 33,
+    "perHh": 0.78,
+    "perHhBase": 277,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13186905, K-apt 단지명 라이프미성, 지번 일치)",
+    "kaptCode": "A13186905",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 305 / K-apt 277), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 277 vs 대장 305(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 252,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/808",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=808) buildingRatioInfo.floorAreaRatio (단지명 라이프미성)",
+    "at": "2026-12-09"
+   }
+  },
+  "112601010015020000": {
+   "nm": "현대",
+   "parking": {
+    "total": 422,
+    "ground": 121,
+    "under": 301,
+    "perHh": 0.67,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13184208, K-apt 단지명 면목현대, 지번 일치)",
+    "kaptCode": "A13184208",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 626,
+     "url": "https://new.land.naver.com/complexes/803"
+    }
+   },
+   "note": "주차 K-apt 422대 vs 네이버 626대(+48.3%)",
+   "vlRat": {
+    "v": 292,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/803",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=803) buildingRatioInfo.floorAreaRatio (단지명 면목현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "112601060005910000": {
+   "nm": "동성아파트",
+   "parking": {
+    "total": 448,
+    "ground": 143,
+    "under": 305,
+    "perHh": 0.94,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13113003, K-apt 단지명 신내동성4차, 지번 일치)",
+    "kaptCode": "A13113003",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 457,
+     "url": "https://new.land.naver.com/complexes/1249"
+    }
+   }
+  },
+  "112601060006560000": {
+   "nm": "화성.두산아파트",
+   "parking": {
+    "total": 686,
+    "ground": 358,
+    "under": 328,
+    "perHh": 0.9,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13187201, K-apt 단지명 신내8단지두산화성, 지번 일치)",
+    "kaptCode": "A13187201",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 763,
+     "url": "https://new.land.naver.com/complexes/815"
+    }
+   }
+  },
+  "112601060006180000": {
+   "nm": "동성3",
+   "parking": {
+    "total": 782,
+    "ground": 560,
+    "under": 222,
+    "perHh": 0.94,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13113004, K-apt 단지명 신내동성3차아파트, 지번 일치)",
+    "kaptCode": "A13113004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 782,
+     "url": "https://new.land.naver.com/complexes/813"
+    }
+   },
+   "vlRat": {
+    "v": 325,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/813",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=813) buildingRatioInfo.floorAreaRatio (단지명 동성3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "112601010010770001": {
+   "nm": "용마한신",
+   "parking": {
+    "total": 174,
+    "ground": 134,
+    "under": 40,
+    "perHh": 0.31,
+    "perHhBase": 565,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13183204, K-apt 단지명 용마한신, 지번 일치)",
+    "kaptCode": "A13183204",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 565,
+     "url": "https://new.land.naver.com/complexes/835"
+    }
+   },
+   "note": "주차 K-apt 174대 vs 네이버 565대(+224.7%) / 세대수 집계 차이(대장 602 / K-apt 565), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 565 vs 대장 602(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 261,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/835",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=835) buildingRatioInfo.floorAreaRatio (단지명 용마한신)",
+    "at": "2026-12-09"
+   }
+  },
+  "112901390001100002": {
+   "nm": "중앙하이츠",
+   "parking": {
+    "total": 241,
+    "ground": 62,
+    "under": 179,
+    "perHh": 0.77,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13681701, K-apt 단지명 석관중앙하이츠, 지번 일치)",
+    "kaptCode": "A13681701",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 241,
+     "url": "https://new.land.naver.com/complexes/585"
+    }
+   }
+  },
+  "112901030000010000": {
+   "nm": "돈암현대아파트",
+   "parking": {
+    "total": 375,
+    "ground": 216,
+    "under": 159,
+    "perHh": 0.61,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13681304, K-apt 단지명 돈암현대, 지번 일치)",
+    "kaptCode": "A13681304",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 170,
+     "url": "https://new.land.naver.com/complexes/583"
+    }
+   },
+   "note": "주차 K-apt 375대 vs 네이버 170대(-54.7%)",
+   "vlRat": {
+    "v": 261,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/583",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=583) buildingRatioInfo.floorAreaRatio (단지명 돈암현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "113051020002420000": {
+   "nm": "주공1단지",
+   "parking": {
+    "total": 1000,
+    "ground": 1000,
+    "under": 0,
+    "perHh": 0.7,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A14206003, K-apt 단지명 번동1단지주공아파트, 지번 일치)",
+    "kaptCode": "A14206003",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 550,
+     "url": "https://new.land.naver.com/complexes/1337"
+    }
+   },
+   "note": "주차 K-apt 1000대 vs 네이버 550대(-45.0%)",
+   "vlRat": {
+    "v": 156,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1337",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1337) buildingRatioInfo.floorAreaRatio (단지명 번동주공1단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201050000690001": {
+   "nm": "금호2",
+   "parking": {
+    "total": 220,
+    "ground": 220,
+    "under": 0,
+    "perHh": 0.57,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13203403, K-apt 단지명 쌍문금호2차, 도로명 일치)",
+    "kaptCode": "A13203403",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 270,
+     "url": "https://new.land.naver.com/complexes/287"
+    }
+   },
+   "vlRat": {
+    "v": 250,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/287",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=287) buildingRatioInfo.floorAreaRatio (단지명 금호2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201050003880033": {
+   "nm": "한양1",
+   "parking": {
+    "total": 600,
+    "ground": 600,
+    "under": 0,
+    "perHh": 0.73,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13203303, K-apt 단지명 쌍문한양1차, 지번 일치)",
+    "kaptCode": "A13203303",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 494,
+     "url": "https://new.land.naver.com/complexes/299"
+    }
+   },
+   "note": "주차 K-apt 600대 vs 네이버 494대(-17.7%)",
+   "vlRat": {
+    "v": 172,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/299",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=299) buildingRatioInfo.floorAreaRatio (단지명 한양1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201080000300001": {
+   "nm": "한신",
+   "parking": {
+    "total": 2509,
+    "ground": 670,
+    "under": 1839,
+    "perHh": 0.94,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13201209, K-apt 단지명 도봉한신, 지번 일치)",
+    "kaptCode": "A13201209",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 2462,
+     "url": "https://new.land.naver.com/complexes/267"
+    }
+   }
+  },
+  "113201050000590003": {
+   "nm": "한양5",
+   "parking": {
+    "total": 280,
+    "ground": 182,
+    "under": 98,
+    "perHh": 0.68,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13286105, K-apt 단지명 쌍문한양5차, 지번 일치)",
+    "kaptCode": "A13286105",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 282,
+     "url": "https://new.land.naver.com/complexes/302"
+    }
+   },
+   "vlRat": {
+    "v": 261,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/302",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=302) buildingRatioInfo.floorAreaRatio (단지명 한양5차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201060002750000": {
+   "nm": "벽산아파트1",
+   "parking": {
+    "total": 168,
+    "ground": 168,
+    "under": 0,
+    "perHh": 0.34,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13276417, K-apt 단지명 벽산1, 지번 일치)",
+    "kaptCode": "A13276417",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 213,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/270",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=270) buildingRatioInfo.floorAreaRatio (단지명 벽산1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201060005310000": {
+   "nm": "신동아아파트2",
+   "parking": {
+    "total": 583,
+    "ground": 398,
+    "under": 185,
+    "perHh": 0.88,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13283611, K-apt 단지명 방학신동아2단지, 지번 일치)",
+    "kaptCode": "A13283611",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 583,
+     "url": "https://new.land.naver.com/complexes/275"
+    }
+   },
+   "vlRat": {
+    "v": 259,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/275",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=275) buildingRatioInfo.floorAreaRatio (단지명 신동아2단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201060002740000": {
+   "nm": "삼익세라믹아파트",
+   "parking": {
+    "total": 171,
+    "ground": 171,
+    "under": 0,
+    "perHh": 0.36,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13202308, K-apt 단지명 방학삼익세라믹, 지번 일치)",
+    "kaptCode": "A13202308",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 260,
+     "url": "https://new.land.naver.com/complexes/272"
+    }
+   },
+   "note": "주차 K-apt 171대 vs 네이버 260대(+52.0%)",
+   "vlRat": {
+    "v": 239,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/272",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=272) buildingRatioInfo.floorAreaRatio (단지명 삼익세라믹)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201070008050000": {
+   "nm": "동아그린",
+   "parking": {
+    "total": 397,
+    "ground": 161,
+    "under": 236,
+    "perHh": 0.88,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13204506, K-apt 단지명 창동동아그린, 지번 일치)",
+    "kaptCode": "A13204506",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 449,
+     "url": "https://new.land.naver.com/complexes/311"
+    }
+   }
+  },
+  "113201070002990000": {
+   "nm": "상아1차아파트",
+   "parking": {
+    "total": 350,
+    "ground": 350,
+    "under": 0,
+    "perHh": 0.5,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13204507, K-apt 단지명 창동상아1차, 지번 일치)",
+    "kaptCode": "A13204507",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 350,
+     "url": "https://new.land.naver.com/complexes/318"
+    }
+   },
+   "vlRat": {
+    "v": 251,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/318",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=318) buildingRatioInfo.floorAreaRatio (단지명 상아1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201080005550000": {
+   "nm": "서울가든",
+   "parking": {
+    "total": 217,
+    "ground": 217,
+    "under": 0,
+    "perHh": 0.62,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13281201, K-apt 단지명 도봉서울가든, 지번 일치)",
+    "kaptCode": "A13281201",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 270,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/266",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=266) buildingRatioInfo.floorAreaRatio (단지명 서울가든)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201050000530000": {
+   "nm": "성원",
+   "parking": {
+    "total": 311,
+    "ground": 311,
+    "under": 0,
+    "perHh": 0.62,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13286106, K-apt 단지명 쌍문성원, 지번 일치)",
+    "kaptCode": "A13286106",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 258,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/293",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=293) buildingRatioInfo.floorAreaRatio (단지명 성원)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201050000590000": {
+   "nm": "한양2",
+   "parking": {
+    "total": 514,
+    "ground": 514,
+    "under": 0,
+    "perHh": 0.31,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13286110, K-apt 단지명 쌍문한양2,3,4차, 지번 일치)",
+    "kaptCode": "A13286110",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 500,
+     "url": "https://new.land.naver.com/complexes/301"
+    }
+   },
+   "vlRat": {
+    "v": 243,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/301",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=301) buildingRatioInfo.floorAreaRatio (단지명 한양2,3,4차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201050000540000": {
+   "nm": "현대1",
+   "parking": {
+    "total": 310,
+    "ground": 277,
+    "under": 33,
+    "perHh": 0.4,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13286109, K-apt 단지명 쌍문현대1차, 지번 일치)",
+    "kaptCode": "A13286109",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 242,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/307",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=307) buildingRatioInfo.floorAreaRatio (단지명 현대1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201070003050000": {
+   "nm": "창동주공1단지",
+   "parking": {
+    "total": 350,
+    "ground": 350,
+    "under": 0,
+    "perHh": 0.43,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13290809, K-apt 단지명 창동주공1단지, 지번 일치)",
+    "kaptCode": "A13290809",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 618,
+     "url": "https://new.land.naver.com/complexes/323"
+    }
+   },
+   "note": "주차 K-apt 350대 vs 네이버 618대(+76.6%)",
+   "vlRat": {
+    "v": 167,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/323",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=323) buildingRatioInfo.floorAreaRatio (단지명 창동주공1단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201050000560000": {
+   "nm": "삼익세라믹",
+   "parking": {
+    "total": 501,
+    "ground": 501,
+    "under": 0,
+    "perHh": 0.33,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13286304, K-apt 단지명 쌍문삼익, 지번 일치)",
+    "kaptCode": "A13286304",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 502,
+     "url": "https://new.land.naver.com/complexes/292"
+    }
+   },
+   "vlRat": {
+    "v": 240,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/292",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=292) buildingRatioInfo.floorAreaRatio (단지명 삼익세라믹)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201060005080000": {
+   "nm": "우성아파트2",
+   "parking": {
+    "total": 425,
+    "ground": 189,
+    "under": 236,
+    "perHh": 0.74,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13282510, K-apt 단지명 방학우성2차, 지번 일치)",
+    "kaptCode": "A13282510",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 462,
+     "url": "https://new.land.naver.com/complexes/280"
+    }
+   },
+   "vlRat": {
+    "v": 281,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/280",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=280) buildingRatioInfo.floorAreaRatio (단지명 우성2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201050001990001": {
+   "nm": "금호1",
+   "parking": {
+    "total": 386,
+    "ground": 386,
+    "under": 0,
+    "perHh": 0.54,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13203408, K-apt 단지명 쌍문금호1차아파트, 지번 일치)",
+    "kaptCode": "A13203408",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 552,
+     "url": "https://new.land.naver.com/complexes/286"
+    }
+   },
+   "note": "주차 K-apt 386대 vs 네이버 552대(+43.0%)",
+   "vlRat": {
+    "v": 228,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/286",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=286) buildingRatioInfo.floorAreaRatio (단지명 금호1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201060007310000": {
+   "nm": "한화성원아파트",
+   "parking": {
+    "total": 233,
+    "ground": 103,
+    "under": 130,
+    "perHh": 0.69,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13202306, K-apt 단지명 방학한화성원, 지번 일치)",
+    "kaptCode": "A13202306",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 241,
+     "url": "https://new.land.naver.com/complexes/282"
+    }
+   }
+  },
+  "113201080006410000": {
+   "nm": "서원",
+   "parking": {
+    "total": 693,
+    "ground": 590,
+    "under": 103,
+    "perHh": 0.4,
+    "perHhBase": 1716,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13201208, K-apt 단지명 서원아파트, 지번 일치)",
+    "kaptCode": "A13201208",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 693,
+     "url": "https://new.land.naver.com/complexes/1120"
+    }
+   },
+   "note": "세대수 집계 차이(대장 2450 / K-apt 1716), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "113201070003000000": {
+   "nm": "상아2차아파트",
+   "parking": {
+    "total": 240,
+    "ground": 240,
+    "under": 0,
+    "perHh": 0.56,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13204505, K-apt 단지명 창동상아2차, 지번 일치)",
+    "kaptCode": "A13204505",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 240,
+     "url": "https://new.land.naver.com/complexes/8564"
+    }
+   },
+   "vlRat": {
+    "v": 254,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/8564",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=8564) buildingRatioInfo.floorAreaRatio (단지명 상아2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201080000870000": {
+   "nm": "삼환도봉",
+   "parking": {
+    "total": 423,
+    "ground": 423,
+    "under": 0,
+    "perHh": 0.64,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13201207, K-apt 단지명 도봉삼환, 지번 일치)",
+    "kaptCode": "A13201207",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 423,
+     "url": "https://new.land.naver.com/complexes/265"
+    }
+   }
+  },
+  "113501060005150002": {
+   "nm": "건영2",
+   "parking": {
+    "total": 560,
+    "ground": 560,
+    "under": 0,
+    "perHh": 0.75,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13972601, K-apt 단지명 중계건영2차, 지번 일치)",
+    "kaptCode": "A13972601",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 520,
+     "url": "https://new.land.naver.com/complexes/228"
+    }
+   },
+   "vlRat": {
+    "v": 242,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/228",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=228) buildingRatioInfo.floorAreaRatio (단지명 건영2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050004510000": {
+   "nm": "한신2차",
+   "parking": {
+    "total": 190,
+    "ground": 190,
+    "under": 0,
+    "perHh": 0.4,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13982005, K-apt 단지명 상계한신2차, 지번 일치)",
+    "kaptCode": "A13982005",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 177,
+     "url": "https://new.land.naver.com/complexes/208"
+    }
+   },
+   "vlRat": {
+    "v": 234,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/208",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=208) buildingRatioInfo.floorAreaRatio (단지명 한신2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050004580000": {
+   "nm": "한신3차",
+   "parking": {
+    "total": 290,
+    "ground": 290,
+    "under": 0,
+    "perHh": 0.83,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13982002, K-apt 단지명 상계한신3차, 지번 일치)",
+    "kaptCode": "A13982002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 290,
+     "url": "https://new.land.naver.com/complexes/13619"
+    }
+   },
+   "vlRat": {
+    "v": 226,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/13619",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=13619) buildingRatioInfo.floorAreaRatio (단지명 한신3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050006240000": {
+   "nm": "상계주공16(고층)",
+   "parking": {
+    "total": 952,
+    "ground": 952,
+    "under": 0,
+    "perHh": 0.4,
+    "perHhBase": 2392,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13920803, K-apt 단지명 상계주공16단지, 지번 일치)",
+    "kaptCode": "A13920803",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1196,
+     "url": "https://new.land.naver.com/complexes/201"
+    }
+   },
+   "note": "주차 K-apt 952대 vs 네이버 1196대(+25.6%) / 세대수 집계 차이(대장 4492 / K-apt 2392), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "113501060005120000": {
+   "nm": "중계무지개",
+   "parking": {
+    "total": 924,
+    "ground": 924,
+    "under": 0,
+    "perHh": 0.38,
+    "perHhBase": 2433,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13986504, K-apt 단지명 중계무지개아파트, 지번 일치)",
+    "kaptCode": "A13986504",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 1563 / K-apt 2433), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "113501020005560000": {
+   "nm": "주공2",
+   "parking": {
+    "total": 546,
+    "ground": 546,
+    "under": 0,
+    "perHh": 0.24,
+    "perHhBase": 2298,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13984813, K-apt 단지명 월계주공1단지, 지번 일치)",
+    "kaptCode": "A13984813",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 4300 / K-apt 2298), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "113501050006520000": {
+   "nm": "상계주공11(고층)",
+   "parking": {
+    "total": 851,
+    "ground": 851,
+    "under": 0,
+    "perHh": 0.44,
+    "perHhBase": 1944,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13982301, K-apt 단지명 상계주공11단지, 지번 일치)",
+    "kaptCode": "A13982301",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 600,
+     "url": "https://new.land.naver.com/complexes/196"
+    }
+   },
+   "note": "주차 K-apt 851대 vs 네이버 600대(-29.5%) / 세대수 집계 차이(대장 1248 / K-apt 1944), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 1944 vs 대장 1248(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 173,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/196",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=196) buildingRatioInfo.floorAreaRatio (단지명 상계주공11단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050006370000": {
+   "nm": "상계주공13(고층)",
+   "parking": {
+    "total": 542,
+    "ground": 542,
+    "under": 0,
+    "perHh": 0.58,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13981901, K-apt 단지명 상계주공13단지, 지번 일치)",
+    "kaptCode": "A13981901",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 469,
+     "url": "https://new.land.naver.com/complexes/198"
+    }
+   },
+   "vlRat": {
+    "v": 189,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/198",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=198) buildingRatioInfo.floorAreaRatio (단지명 상계주공13단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501060003600016": {
+   "nm": "주공10",
+   "parking": {
+    "total": 206,
+    "ground": 177,
+    "under": 29,
+    "perHh": 0.62,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13986004, K-apt 단지명 중계주공10단지, 지번 일치)",
+    "kaptCode": "A13986004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 330,
+     "url": "https://new.land.naver.com/complexes/244"
+    }
+   },
+   "note": "주차 K-apt 206대 vs 네이버 330대(+60.2%)"
+  },
+  "113501060005840001": {
+   "nm": "삼창타워주상프라자",
+   "parking": {
+    "total": 197,
+    "ground": 92,
+    "under": 105,
+    "perHh": 0.97,
+    "perHhBase": 203,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13986702, K-apt 단지명 삼창타워프라자, 지번 일치)",
+    "kaptCode": "A13986702",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 416,
+     "url": "https://new.land.naver.com/complexes/14299"
+    }
+   },
+   "note": "주차 K-apt 197대 vs 네이버 416대(+111.2%) / 세대수 집계 차이(대장 367 / K-apt 203), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "113501050010550000": {
+   "nm": "상계1차현대아파트",
+   "parking": {
+    "total": 238,
+    "ground": 173,
+    "under": 65,
+    "perHh": 0.72,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13983707, K-apt 단지명 상계현대1차, 지번 일치)",
+    "kaptCode": "A13983707",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 238,
+     "url": "https://new.land.naver.com/complexes/211"
+    }
+   }
+  },
+  "113501050001720000": {
+   "nm": "상계대림",
+   "parking": {
+    "total": 307,
+    "perHh": 0.45,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/64",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=64) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 269,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/64",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=64) buildingRatioInfo.floorAreaRatio (단지명 상계대림(172))",
+    "at": "2026-12-09"
+   }
+  },
+  "113501060003630000": {
+   "nm": "대림벽산(363)",
+   "parking": {
+    "total": 643,
+    "ground": 328,
+    "under": 315,
+    "perHh": 1.61,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13922903, K-apt 단지명 중계대림벽산, 지번 일치)",
+    "kaptCode": "A13922903",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 600,
+     "url": "https://new.land.naver.com/complexes/232"
+    }
+   },
+   "vlRat": {
+    "v": 224,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/232",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=232) buildingRatioInfo.floorAreaRatio (단지명 대림벽산)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501060004350001": {
+   "nm": "중계현대2",
+   "parking": {
+    "total": 146,
+    "ground": 117,
+    "under": 29,
+    "perHh": 0.47,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13985904, K-apt 단지명 중계현대2차(4동), 지번 일치)",
+    "kaptCode": "A13985904",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 252,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/250",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=250) buildingRatioInfo.floorAreaRatio (단지명 현대2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501030002540000": {
+   "nm": "태릉우성아파트",
+   "parking": {
+    "total": 330,
+    "ground": 330,
+    "under": 0,
+    "perHh": 0.76,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13980009, K-apt 단지명 공릉태릉우성, 지번 일치)",
+    "kaptCode": "A13980009",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 320,
+     "url": "https://new.land.naver.com/complexes/176"
+    }
+   },
+   "vlRat": {
+    "v": 141,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/176",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=176) buildingRatioInfo.floorAreaRatio (단지명 우성(태릉))",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050012840000": {
+   "nm": "대동황토방",
+   "parking": {
+    "total": 417,
+    "ground": 60,
+    "under": 357,
+    "perHh": 1.11,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13981606, K-apt 단지명 상계대동아파트, 지번 일치)",
+    "kaptCode": "A13981606",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050007570000": {
+   "nm": "한양",
+   "parking": {
+    "total": 410,
+    "ground": 410,
+    "under": 0,
+    "perHh": 0.83,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13994302, K-apt 단지명 상계한양, 지번 일치)",
+    "kaptCode": "A13994302",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 492,
+     "url": "https://new.land.naver.com/complexes/210"
+    }
+   },
+   "vlRat": {
+    "v": 202,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/210",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=210) buildingRatioInfo.floorAreaRatio (단지명 한양)",
+    "at": "2026-12-09"
+   }
+  },
+  "113801040005370000": {
+   "nm": "갈현동현대",
+   "parking": {
+    "total": 286,
+    "ground": 94,
+    "under": 192,
+    "perHh": 1.03,
+    "perHhBase": 278,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12281702, K-apt 단지명 갈현동현대아파트, 지번 일치)",
+    "kaptCode": "A12281702",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 286,
+     "url": "https://new.land.naver.com/complexes/3817"
+    }
+   },
+   "note": "세대수 집계 차이(대장 303 / K-apt 278), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "113801090003540000": {
+   "nm": "라이프씨티",
+   "parking": {
+    "total": 209,
+    "ground": 48,
+    "under": 161,
+    "perHh": 0.7,
+    "perHhBase": 298,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12208104, K-apt 단지명 라이프 씨티아파트, 지번 일치)",
+    "kaptCode": "A12208104",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 188,
+     "url": "https://new.land.naver.com/complexes/782"
+    }
+   },
+   "note": "세대수 집계 차이(대장 323 / K-apt 298), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "113801060002310000": {
+   "nm": "삼성타운",
+   "parking": {
+    "total": 383,
+    "ground": 112,
+    "under": 271,
+    "perHh": 1.07,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12284501, K-apt 단지명 삼성타운아파트, 지번 일치)",
+    "kaptCode": "A12284501",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 383,
+     "url": "https://new.land.naver.com/complexes/3818"
+    }
+   }
+  },
+  "113801020002800001": {
+   "nm": "녹번JR아파트",
+   "parking": {
+    "total": 316,
+    "ground": 79,
+    "under": 237,
+    "perHh": 0.93,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12283602, K-apt 단지명 녹번JR아파트, 지번 일치)",
+    "kaptCode": "A12283602",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 316,
+     "url": "https://new.land.naver.com/complexes/8830"
+    }
+   }
+  },
+  "113801090001400001": {
+   "nm": "미성",
+   "parking": {
+    "total": 391,
+    "ground": 391,
+    "under": 0,
+    "perHh": 0.69,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12208205, K-apt 단지명 미성아파트(신사동), 지번 일치)",
+    "kaptCode": "A12208205",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 570,
+     "url": "https://new.land.naver.com/complexes/783"
+    }
+   },
+   "note": "주차 K-apt 391대 vs 네이버 570대(+45.8%)"
+  },
+  "113801090003550000": {
+   "nm": "현대2",
+   "parking": {
+    "total": 272,
+    "ground": 153,
+    "under": 119,
+    "perHh": 0.71,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12208105, K-apt 단지명 신사현대2차아파트, 지번 일치)",
+    "kaptCode": "A12208105",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 272,
+     "url": "https://new.land.naver.com/complexes/7958"
+    }
+   }
+  },
+  "113801050003820000": {
+   "nm": "갈현현대",
+   "parking": {
+    "total": 367,
+    "ground": 91,
+    "under": 276,
+    "perHh": 1,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12205004, K-apt 단지명 갈현현대아파트, 지번 일치)",
+    "kaptCode": "A12205004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 373,
+     "url": "https://new.land.naver.com/complexes/1231"
+    }
+   }
+  },
+  "113801090003590000": {
+   "nm": "현대1",
+   "parking": {
+    "total": 282,
+    "ground": 190,
+    "under": 92,
+    "perHh": 0.63,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12208204, K-apt 단지명 새절역현대아파트, 지번 일치)",
+    "kaptCode": "A12208204",
+    "at": "2026-12-09"
+   }
+  },
+  "114101080001000000": {
+   "nm": "독립문삼호",
+   "parking": {
+    "total": 944,
+    "ground": 430,
+    "under": 514,
+    "perHh": 1.05,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12007001, K-apt 단지명 독립문삼호, 지번 일치)",
+    "kaptCode": "A12007001",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 944,
+     "url": "https://new.land.naver.com/complexes/940"
+    }
+   }
+  },
+  "114101180004530002": {
+   "nm": "풍림2",
+   "parking": {
+    "total": 169,
+    "ground": 101,
+    "under": 68,
+    "perHh": 0.43,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12010103, K-apt 단지명 홍은풍림2차, 지번 일치)",
+    "kaptCode": "A12010103",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 195,
+     "url": "https://new.land.naver.com/complexes/435"
+    }
+   },
+   "vlRat": {
+    "v": 272,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/435",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=435) buildingRatioInfo.floorAreaRatio (단지명 풍림2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "114101180004540000": {
+   "nm": "극동",
+   "parking": {
+    "total": 323,
+    "ground": 85,
+    "under": 238,
+    "perHh": 0.66,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12010203, K-apt 단지명 홍은극동, 지번 일치)",
+    "kaptCode": "A12010203",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 347,
+     "url": "https://new.land.naver.com/complexes/430"
+    }
+   }
+  },
+  "114401040000820000": {
+   "nm": "우성",
+   "parking": {
+    "total": 1138,
+    "ground": 805,
+    "under": 333,
+    "perHh": 0.93,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12104007, K-apt 단지명 마포도화우성아파트, 지번 일치)",
+    "kaptCode": "A12104007",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1230,
+     "url": "https://new.land.naver.com/complexes/405"
+    }
+   },
+   "vlRat": {
+    "v": 228,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/405",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=405) buildingRatioInfo.floorAreaRatio (단지명 도화3지구우성)",
+    "at": "2026-12-09"
+   }
+  },
+  "114401020001880108": {
+   "nm": "마포현대",
+   "parking": {
+    "total": 333,
+    "ground": 333,
+    "under": 0,
+    "perHh": 0.69,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A12102005, K-apt 단지명 마포현대아파트, 지번 일치)",
+    "kaptCode": "A12102005",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 384,
+     "url": "https://new.land.naver.com/complexes/3290"
+    }
+   },
+   "vlRat": {
+    "v": 196,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/3290",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=3290) buildingRatioInfo.floorAreaRatio (단지명 마포현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701020009050022": {
+   "nm": "목동트윈빌",
+   "parking": {
+    "total": 518,
+    "ground": 0,
+    "under": 518,
+    "perHh": 1.61,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15805502, K-apt 단지명 목동트윈빌, 지번 일치)",
+    "kaptCode": "A15805502",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 658,
+     "url": "https://new.land.naver.com/complexes/22151"
+    }
+   },
+   "note": "주차 K-apt 518대 vs 네이버 658대(+27.0%)"
+  },
+  "114701020004050000": {
+   "nm": "목동대림",
+   "parking": {
+    "total": 231,
+    "ground": 174,
+    "under": 57,
+    "perHh": 0.88,
+    "perHhBase": 262,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15805109, K-apt 단지명 목동대림2차, 지번 일치)",
+    "kaptCode": "A15805109",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 338 / K-apt 262), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "114701010013220000": {
+   "nm": "이펜하우스2단지",
+   "parking": {
+    "total": 643,
+    "ground": 21,
+    "under": 622,
+    "perHh": 1.37,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15809002, K-apt 단지명 신정이펜하우스2단지, 지번 일치)",
+    "kaptCode": "A15809002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 646,
+     "url": "https://new.land.naver.com/complexes/102875"
+    }
+   }
+  },
+  "115001090008320000": {
+   "nm": "청솔",
+   "parking": {
+    "total": 309,
+    "ground": 167,
+    "under": 142,
+    "perHh": 0.63,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15785709, K-apt 단지명 방화청솔3단지, 지번 일치)",
+    "kaptCode": "A15785709",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 211,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/31",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=31) buildingRatioInfo.floorAreaRatio (단지명 방화3단지청솔)",
+    "at": "2026-12-09"
+   }
+  },
+  "115001020006940000": {
+   "nm": "대림",
+   "parking": {
+    "total": 897,
+    "ground": 410,
+    "under": 487,
+    "perHh": 1.32,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15703307, K-apt 단지명 등촌대림아파트, 지번 일치)",
+    "kaptCode": "A15703307",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 897,
+     "url": "https://new.land.naver.com/complexes/4"
+    }
+   }
+  },
+  "115001030003510089": {
+   "nm": "중앙화곡하이츠",
+   "parking": {
+    "total": 163,
+    "ground": 163,
+    "under": 0,
+    "perHh": 0.34,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15788203, K-apt 단지명 화곡중앙하이츠, 지번 일치)",
+    "kaptCode": "A15788203",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 220,
+     "url": "https://new.land.naver.com/complexes/44"
+    }
+   },
+   "note": "주차 K-apt 163대 vs 네이버 220대(+35.0%)",
+   "vlRat": {
+    "v": 218,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/44",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=44) buildingRatioInfo.floorAreaRatio (단지명 중앙하이츠)",
+    "at": "2026-12-09"
+   }
+  },
+  "115001040014740000": {
+   "nm": "대림경동아파트",
+   "parking": {
+    "total": 849,
+    "ground": 433,
+    "under": 416,
+    "perHh": 1.57,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15780703, K-apt 단지명 가양대림경동, 지번 일치)",
+    "kaptCode": "A15780703",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 849,
+     "url": "https://new.land.naver.com/complexes/1345"
+    }
+   }
+  },
+  "115001040014850000": {
+   "nm": "가양6단지",
+   "parking": {
+    "total": 677,
+    "ground": 397,
+    "under": 280,
+    "perHh": 0.46,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15780905, K-apt 단지명 가양6단지, 지번 일치)",
+    "kaptCode": "A15780905",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 677,
+     "url": "https://new.land.naver.com/complexes/1347"
+    }
+   },
+   "vlRat": {
+    "v": 192,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1347",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1347) buildingRatioInfo.floorAreaRatio (단지명 가양6단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "115001010002880000": {
+   "nm": "현대1",
+   "parking": {
+    "total": 396,
+    "ground": 215,
+    "under": 181,
+    "perHh": 0.8,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15786426, K-apt 단지명 염창현대1차, 지번 일치)",
+    "kaptCode": "A15786426",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 498,
+     "url": "https://new.land.naver.com/complexes/1035"
+    }
+   },
+   "note": "주차 K-apt 396대 vs 네이버 498대(+25.8%)",
+   "vlRat": {
+    "v": 271,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1035",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1035) buildingRatioInfo.floorAreaRatio (단지명 현대1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115001030003610001": {
+   "nm": "대림e편한세상",
+   "parking": {
+    "total": 361,
+    "ground": 230,
+    "under": 131,
+    "perHh": 0.87,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15788302, K-apt 단지명 화곡대림아파트, 지번 일치)",
+    "kaptCode": "A15788302",
+    "at": "2026-12-09"
+   }
+  },
+  "115001040014600000": {
+   "nm": "한강타운",
+   "parking": {
+    "total": 1074,
+    "ground": 561,
+    "under": 513,
+    "perHh": 1.08,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15780604, K-apt 단지명 한강타운아파트, 지번 일치)",
+    "kaptCode": "A15780604",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1033,
+     "url": "https://new.land.naver.com/complexes/1351"
+    }
+   },
+   "vlRat": {
+    "v": 209,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1351",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1351) buildingRatioInfo.floorAreaRatio (단지명 한강타운)",
+    "at": "2026-12-09"
+   }
+  },
+  "115301060000520332": {
+   "nm": "한효",
+   "parking": {
+    "total": 153,
+    "ground": 153,
+    "under": 0,
+    "perHh": 0.53,
+    "perHhBase": 290,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15282403, K-apt 단지명 고척한효, 지번 일치)",
+    "kaptCode": "A15282403",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 290,
+     "url": "https://new.land.naver.com/complexes/123"
+    }
+   },
+   "note": "주차 K-apt 153대 vs 네이버 290대(+89.5%) / 세대수 집계 차이(대장 315 / K-apt 290), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "115301060001410001": {
+   "nm": "서울가든",
+   "parking": {
+    "total": 547,
+    "ground": 547,
+    "under": 0,
+    "perHh": 0.77,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15282810, K-apt 단지명 고척서울가든, 지번 일치)",
+    "kaptCode": "A15282810",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 500,
+     "url": "https://new.land.naver.com/complexes/118"
+    }
+   },
+   "vlRat": {
+    "v": 231,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/118",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=118) buildingRatioInfo.floorAreaRatio (단지명 서울가든)",
+    "at": "2026-12-09"
+   }
+  },
+  "115301020000230000": {
+   "nm": "우성(23)",
+   "parking": {
+    "total": 288,
+    "ground": 288,
+    "under": 0,
+    "perHh": 0.84,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15283809, K-apt 단지명 구로우성, 지번 일치)",
+    "kaptCode": "A15283809",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 288,
+     "url": "https://new.land.naver.com/complexes/1072"
+    }
+   },
+   "vlRat": {
+    "v": 178,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1072",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1072) buildingRatioInfo.floorAreaRatio (단지명 구로우성)",
+    "at": "2026-12-09"
+   }
+  },
+  "115301020003140000": {
+   "nm": "극동",
+   "parking": {
+    "total": 258,
+    "ground": 258,
+    "under": 0,
+    "perHh": 0.52,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15285004, K-apt 단지명 구로극동, 지번 일치)",
+    "kaptCode": "A15285004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 198,
+     "url": "https://new.land.naver.com/complexes/130"
+    }
+   },
+   "note": "주차 K-apt 258대 vs 네이버 198대(-23.3%)",
+   "vlRat": {
+    "v": 373,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/130",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=130) buildingRatioInfo.floorAreaRatio (단지명 극동)",
+    "at": "2026-12-09"
+   }
+  },
+  "115301020012560000": {
+   "nm": "구로현대",
+   "parking": {
+    "total": 380,
+    "perHh": 0.64,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/125",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=125) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 250,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/125",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=125) buildingRatioInfo.floorAreaRatio (단지명 구로현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "115301070004720000": {
+   "nm": "두산",
+   "parking": {
+    "total": 526,
+    "ground": 126,
+    "under": 400,
+    "perHh": 0.94,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15209203, K-apt 단지명 개봉두산, 지번 일치)",
+    "kaptCode": "A15209203",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 561,
+     "url": "https://new.land.naver.com/complexes/113"
+    }
+   }
+  },
+  "115301020006850124": {
+   "nm": "중앙하이츠",
+   "parking": {
+    "total": 408,
+    "ground": 408,
+    "under": 0,
+    "perHh": 0.7,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15286806, K-apt 단지명 중앙구로하이츠, 지번 일치)",
+    "kaptCode": "A15286806",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 617,
+     "url": "https://new.land.naver.com/complexes/141"
+    }
+   },
+   "note": "주차 K-apt 408대 vs 네이버 617대(+51.2%)",
+   "vlRat": {
+    "v": 217,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/141",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=141) buildingRatioInfo.floorAreaRatio (단지명 중앙구로하이츠(685-124))",
+    "at": "2026-12-09"
+   }
+  },
+  "115301020006850070": {
+   "nm": "현대연예인",
+   "parking": {
+    "total": 450,
+    "ground": 450,
+    "under": 0,
+    "perHh": 0.61,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15286807, K-apt 단지명 구로현대연예인, 지번 일치)",
+    "kaptCode": "A15286807",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 450,
+     "url": "https://new.land.naver.com/complexes/147"
+    }
+   },
+   "vlRat": {
+    "v": 234,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/147",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=147) buildingRatioInfo.floorAreaRatio (단지명 현대연예인)",
+    "at": "2026-12-09"
+   }
+  },
+  "115301060000760055": {
+   "nm": "우성,현대아파트",
+   "parking": {
+    "total": 320,
+    "ground": 267,
+    "under": 53,
+    "perHh": 0.73,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15282608, K-apt 단지명 고척우성현대, 지번 일치)",
+    "kaptCode": "A15282608",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 217,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1063",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1063) buildingRatioInfo.floorAreaRatio (단지명 우성현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "115451030001090001": {
+   "nm": "무지개",
+   "parking": {
+    "total": 575,
+    "ground": 575,
+    "under": 0,
+    "perHh": 0.9,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15383905, K-apt 단지명 남서울 무지개, 지번 일치)",
+    "kaptCode": "A15383905",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 511,
+     "url": "https://new.land.naver.com/complexes/168"
+    }
+   }
+  },
+  "115451030003840012": {
+   "nm": "남서울건영2",
+   "parking": {
+    "total": 202,
+    "ground": 202,
+    "under": 0,
+    "perHh": 0.33,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15384603, K-apt 단지명 남서울건영2차, 지번 일치)",
+    "kaptCode": "A15384603",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 434,
+     "url": "https://new.land.naver.com/complexes/165"
+    }
+   },
+   "note": "주차 K-apt 202대 vs 네이버 434대(+114.9%)",
+   "vlRat": {
+    "v": 244,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/165",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=165) buildingRatioInfo.floorAreaRatio (단지명 건영2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601130000020006": {
+   "nm": "당산한양",
+   "parking": {
+    "total": 295,
+    "ground": 295,
+    "under": 0,
+    "perHh": 0.87,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15080204, K-apt 단지명 당산한양, 지번 일치)",
+    "kaptCode": "A15080204",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 295,
+     "url": "https://new.land.naver.com/complexes/687"
+    }
+   },
+   "vlRat": {
+    "v": 178,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/687",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=687) buildingRatioInfo.floorAreaRatio (단지명 한양)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000500000": {
+   "nm": "시범",
+   "parking": {
+    "total": 1297,
+    "ground": 1297,
+    "under": 0,
+    "perHh": 0.82,
+    "perHhBase": 1584,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15089421, K-apt 단지명 여의도시범아파트, 지번 일치)",
+    "kaptCode": "A15089421",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 1812 / K-apt 1584), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "115601100000300002": {
+   "nm": "삼부",
+   "parking": {
+    "total": 720,
+    "ground": 720,
+    "under": 0,
+    "perHh": 0.83,
+    "perHhBase": 866,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15001020, K-apt 단지명 여의도삼부, 지번 일치)",
+    "kaptCode": "A15001020",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 450 / K-apt 866), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "115601100000430004": {
+   "nm": "롯데캐슬아이비",
+   "parking": {
+    "total": 1081,
+    "ground": 0,
+    "under": 1081,
+    "perHh": 2.43,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15088915, K-apt 단지명 롯데캐슬아이비, 지번 일치)",
+    "kaptCode": "A15088915",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1081,
+     "url": "https://new.land.naver.com/complexes/10262"
+    }
+   }
+  },
+  "115601330006960000": {
+   "nm": "우성1",
+   "parking": {
+    "total": 270,
+    "ground": 270,
+    "under": 0,
+    "perHh": 0.62,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15081503, K-apt 단지명 대림우성, 도로명 일치)",
+    "kaptCode": "A15081503",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 261,
+     "url": "https://new.land.naver.com/complexes/694"
+    }
+   },
+   "vlRat": {
+    "v": 159,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/694",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=694) buildingRatioInfo.floorAreaRatio (단지명 우성1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601320045180000": {
+   "nm": "우성2",
+   "parking": {
+    "total": 870,
+    "perHh": 1.2,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/721",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=721) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 180,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/721",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=721) buildingRatioInfo.floorAreaRatio (단지명 신길우성2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000320000": {
+   "nm": "수정",
+   "parking": {
+    "total": 280,
+    "ground": 280,
+    "under": 0,
+    "perHh": 0.85,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15001009, K-apt 단지명 여의도수정, 지번 일치)",
+    "kaptCode": "A15001009",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 329,
+     "url": "https://new.land.naver.com/complexes/748"
+    }
+   }
+  },
+  "115601290000760000": {
+   "nm": "양평한신",
+   "parking": {
+    "total": 1290,
+    "ground": 455,
+    "under": 835,
+    "perHh": 1.06,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15010502, K-apt 단지명 양평한신, 지번 일치)",
+    "kaptCode": "A15010502",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1215,
+     "url": "https://new.land.naver.com/complexes/735"
+    }
+   }
+  },
+  "115601120001640000": {
+   "nm": "당산2가현대홈타운",
+   "parking": {
+    "total": 742,
+    "ground": 251,
+    "under": 491,
+    "perHh": 0.95,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15004202, K-apt 단지명 당산2가현대, 지번 일치)",
+    "kaptCode": "A15004202",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 740,
+     "url": "https://new.land.naver.com/complexes/688"
+    }
+   }
+  },
+  "115601150000070002": {
+   "nm": "유원제일2차",
+   "parking": {
+    "total": 420,
+    "ground": 420,
+    "under": 0,
+    "perHh": 1.02,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15004505, K-apt 단지명 당산유원제일2차, 지번 일치)",
+    "kaptCode": "A15004505",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 492,
+     "url": "https://new.land.naver.com/complexes/683"
+    }
+   },
+   "vlRat": {
+    "v": 199,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/683",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=683) buildingRatioInfo.floorAreaRatio (단지명 유원제일2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000520000": {
+   "nm": "은하",
+   "parking": {
+    "total": 303,
+    "ground": 303,
+    "under": 0,
+    "perHh": 0.84,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15089510, K-apt 단지명 여의도은하, 지번 일치)",
+    "kaptCode": "A15089510",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 360,
+     "url": "https://new.land.naver.com/complexes/750"
+    }
+   }
+  },
+  "115601100000510000": {
+   "nm": "삼익",
+   "parking": {
+    "total": 372,
+    "ground": 372,
+    "under": 0,
+    "perHh": 1.03,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15089411, K-apt 단지명 여의도삼익, 지번 일치)",
+    "kaptCode": "A15089411",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 360,
+     "url": "https://new.land.naver.com/complexes/746"
+    }
+   }
+  },
+  "115601140000880000": {
+   "nm": "당산현대3차",
+   "parking": {
+    "total": 249,
+    "ground": 212,
+    "under": 37,
+    "perHh": 0.49,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15004406, K-apt 단지명 당산현대3차, 지번 일치)",
+    "kaptCode": "A15004406",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 450,
+     "url": "https://new.land.naver.com/complexes/691"
+    }
+   },
+   "note": "주차 K-apt 249대 vs 네이버 450대(+80.7%)",
+   "vlRat": {
+    "v": 248,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/691",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=691) buildingRatioInfo.floorAreaRatio (단지명 당산현대3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000300000": {
+   "nm": "목화",
+   "parking": {
+    "total": 180,
+    "ground": 180,
+    "under": 0,
+    "perHh": 0.58,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15088208, K-apt 단지명 여의도목화, 지번 일치)",
+    "kaptCode": "A15088208",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 156,
+     "url": "https://new.land.naver.com/complexes/743"
+    }
+   }
+  },
+  "115601330007850001": {
+   "nm": "현대1",
+   "parking": {
+    "total": 304,
+    "ground": 304,
+    "under": 0,
+    "perHh": 0.64,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15081604, K-apt 단지명 대림3동현대아파트, 지번 일치)",
+    "kaptCode": "A15081604",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 324,
+     "url": "https://new.land.naver.com/complexes/695"
+    }
+   },
+   "vlRat": {
+    "v": 286,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/695",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=695) buildingRatioInfo.floorAreaRatio (단지명 현대1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601320003650000": {
+   "nm": "우성1",
+   "parking": {
+    "total": 470,
+    "ground": 470,
+    "under": 0,
+    "perHh": 0.68,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15005303, K-apt 단지명 신길1차우성아파트, 지번 일치)",
+    "kaptCode": "A15005303",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1100,
+     "url": "https://new.land.naver.com/complexes/720"
+    }
+   },
+   "note": "주차 K-apt 470대 vs 네이버 1100대(+134.0%)",
+   "vlRat": {
+    "v": 176,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/720",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=720) buildingRatioInfo.floorAreaRatio (단지명 신길우성1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601140000940001": {
+   "nm": "당산삼성2차",
+   "parking": {
+    "total": 388,
+    "ground": 59,
+    "under": 329,
+    "perHh": 0.99,
+    "perHhBase": 392,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15004405, K-apt 단지명 당산2차삼성, 지번 일치)",
+    "kaptCode": "A15004405",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 392,
+     "url": "https://new.land.naver.com/complexes/677"
+    }
+   },
+   "note": "세대수 집계 차이(대장 434 / K-apt 392), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "115601320046560000": {
+   "nm": "우성3",
+   "parking": {
+    "total": 192,
+    "ground": 192,
+    "under": 0,
+    "perHh": 0.4,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15086004, K-apt 단지명 신길우성3차아파트, 지번 일치)",
+    "kaptCode": "A15086004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 477,
+     "url": "https://new.land.naver.com/complexes/722"
+    }
+   },
+   "note": "주차 K-apt 192대 vs 네이버 477대(+148.4%)",
+   "vlRat": {
+    "v": 176,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/722",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=722) buildingRatioInfo.floorAreaRatio (단지명 신길우성3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000420000": {
+   "nm": "한양",
+   "parking": {
+    "total": 621,
+    "ground": 621,
+    "under": 0,
+    "perHh": 1.06,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15088918, K-apt 단지명 여의도한양, 지번 일치)",
+    "kaptCode": "A15088918",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 588,
+     "url": "https://new.land.naver.com/complexes/754"
+    }
+   }
+  },
+  "115601210000770002": {
+   "nm": "문래공원한신",
+   "parking": {
+    "total": 208,
+    "ground": 208,
+    "under": 0,
+    "perHh": 0.57,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15083602, K-apt 단지명 문래공원한신, 지번 일치)",
+    "kaptCode": "A15083602",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 246,
+     "url": "https://new.land.naver.com/complexes/700"
+    }
+   },
+   "vlRat": {
+    "v": 234,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/700",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=700) buildingRatioInfo.floorAreaRatio (단지명 문래공원한신)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000360000": {
+   "nm": "롯데캐슬엠파이어",
+   "parking": {
+    "total": 935,
+    "ground": 0,
+    "under": 935,
+    "perHh": 2.3,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15088614, K-apt 단지명 롯데캐슬엠파이어, 지번 일치)",
+    "kaptCode": "A15088614",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1005,
+     "url": "https://new.land.naver.com/complexes/13147"
+    }
+   }
+  },
+  "115601100000280000": {
+   "nm": "광장",
+   "parking": {
+    "total": 819,
+    "ground": 819,
+    "under": 0,
+    "perHh": 1.1,
+    "perHhBase": 744,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15001019, K-apt 단지명 여의도광장, 지번 일치)",
+    "kaptCode": "A15001019",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 893,
+     "url": "https://new.land.naver.com/complexes/740"
+    }
+   },
+   "note": "세대수 집계 차이(대장 576 / K-apt 744), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 744 vs 대장 576(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 183,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/740",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=740) buildingRatioInfo.floorAreaRatio (단지명 광장)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000410000": {
+   "nm": "대교",
+   "parking": {
+    "total": 580,
+    "ground": 580,
+    "under": 0,
+    "perHh": 1.01,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15001016, K-apt 단지명 여의도대교, 지번 일치)",
+    "kaptCode": "A15001016",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 205,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/741",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=741) buildingRatioInfo.floorAreaRatio (단지명 대교)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601240000450000": {
+   "nm": "현대2차",
+   "parking": {
+    "total": 208,
+    "ground": 165,
+    "under": 43,
+    "perHh": 0.53,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15009607, K-apt 단지명 문래현대2차, 지번 일치)",
+    "kaptCode": "A15009607",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 390,
+     "url": "https://new.land.naver.com/complexes/711"
+    }
+   },
+   "note": "주차 K-apt 208대 vs 네이버 390대(+87.5%)",
+   "vlRat": {
+    "v": 251,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/711",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=711) buildingRatioInfo.floorAreaRatio (단지명 현대2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601320001020008": {
+   "nm": "우성4",
+   "parking": {
+    "total": 292,
+    "ground": 203,
+    "under": 89,
+    "perHh": 0.61,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15005001, K-apt 단지명 신길우성4차아파트, 지번 일치)",
+    "kaptCode": "A15005001",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 450,
+     "url": "https://new.land.naver.com/complexes/966"
+    }
+   },
+   "note": "주차 K-apt 292대 vs 네이버 450대(+54.1%)",
+   "vlRat": {
+    "v": 213,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/966",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=966) buildingRatioInfo.floorAreaRatio (단지명 신길우성4차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115601100000470000": {
+   "nm": "여의도자이",
+   "parking": {
+    "total": 1382,
+    "ground": 0,
+    "under": 1382,
+    "perHh": 2.38,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15076302, K-apt 단지명 여의도자이, 지번 일치)",
+    "kaptCode": "A15076302",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1129,
+     "url": "https://new.land.naver.com/complexes/22447"
+    }
+   },
+   "note": "주차 K-apt 1382대 vs 네이버 1129대(-18.3%)"
+  },
+  "115901090005650000": {
+   "nm": "우성1차",
+   "parking": {
+    "total": 1026,
+    "ground": 678,
+    "under": 348,
+    "perHh": 0.77,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15685206, K-apt 단지명 신대방우성1차, 지번 일치)",
+    "kaptCode": "A15685206",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1335,
+     "url": "https://new.land.naver.com/complexes/391"
+    }
+   },
+   "note": "주차 K-apt 1026대 vs 네이버 1335대(+30.1%)",
+   "vlRat": {
+    "v": 209,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/391",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=391) buildingRatioInfo.floorAreaRatio (단지명 우성1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "115901040004810000": {
+   "nm": "신동아",
+   "parking": {
+    "total": 492,
+    "ground": 357,
+    "under": 135,
+    "perHh": 0.64,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15606004, K-apt 단지명 본동신동아, 지번 일치)",
+    "kaptCode": "A15606004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 492,
+     "url": "https://new.land.naver.com/complexes/372"
+    }
+   },
+   "vlRat": {
+    "v": 237,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/372",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=372) buildingRatioInfo.floorAreaRatio (단지명 본동신동아)",
+    "at": "2026-12-09"
+   }
+  },
+  "115901050000280000": {
+   "nm": "한강현대",
+   "parking": {
+    "total": 696,
+    "ground": 569,
+    "under": 127,
+    "perHh": 0.72,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15685702, K-apt 단지명 흑석한강현대, 지번 일치)",
+    "kaptCode": "A15685702",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1920,
+     "url": "https://new.land.naver.com/complexes/401"
+    }
+   },
+   "note": "주차 K-apt 696대 vs 네이버 1920대(+175.9%)",
+   "vlRat": {
+    "v": 237,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/401",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=401) buildingRatioInfo.floorAreaRatio (단지명 한강현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "115901020004080000": {
+   "nm": "상도동삼호아파트",
+   "parking": {
+    "total": 432,
+    "perHh": 0.63,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/388",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=388) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버"
+  },
+  "115901070001690008": {
+   "nm": "대림(169-8)",
+   "parking": {
+    "total": 1200,
+    "ground": 1200,
+    "under": 0,
+    "perHh": 1.04,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15609005, K-apt 단지명 사당 대림아파트, 지번 일치)",
+    "kaptCode": "A15609005",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1152,
+     "url": "https://new.land.naver.com/complexes/375"
+    }
+   },
+   "vlRat": {
+    "v": 208,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/375",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=375) buildingRatioInfo.floorAreaRatio (단지명 대림)",
+    "at": "2026-12-09"
+   }
+  },
+  "115901080005000000": {
+   "nm": "성원",
+   "parking": {
+    "total": 464,
+    "ground": 232,
+    "under": 232,
+    "perHh": 0.95,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15681105, K-apt 단지명 대방성원, 지번 일치)",
+    "kaptCode": "A15681105",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 464,
+     "url": "https://new.land.naver.com/complexes/3561"
+    }
+   }
+  },
+  "116201020002550189": {
+   "nm": "현대",
+   "parking": {
+    "total": 169,
+    "ground": 115,
+    "under": 54,
+    "perHh": 0.5,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15186002, K-apt 단지명 대학동현대(구신림9동), 지번 일치)",
+    "kaptCode": "A15186002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 165,
+     "url": "https://new.land.naver.com/complexes/59"
+    }
+   },
+   "vlRat": {
+    "v": 269,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/59",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=59) buildingRatioInfo.floorAreaRatio (단지명 현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "116201020007460043": {
+   "nm": "건영1",
+   "parking": {
+    "total": 310,
+    "ground": 310,
+    "under": 0,
+    "perHh": 0.63,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15185704, K-apt 단지명 신림건영1차, 지번 일치)",
+    "kaptCode": "A15185704",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 492,
+     "url": "https://new.land.naver.com/complexes/52"
+    }
+   },
+   "note": "주차 K-apt 310대 vs 네이버 492대(+58.7%)",
+   "vlRat": {
+    "v": 204,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/52",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=52) buildingRatioInfo.floorAreaRatio (단지명 건영1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116201020016930000": {
+   "nm": "국제산장",
+   "parking": {
+    "total": 372,
+    "ground": 176,
+    "under": 196,
+    "perHh": 0.59,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15176701, K-apt 단지명 관악국제산장, 지번 일치)",
+    "kaptCode": "A15176701",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 630,
+     "url": "https://new.land.naver.com/complexes/50"
+    }
+   },
+   "note": "주차 K-apt 372대 vs 네이버 630대(+69.4%)"
+  },
+  "116201010001790058": {
+   "nm": "낙성대현대아파트",
+   "parking": {
+    "total": 224,
+    "ground": 224,
+    "under": 0,
+    "perHh": 0.89,
+    "perHhBase": 251,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15181602, K-apt 단지명 낙성대현대, 지번 일치)",
+    "kaptCode": "A15181602",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 300,
+     "url": "https://new.land.naver.com/complexes/46"
+    }
+   },
+   "note": "주차 K-apt 224대 vs 네이버 300대(+33.9%) / 세대수 집계 차이(대장 354 / K-apt 251), 주차 대/세대는 K-apt 세대수 기준 / 용적률 네이버 단지 세대수 251 vs 대장 354(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 223,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/46",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=46) buildingRatioInfo.floorAreaRatio (단지명 낙성대현대1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116201020016950000": {
+   "nm": "동부",
+   "parking": {
+    "total": 401,
+    "ground": 114,
+    "under": 287,
+    "perHh": 0.58,
+    "perHhBase": 688,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A15101101, K-apt 단지명 신림동부, 지번 일치)",
+    "kaptCode": "A15101101",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 600,
+     "url": "https://new.land.naver.com/complexes/63"
+    }
+   },
+   "note": "주차 K-apt 401대 vs 네이버 600대(+49.6%) / 세대수 집계 차이(대장 592 / K-apt 688), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "116501060000560003": {
+   "nm": "한신",
+   "parking": {
+    "total": 380,
+    "perHh": 0.7,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/517",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=517) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 237,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/517",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=517) buildingRatioInfo.floorAreaRatio (단지명 잠원한신)",
+    "at": "2026-12-09"
+   }
+  },
+  "116501070000600004": {
+   "nm": "반포미도",
+   "parking": {
+    "total": 1106,
+    "ground": 1006,
+    "under": 100,
+    "perHh": 0.88,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13704404, K-apt 단지명 반포미도아파트, 지번 일치)",
+    "kaptCode": "A13704404",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1356,
+     "url": "https://new.land.naver.com/complexes/444"
+    }
+   },
+   "vlRat": {
+    "v": 177,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/444",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=444) buildingRatioInfo.floorAreaRatio (단지명 반포미도1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116501010010150000": {
+   "nm": "임광",
+   "parking": {
+    "total": 277,
+    "ground": 277,
+    "under": 0,
+    "perHh": 0.66,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13785005, K-apt 단지명 방배임광1,2차, 지번 일치)",
+    "kaptCode": "A13785005",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 460,
+     "url": "https://new.land.naver.com/complexes/472"
+    }
+   },
+   "note": "주차 K-apt 277대 vs 네이버 460대(+66.1%)",
+   "vlRat": {
+    "v": 184,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/472",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=472) buildingRatioInfo.floorAreaRatio (단지명 임광1,2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116501060000730000": {
+   "nm": "신반포2",
+   "parking": {
+    "total": 1197,
+    "perHh": 0.76,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/531",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=531) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 199,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/531",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=531) buildingRatioInfo.floorAreaRatio (단지명 신반포2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116501070000600005": {
+   "nm": "반포미도2차아파트",
+   "parking": {
+    "total": 169,
+    "ground": 169,
+    "under": 0,
+    "perHh": 0.39,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13770105, K-apt 단지명 반포미도2차, 지번 일치)",
+    "kaptCode": "A13770105",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 435,
+     "url": "https://new.land.naver.com/complexes/445"
+    }
+   },
+   "note": "주차 K-apt 169대 vs 네이버 435대(+157.4%)",
+   "vlRat": {
+    "v": 200,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/445",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=445) buildingRatioInfo.floorAreaRatio (단지명 반포미도2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116501080016850003": {
+   "nm": "아크로비스타",
+   "parking": {
+    "total": 1911,
+    "ground": 3,
+    "under": 1908,
+    "perHh": 2.52,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13788206, K-apt 단지명 서초아크로비스타, 지번 일치)",
+    "kaptCode": "A13788206",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 2045,
+     "url": "https://new.land.naver.com/complexes/3104"
+    }
+   }
+  },
+  "116501080013460000": {
+   "nm": "현대아파트",
+   "parking": {
+    "total": 413,
+    "perHh": 1,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/840",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=840) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 196,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/840",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=840) buildingRatioInfo.floorAreaRatio (단지명 현대)",
+    "at": "2026-12-09"
+   }
+  },
+  "116501010007540001": {
+   "nm": "롯데캐슬헤론",
+   "parking": {
+    "total": 782,
+    "ground": 0,
+    "under": 782,
+    "perHh": 2.32,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13782803, K-apt 단지명 롯데캐슬헤론, 지번 일치)",
+    "kaptCode": "A13782803",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 782,
+     "url": "https://new.land.naver.com/complexes/25726"
+    }
+   }
+  },
+  "116501080013150000": {
+   "nm": "진흥아파트",
+   "parking": {
+    "total": 540,
+    "ground": 540,
+    "under": 0,
+    "perHh": 0.88,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13785604, K-apt 단지명 서초진흥, 지번 일치)",
+    "kaptCode": "A13785604",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 750,
+     "url": "https://new.land.naver.com/complexes/492"
+    }
+   },
+   "note": "주차 K-apt 540대 vs 네이버 750대(+38.9%)"
+  },
+  "116501060000700000": {
+   "nm": "신반포4",
+   "parking": {
+    "total": 930,
+    "ground": 930,
+    "under": 0,
+    "perHh": 0.77,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13790828, K-apt 단지명 신반포4차, 지번 일치)",
+    "kaptCode": "A13790828",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 930,
+     "url": "https://new.land.naver.com/complexes/532"
+    }
+   }
+  },
+  "116501020001540002": {
+   "nm": "우성",
+   "parking": {
+    "total": 747,
+    "perHh": 0.94,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/504",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=504) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 198,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/504",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=504) buildingRatioInfo.floorAreaRatio (단지명 양재우성)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801180004640000": {
+   "nm": "한신(개포)",
+   "parking": {
+    "total": 370,
+    "ground": 370,
+    "under": 0,
+    "perHh": 0.6,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13527016, K-apt 단지명 도곡개포한신아파트, 지번 일치)",
+    "kaptCode": "A13527016",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 930,
+     "url": "https://new.land.naver.com/complexes/304"
+    }
+   },
+   "note": "주차 K-apt 370대 vs 네이버 930대(+151.4%)",
+   "vlRat": {
+    "v": 145,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/304",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=304) buildingRatioInfo.floorAreaRatio (단지명 개포한신)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801010007200025": {
+   "nm": "대우디오빌",
+   "parking": {
+    "total": 338,
+    "ground": 10,
+    "under": 328,
+    "perHh": 0.74,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13592002, K-apt 단지명 대우디오빌역삼, 지번 일치)",
+    "kaptCode": "A13592002",
+    "at": "2026-12-09"
+   }
+  },
+  "116801100004430000": {
+   "nm": "현대3차(61~64동)",
+   "parking": {
+    "total": 864,
+    "perHh": 2,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/705",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=705) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버, 네이버 주차대수가 세대수의 정수배(입력값 확인 필요)",
+   "vlRat": {
+    "v": 225,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/705",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=705) buildingRatioInfo.floorAreaRatio (단지명 현대3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801180004670017": {
+   "nm": "타워팰리스2",
+   "parking": {
+    "total": 2276,
+    "ground": 0,
+    "under": 2276,
+    "perHh": 2.8,
+    "perHhBase": 813,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13585402, K-apt 단지명 타워팰리스2차, 지번 일치)",
+    "kaptCode": "A13585402",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 2376,
+     "url": "https://new.land.naver.com/complexes/3039"
+    }
+   },
+   "note": "세대수 집계 차이(대장 450 / K-apt 813), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "116801180009340010": {
+   "nm": "도곡우성아파트",
+   "parking": {
+    "total": 330,
+    "ground": 330,
+    "under": 0,
+    "perHh": 0.85,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13527010, K-apt 단지명 도곡우성아파트, 지번 일치)",
+    "kaptCode": "A13527010",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 468,
+     "url": "https://new.land.naver.com/complexes/363"
+    }
+   },
+   "note": "주차 K-apt 330대 vs 네이버 468대(+41.8%)",
+   "vlRat": {
+    "v": 179,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/363",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=363) buildingRatioInfo.floorAreaRatio (단지명 도곡우성)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801140007180000": {
+   "nm": "샘터마을",
+   "parking": {
+    "total": 897,
+    "ground": 335,
+    "under": 562,
+    "perHh": 1.43,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13523004, K-apt 단지명 일원샘터마을, 지번 일치)",
+    "kaptCode": "A13523004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 950,
+     "url": "https://new.land.naver.com/complexes/874"
+    }
+   }
+  },
+  "116801060005060000": {
+   "nm": "선경1차(1동-7동)",
+   "parking": {
+    "total": 1530,
+    "ground": 1530,
+    "under": 0,
+    "perHh": 1.48,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13583604, K-apt 단지명 대치선경, 지번 일치)",
+    "kaptCode": "A13583604",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1661,
+     "url": "https://new.land.naver.com/complexes/154"
+    }
+   },
+   "vlRat": {
+    "v": 179,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/154",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=154) buildingRatioInfo.floorAreaRatio (단지명 선경1,2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801060003160000": {
+   "nm": "은마",
+   "parking": {
+    "total": 3021,
+    "ground": 3021,
+    "under": 0,
+    "perHh": 0.68,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13583507, K-apt 단지명 은마, 지번 일치)",
+    "kaptCode": "A13583507",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 3021,
+     "url": "https://new.land.naver.com/complexes/236"
+    }
+   },
+   "vlRat": {
+    "v": 204,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/236",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=236) buildingRatioInfo.floorAreaRatio (단지명 은마)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801140007110000": {
+   "nm": "수서",
+   "parking": {
+    "total": 503,
+    "ground": 379,
+    "under": 124,
+    "perHh": 0.23,
+    "perHhBase": 2214,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13593802, K-apt 단지명 수서1-1단지아파트, 지번 일치)",
+    "kaptCode": "A13593802",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 2934 / K-apt 2214), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "116801140007190000": {
+   "nm": "푸른마을아파트101동~111동",
+   "parking": {
+    "total": 691,
+    "ground": 385,
+    "under": 306,
+    "perHh": 0.74,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13594203, K-apt 단지명 푸른마을아파트, 지번 일치)",
+    "kaptCode": "A13594203",
+    "at": "2026-12-09"
+   }
+  },
+  "116801100004900000": {
+   "nm": "한양1차(영동한양)",
+   "parking": {
+    "total": 941,
+    "ground": 941,
+    "under": 0,
+    "perHh": 0.76,
+    "perHhBase": 1232,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13551103, K-apt 단지명 압구정한양아파트제1단지, 지번 일치)",
+    "kaptCode": "A13551103",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 561,
+     "url": "https://new.land.naver.com/complexes/494"
+    }
+   },
+   "note": "주차 K-apt 941대 vs 네이버 561대(-40.4%) / 세대수 집계 차이(대장 936 / K-apt 1232), 주차 대/세대는 K-apt 세대수 기준",
+   "vlRat": {
+    "v": 211,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/494",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=494) buildingRatioInfo.floorAreaRatio (단지명 영동한양1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801030001850000": {
+   "nm": "개포주공6단지",
+   "parking": {
+    "total": 800,
+    "ground": 800,
+    "under": 0,
+    "perHh": 0.75,
+    "perHhBase": 1060,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13599303, K-apt 단지명 개포주공6단지, 지번 일치)",
+    "kaptCode": "A13599303",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 300,
+     "url": "https://new.land.naver.com/complexes/1303"
+    }
+   },
+   "note": "주차 K-apt 800대 vs 네이버 300대(-62.5%) / 세대수 집계 차이(대장 1960 / K-apt 1060), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "116801100003970000": {
+   "nm": "미성2차",
+   "parking": {
+    "total": 667,
+    "ground": 333,
+    "under": 334,
+    "perHh": 0.73,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13511003, K-apt 단지명 압구정미성2차, 지번 일치)",
+    "kaptCode": "A13511003",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1093,
+     "url": "https://new.land.naver.com/complexes/742"
+    }
+   },
+   "note": "주차 K-apt 667대 vs 네이버 1093대(+63.9%)"
+  },
+  "116801100004810000": {
+   "nm": "현대8차(성수현대:91~95동)",
+   "parking": {
+    "total": 465,
+    "ground": 465,
+    "under": 0,
+    "perHh": 0.9,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13511201, K-apt 단지명 압구정현대8차, 지번 일치)",
+    "kaptCode": "A13511201",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 173,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/8617",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=8617) buildingRatioInfo.floorAreaRatio (단지명 현대8차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801180009630000": {
+   "nm": "럭키(963)",
+   "parking": {
+    "total": 1077,
+    "ground": 658,
+    "under": 419,
+    "perHh": 0.98,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13585804, K-apt 단지명 역삼럭키, 지번 일치)",
+    "kaptCode": "A13585804",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1077,
+     "url": "https://new.land.naver.com/complexes/329"
+    }
+   }
+  },
+  "116801150007080000": {
+   "nm": "삼익",
+   "parking": {
+    "total": 398,
+    "ground": 398,
+    "under": 0,
+    "perHh": 0.62,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13522003, K-apt 단지명 수서삼익, 지번 일치)",
+    "kaptCode": "A13522003",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 650,
+     "url": "https://new.land.naver.com/complexes/668"
+    }
+   },
+   "note": "주차 K-apt 398대 vs 네이버 650대(+63.3%)"
+  },
+  "116801100004890000": {
+   "nm": "한양3",
+   "parking": {
+    "total": 156,
+    "perHh": 0.5,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/497",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=497) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 198,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/497",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=497) buildingRatioInfo.floorAreaRatio (단지명 한양3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801100003690001": {
+   "nm": "현대1차(12,13,21,22,31,32,33동)",
+   "parking": {
+    "total": 720,
+    "perHh": 0.75,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/712",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=712) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 224,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/712",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=712) buildingRatioInfo.floorAreaRatio (단지명 현대1,2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801100004560000": {
+   "nm": "현대6차(78~81,83,84,86,87동)",
+   "parking": {
+    "total": 1120,
+    "perHh": 0.84,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/724",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=724) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 210,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/724",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=724) buildingRatioInfo.floorAreaRatio (단지명 현대6,7차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801150007470000": {
+   "nm": "삼성",
+   "parking": {
+    "total": 764,
+    "ground": 168,
+    "under": 596,
+    "perHh": 1.12,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13522004, K-apt 단지명 수서삼성, 지번 일치)",
+    "kaptCode": "A13522004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 764,
+     "url": "https://new.land.naver.com/complexes/8203"
+    }
+   }
+  },
+  "116801050000160002": {
+   "nm": "삼성동힐스테이트 1단지",
+   "parking": {
+    "total": 1514,
+    "ground": 0,
+    "under": 1514,
+    "perHh": 1.32,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13509012, K-apt 단지명 삼성힐스테이트1단지, 지번 일치)",
+    "kaptCode": "A13509012",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1529,
+     "url": "https://new.land.naver.com/complexes/24009"
+    }
+   },
+   "vlRat": {
+    "v": 276,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/24009",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=24009) buildingRatioInfo.floorAreaRatio (단지명 삼성힐스테이트1단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801140007160000": {
+   "nm": "목련타운",
+   "parking": {
+    "total": 963,
+    "ground": 432,
+    "under": 531,
+    "perHh": 1.48,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13523005, K-apt 단지명 일원목련타운, 지번 일치)",
+    "kaptCode": "A13523005",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 975,
+     "url": "https://new.land.naver.com/complexes/979"
+    }
+   }
+  },
+  "116801060008910006": {
+   "nm": "테헤란로대우아이빌(891-6)",
+   "parking": {
+    "total": 280,
+    "ground": 0,
+    "under": 280,
+    "perHh": 0.75,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13528005, K-apt 단지명 테헤란로대우아이빌, 지번 일치)",
+    "kaptCode": "A13528005",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 280,
+     "url": "https://new.land.naver.com/complexes/9579"
+    }
+   }
+  },
+  "116801080001050000": {
+   "nm": "동현아파트1~6",
+   "parking": {
+    "total": 580,
+    "ground": 580,
+    "under": 0,
+    "perHh": 1.06,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13582002, K-apt 단지명 논현동현, 지번 일치)",
+    "kaptCode": "A13582002",
+    "at": "2026-12-09"
+   }
+  },
+  "116801030006520000": {
+   "nm": "개포우성3차",
+   "parking": {
+    "total": 419,
+    "ground": 419,
+    "under": 0,
+    "perHh": 1.03,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13524004, K-apt 단지명 개포우성3차, 지번 일치)",
+    "kaptCode": "A13524004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 450,
+     "url": "https://new.land.naver.com/complexes/667"
+    }
+   },
+   "vlRat": {
+    "v": 179,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/667",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=667) buildingRatioInfo.floorAreaRatio (단지명 우성3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801030006540000": {
+   "nm": "현대2",
+   "parking": {
+    "total": 500,
+    "ground": 500,
+    "under": 0,
+    "perHh": 0.9,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13524006, K-apt 단지명 개포2차 현대아파트, 지번 일치)",
+    "kaptCode": "A13524006",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 800,
+     "url": "https://new.land.naver.com/complexes/1321"
+    }
+   },
+   "note": "주차 K-apt 500대 vs 네이버 800대(+60.0%)",
+   "vlRat": {
+    "v": 156,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1321",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1321) buildingRatioInfo.floorAreaRatio (단지명 현대2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801080000220000": {
+   "nm": "신동아(22)",
+   "parking": {
+    "total": 684,
+    "ground": 226,
+    "under": 458,
+    "perHh": 1.06,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13501004, K-apt 단지명 논현신동아, 지번 일치)",
+    "kaptCode": "A13501004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 684,
+     "url": "https://new.land.naver.com/complexes/18"
+    }
+   }
+  },
+  "117101020000110000": {
+   "nm": "장미2",
+   "parking": {
+    "total": 1302,
+    "perHh": 1,
+    "perHhBase": 1302,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/3754",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=3754) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버, 네이버 주차대수가 세대수의 정수배(입력값 확인 필요) / 세대수 집계 차이(대장 1422 / 네이버 1302), 주차 대/세대는 네이버 세대수 기준"
+  },
+  "117101070001400000": {
+   "nm": "가락(1차)쌍용아파트",
+   "parking": {
+    "total": 2022,
+    "ground": 414,
+    "under": 1608,
+    "perHh": 0.98,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13880806, K-apt 단지명 가락쌍용1차, 지번 일치)",
+    "kaptCode": "A13880806",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 2022,
+     "url": "https://new.land.naver.com/complexes/598"
+    }
+   }
+  },
+  "117101030005060000": {
+   "nm": "동아한가람1",
+   "parking": {
+    "total": 668,
+    "ground": 269,
+    "under": 399,
+    "perHh": 0.85,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13887302, K-apt 단지명 풍납동아한가람, 지번 일치)",
+    "kaptCode": "A13887302",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 782,
+     "url": "https://new.land.naver.com/complexes/643"
+    }
+   },
+   "vlRat": {
+    "v": 342,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/643",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=643) buildingRatioInfo.floorAreaRatio (단지명 동아한가람)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101010000270000": {
+   "nm": "주공아파트 5단지",
+   "parking": {
+    "total": 2411,
+    "perHh": 0.61,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/639",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=639) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버",
+   "vlRat": {
+    "v": 138,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/639",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=639) buildingRatioInfo.floorAreaRatio (단지명 잠실주공5단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101110000890000": {
+   "nm": "올림픽선수기자촌1단지",
+   "parking": {
+    "total": 5003,
+    "ground": 1815,
+    "under": 3188,
+    "perHh": 0.9,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13805002, K-apt 단지명 올림픽선수기자촌아파트, 지번 일치)",
+    "kaptCode": "A13805002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 5540,
+     "url": "https://new.land.naver.com/complexes/634"
+    }
+   },
+   "vlRat": {
+    "v": 137,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/634",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=634) buildingRatioInfo.floorAreaRatio (단지명 올림픽선수기자촌)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101080001500000": {
+   "nm": "올림픽훼밀리타운",
+   "parking": {
+    "total": 4245,
+    "ground": 3956,
+    "under": 289,
+    "perHh": 0.94,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13820201, K-apt 단지명 올림픽훼밀리타운, 지번 일치)",
+    "kaptCode": "A13820201",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 4494,
+     "url": "https://new.land.naver.com/complexes/610"
+    }
+   },
+   "vlRat": {
+    "v": 194,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/610",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=610) buildingRatioInfo.floorAreaRatio (단지명 올림픽훼밀리타운)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101010000860000": {
+   "nm": "아시아선수촌아파트",
+   "parking": {
+    "total": 1379,
+    "ground": 659,
+    "under": 720,
+    "perHh": 1.02,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13822701, K-apt 단지명 잠실아시아선수촌, 지번 일치)",
+    "kaptCode": "A13822701",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1492,
+     "url": "https://new.land.naver.com/complexes/635"
+    }
+   },
+   "vlRat": {
+    "v": 152,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/635",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=635) buildingRatioInfo.floorAreaRatio (단지명 아시아선수촌)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101130002940000": {
+   "nm": "거여5단지",
+   "parking": {
+    "total": 446,
+    "ground": 107,
+    "under": 339,
+    "perHh": 0.74,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13811205, K-apt 단지명 거여5단지, 지번 일치)",
+    "kaptCode": "A13811205",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 470,
+     "url": "https://new.land.naver.com/complexes/952"
+    }
+   }
+  },
+  "117101010001010001": {
+   "nm": "우성아파트",
+   "parking": {
+    "total": 1000,
+    "ground": 1000,
+    "under": 0,
+    "perHh": 0.54,
+    "perHhBase": 1842,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13822702, K-apt 단지명 잠실우성1,2,3차, 지번 일치)",
+    "kaptCode": "A13822702",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 1512 / K-apt 1842), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "117101020000070018": {
+   "nm": "롯데캐슬골드",
+   "parking": {
+    "total": 1524,
+    "ground": 0,
+    "under": 1524,
+    "perHh": 3.81,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13872502, K-apt 단지명 롯데캐슬골드, 지번 일치)",
+    "kaptCode": "A13872502",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1524,
+     "url": "https://new.land.naver.com/complexes/12951"
+    }
+   }
+  },
+  "117101040001190000": {
+   "nm": "한양아파트",
+   "parking": {
+    "total": 374,
+    "ground": 374,
+    "under": 0,
+    "perHh": 0.65,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13885102, K-apt 단지명 한양아파트, 지번 일치)",
+    "kaptCode": "A13885102",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 748,
+     "url": "https://new.land.naver.com/complexes/383"
+    }
+   },
+   "note": "주차 K-apt 374대 vs 네이버 748대(+100.0%)",
+   "vlRat": {
+    "v": 157,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/383",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=383) buildingRatioInfo.floorAreaRatio (단지명 한양1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101110002170000": {
+   "nm": "대림",
+   "parking": {
+    "total": 511,
+    "ground": 511,
+    "under": 0,
+    "perHh": 1.03,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13805001, K-apt 단지명 방이대림가락, 지번 일치)",
+    "kaptCode": "A13805001",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 720,
+     "url": "https://new.land.naver.com/complexes/611"
+    }
+   },
+   "note": "주차 K-apt 511대 vs 네이버 720대(+40.9%)",
+   "vlRat": {
+    "v": 176,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/611",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=611) buildingRatioInfo.floorAreaRatio (단지명 대림가락(방이대림))",
+    "at": "2026-12-09"
+   }
+  },
+  "117101040001510000": {
+   "nm": "2차한양아파트",
+   "parking": {
+    "total": 862,
+    "ground": 862,
+    "under": 0,
+    "perHh": 1.16,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13885304, K-apt 단지명 송파한양2차, 지번 일치)",
+    "kaptCode": "A13885304",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 744,
+     "url": "https://new.land.naver.com/complexes/618"
+    }
+   },
+   "vlRat": {
+    "v": 165,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/618",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=618) buildingRatioInfo.floorAreaRatio (단지명 한양2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101130000460000": {
+   "nm": "현대3차",
+   "parking": {
+    "total": 198,
+    "ground": 137,
+    "under": 61,
+    "perHh": 0.65,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13881302, K-apt 단지명 거여현대3차, 지번 일치)",
+    "kaptCode": "A13881302",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 232,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/357",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=357) buildingRatioInfo.floorAreaRatio (단지명 현대3차)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101110002120008": {
+   "nm": "코오롱아파트",
+   "parking": {
+    "total": 593,
+    "ground": 427,
+    "under": 166,
+    "perHh": 0.78,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13883602, K-apt 단지명 방이코오롱, 지번 일치)",
+    "kaptCode": "A13883602",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 758,
+     "url": "https://new.land.naver.com/complexes/612"
+    }
+   },
+   "note": "주차 K-apt 593대 vs 네이버 758대(+27.8%)",
+   "vlRat": {
+    "v": 248,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/612",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=612) buildingRatioInfo.floorAreaRatio (단지명 코오롱)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101130006960000": {
+   "nm": "e편한세상송파파크센트럴",
+   "parking": {
+    "total": 1479,
+    "ground": 0,
+    "under": 1479,
+    "perHh": 1.23,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A10024787, K-apt 단지명 이편한세상 송파파크센트럴, 지번 일치)",
+    "kaptCode": "A10024787",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1479,
+     "url": "https://new.land.naver.com/complexes/119875"
+    }
+   },
+   "vlRat": {
+    "v": 276,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/119875",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=119875) buildingRatioInfo.floorAreaRatio (단지명 e편한세상송파파크센트럴)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101080000030000": {
+   "nm": "문정가락현대1차",
+   "parking": {
+    "total": 340,
+    "ground": 340,
+    "under": 0,
+    "perHh": 0.66,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13820004, K-apt 단지명 가락1차현대아파트, 지번 일치)",
+    "kaptCode": "A13820004",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 462,
+     "url": "https://new.land.naver.com/complexes/365"
+    }
+   },
+   "note": "주차 K-apt 340대 vs 네이버 462대(+35.9%)",
+   "vlRat": {
+    "v": 179,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/365",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=365) buildingRatioInfo.floorAreaRatio (단지명 현대1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101070001920000": {
+   "nm": "극동",
+   "parking": {
+    "total": 363,
+    "ground": 363,
+    "under": 0,
+    "perHh": 0.65,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13816202, K-apt 단지명 가락극동, 지번 일치)",
+    "kaptCode": "A13816202",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 1110,
+     "url": "https://new.land.naver.com/complexes/593"
+    }
+   },
+   "note": "주차 K-apt 363대 vs 네이버 1110대(+205.8%)",
+   "vlRat": {
+    "v": 179,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/593",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=593) buildingRatioInfo.floorAreaRatio (단지명 극동)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101070001380000": {
+   "nm": "가락미륭아파트",
+   "parking": {
+    "total": 348,
+    "ground": 348,
+    "under": 0,
+    "perHh": 0.8,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13880701, K-apt 단지명 가락미륭아파트, 지번 일치)",
+    "kaptCode": "A13880701",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 217,
+     "url": "https://new.land.naver.com/complexes/596"
+    }
+   },
+   "note": "주차 K-apt 348대 vs 네이버 217대(-37.6%)"
+  },
+  "117101010003200000": {
+   "nm": "우성4차",
+   "parking": {
+    "total": 568,
+    "ground": 568,
+    "under": 0,
+    "perHh": 1.02,
+    "perHhBase": 555,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13822902, K-apt 단지명 잠실우성4차, 지번 일치)",
+    "kaptCode": "A13822902",
+    "at": "2026-12-09"
+   },
+   "note": "세대수 집계 차이(대장 606 / K-apt 555), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "117101070000800000": {
+   "nm": "성원상떼빌",
+   "parking": {
+    "total": 565,
+    "ground": 0,
+    "under": 565,
+    "perHh": 1.74,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13895501, K-apt 단지명 송파성원상떼빌, 지번 일치)",
+    "kaptCode": "A13895501",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 533,
+     "url": "https://new.land.naver.com/complexes/12948"
+    }
+   }
+  },
+  "117101040001660000": {
+   "nm": "가락삼익맨숀",
+   "parking": {
+    "total": 523,
+    "ground": 523,
+    "under": 0,
+    "perHh": 0.56,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13885306, K-apt 단지명 가락삼익맨숀, 지번 일치)",
+    "kaptCode": "A13885306",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 523,
+     "url": "https://new.land.naver.com/complexes/615"
+    }
+   },
+   "vlRat": {
+    "v": 179,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/615",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=615) buildingRatioInfo.floorAreaRatio (단지명 가락삼익맨숀)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101070001760000": {
+   "nm": "삼환",
+   "parking": {
+    "total": 544,
+    "ground": 544,
+    "under": 0,
+    "perHh": 0.84,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13881103, K-apt 단지명 삼환가락, 지번 일치)",
+    "kaptCode": "A13881103",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 453,
+     "url": "https://new.land.naver.com/complexes/597"
+    }
+   },
+   "note": "주차 K-apt 544대 vs 네이버 453대(-16.7%)",
+   "vlRat": {
+    "v": 178,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/597",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=597) buildingRatioInfo.floorAreaRatio (단지명 삼환가락)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101070000950001": {
+   "nm": "가락금호아파트",
+   "parking": {
+    "total": 738,
+    "ground": 120,
+    "under": 618,
+    "perHh": 0.81,
+    "perHhBase": 915,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13880407, K-apt 단지명 가락금호, 지번 일치)",
+    "kaptCode": "A13880407",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 735,
+     "url": "https://new.land.naver.com/complexes/594"
+    }
+   },
+   "note": "세대수 집계 차이(대장 978 / K-apt 915), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "117101120001650000": {
+   "nm": "상아2차아파트",
+   "parking": {
+    "total": 276,
+    "ground": 276,
+    "under": 0,
+    "perHh": 0.37,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13886009, K-apt 단지명 상아2차아파트, 지번 일치)",
+    "kaptCode": "A13886009",
+    "at": "2026-12-09"
+   },
+   "vlRat": {
+    "v": 249,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/628",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=628) buildingRatioInfo.floorAreaRatio (단지명 상아2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101120000020000": {
+   "nm": "대림",
+   "parking": {
+    "total": 765,
+    "perHh": 1.02,
+    "perHhBase": 749,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/626",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=626) parkingInfo.totalParkingCount",
+    "at": "2026-12-09"
+   },
+   "note": "주차 K-apt 단지 미확인 → 네이버 / 세대수 집계 차이(대장 480 / 네이버 749), 주차 대/세대는 네이버 세대수 기준 / 용적률 네이버 단지 세대수 749 vs 대장 480(지번·준공연도 일치)",
+   "vlRat": {
+    "v": 210,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/626",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=626) buildingRatioInfo.floorAreaRatio (단지명 대림)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101040001610000": {
+   "nm": "미성맨션",
+   "parking": {
+    "total": 289,
+    "ground": 289,
+    "under": 0,
+    "perHh": 0.76,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13885303, K-apt 단지명 송파미성, 지번 일치)",
+    "kaptCode": "A13885303",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 567,
+     "url": "https://new.land.naver.com/complexes/614"
+    }
+   },
+   "note": "주차 K-apt 289대 vs 네이버 567대(+96.2%)",
+   "vlRat": {
+    "v": 178,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/614",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=614) buildingRatioInfo.floorAreaRatio (단지명 미성맨션)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101080000720003": {
+   "nm": "건영1",
+   "parking": {
+    "total": 453,
+    "ground": 218,
+    "under": 235,
+    "perHh": 0.83,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13820005, K-apt 단지명 문정건영, 지번 일치)",
+    "kaptCode": "A13820005",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 545,
+     "url": "https://new.land.naver.com/complexes/608"
+    }
+   },
+   "vlRat": {
+    "v": 254,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/608",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=608) buildingRatioInfo.floorAreaRatio (단지명 건영)",
+    "at": "2026-12-09"
+   }
+  },
+  "117101020000070014": {
+   "nm": "잠실더샵스타파크",
+   "parking": {
+    "total": 590,
+    "ground": 3,
+    "under": 587,
+    "perHh": 2.77,
+    "perHhBase": 213,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13824002, K-apt 단지명 잠실더샵스타파크, 지번 일치)",
+    "kaptCode": "A13824002",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 801,
+     "url": "https://new.land.naver.com/complexes/26774"
+    }
+   },
+   "note": "주차 K-apt 590대 vs 네이버 801대(+35.8%) / 세대수 집계 차이(대장 363 / K-apt 213), 주차 대/세대는 K-apt 세대수 기준"
+  },
+  "117401010000420000": {
+   "nm": "명일우성",
+   "parking": {
+    "total": 640,
+    "ground": 640,
+    "under": 0,
+    "perHh": 1.12,
+    "src": "K-apt",
+    "url": "https://www.k-apt.go.kr/web/main/index.do",
+    "path": "공공데이터포털 국토교통부_공동주택 기본 정보제공 서비스 API(AptBasisInfoServiceV5/getAphusDtlInfoV5) kaptdPcnt(지상)+kaptdPcntu(지하) = K-apt 관리시설정보 '주차대수' (단지코드 A13482505, K-apt 단지명 명일동우성, 지번 일치)",
+    "kaptCode": "A13482505",
+    "at": "2026-12-09",
+    "alt": {
+     "src": "네이버부동산",
+     "total": 600,
+     "url": "https://new.land.naver.com/complexes/1313"
+    }
+   }
+  },
+  "112001140007060000": {
+   "nm": "쌍용",
+   "vlRat": {
+    "v": 288,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/556",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=556) buildingRatioInfo.floorAreaRatio (단지명 쌍용)",
+    "at": "2026-12-09"
+   },
+   "note": "용적률 네이버 단지 세대수 777 vs 대장 840(지번·준공연도 일치)"
+  },
+  "112001080001000000": {
+   "nm": "대림(1차)",
+   "vlRat": {
+    "v": 208,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/569",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=569) buildingRatioInfo.floorAreaRatio (단지명 대림1차)",
+    "at": "2026-12-09"
+   },
+   "note": "용적률 네이버 단지 세대수 855 vs 대장 976(지번·준공연도 일치)"
+  },
+  "112151050006950000": {
+   "nm": "한양",
+   "vlRat": {
+    "v": 156,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/100",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=100) buildingRatioInfo.floorAreaRatio (단지명 자양한양)",
+    "at": "2026-12-09"
+   }
+  },
+  "112601010004940000": {
+   "nm": "용마금호타운",
+   "vlRat": {
+    "v": 257,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/834",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=834) buildingRatioInfo.floorAreaRatio (단지명 용마금호타운)",
+    "at": "2026-12-09"
+   }
+  },
+  "113051030005530061": {
+   "nm": "극동",
+   "vlRat": {
+    "v": 331,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1343",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1343) buildingRatioInfo.floorAreaRatio (단지명 극동)",
+    "at": "2026-12-09"
+   },
+   "note": "용적률 네이버 단지 세대수 574 vs 대장 631(지번·준공연도 일치)"
+  },
+  "113051020002340000": {
+   "nm": "주공4단지",
+   "vlRat": {
+    "v": 140,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1302",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1302) buildingRatioInfo.floorAreaRatio (단지명 번동주공4단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113201060007010015": {
+   "nm": "거성학마을아파트",
+   "vlRat": {
+    "v": 339,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/268",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=268) buildingRatioInfo.floorAreaRatio (단지명 거성학마을)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050006390000": {
+   "nm": "보람아파트",
+   "vlRat": {
+    "v": 197,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/186",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=186) buildingRatioInfo.floorAreaRatio (단지명 보람)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050007200000": {
+   "nm": "상계주공6(고층)",
+   "vlRat": {
+    "v": 193,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/920",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=920) buildingRatioInfo.floorAreaRatio (단지명 상계주공6단지)",
+    "at": "2026-12-09"
+   },
+   "note": "네이버 단지 대표지번 728-3(대상 720), 좌표 101m·세대수·준공연도 일치로 같은 단지 판단"
+  },
+  "113501050006660000": {
+   "nm": "상계주공10(고층)",
+   "vlRat": {
+    "v": 169,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/72",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=72) buildingRatioInfo.floorAreaRatio (단지명 상계주공10단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050007660001": {
+   "nm": "미도",
+   "vlRat": {
+    "v": 229,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/183",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=183) buildingRatioInfo.floorAreaRatio (단지명 미도)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501040002730000": {
+   "nm": "장미(시영6)",
+   "vlRat": {
+    "v": 192,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/262",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=262) buildingRatioInfo.floorAreaRatio (단지명 장미)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050001730001": {
+   "nm": "벽산",
+   "vlRat": {
+    "v": 274,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/184",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=184) buildingRatioInfo.floorAreaRatio (단지명 벽산)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050006700000": {
+   "nm": "상계주공9(고층)",
+   "vlRat": {
+    "v": 207,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/206",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=206) buildingRatioInfo.floorAreaRatio (단지명 상계주공9단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050006260000": {
+   "nm": "상계주공14(고층)",
+   "vlRat": {
+    "v": 147,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/199",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=199) buildingRatioInfo.floorAreaRatio (단지명 상계주공14단지)",
+    "at": "2026-12-09"
+   },
+   "note": "용적률 네이버 단지 세대수 2265 vs 대장 1635(지번·준공연도 일치)"
+  },
+  "113501050006470000": {
+   "nm": "상계주공12(고층)",
+   "vlRat": {
+    "v": 196,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/197",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=197) buildingRatioInfo.floorAreaRatio (단지명 상계주공12단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "113501050001350000": {
+   "nm": "한신1차",
+   "vlRat": {
+    "v": 192,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/207",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=207) buildingRatioInfo.floorAreaRatio (단지명 한신1차)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701020009030000": {
+   "nm": "목동신시가지3",
+   "vlRat": {
+    "v": 122,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/654",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=654) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지3단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701020009250000": {
+   "nm": "목동신시가지7",
+   "vlRat": {
+    "v": 125,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/659",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=659) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지7단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701030009870001": {
+   "nm": "신월시영",
+   "vlRat": {
+    "v": 132,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/858",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=858) buildingRatioInfo.floorAreaRatio (단지명 신월시영)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701030005910001": {
+   "nm": "신안약수",
+   "vlRat": {
+    "v": 164,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/3777",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=3777) buildingRatioInfo.floorAreaRatio (단지명 신안약수)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701010003290000": {
+   "nm": "목동신시가지14",
+   "vlRat": {
+    "v": 146,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/669",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=669) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지14단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701010003250000": {
+   "nm": "목동신시가지11",
+   "vlRat": {
+    "v": 120,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/22959",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=22959) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지11단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701020009020000": {
+   "nm": "목동신시가지2",
+   "vlRat": {
+    "v": 124,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/653",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=653) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지2단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701010003270000": {
+   "nm": "목동신시가지13",
+   "vlRat": {
+    "v": 159,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/438",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=438) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지13단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701020009010000": {
+   "nm": "목동신시가지1",
+   "vlRat": {
+    "v": 123,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/652",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=652) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지1단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701010003120000": {
+   "nm": "목동신시가지9",
+   "vlRat": {
+    "v": 133,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/959",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=959) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지9단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701020009120000": {
+   "nm": "목동신시가지5",
+   "vlRat": {
+    "v": 116,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/656",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=656) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지5단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701010003260000": {
+   "nm": "목동신시가지12",
+   "vlRat": {
+    "v": 119,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/666",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=666) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지12단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701020009110000": {
+   "nm": "목동신시가지6",
+   "vlRat": {
+    "v": 139,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/658",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=658) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지6단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701010003110000": {
+   "nm": "목동신시가지10",
+   "vlRat": {
+    "v": 123,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/664",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=664) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지10단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701010003140000": {
+   "nm": "목동신시가지8",
+   "vlRat": {
+    "v": 156,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/440",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=440) buildingRatioInfo.floorAreaRatio (단지명 목동신시가지8단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "114701030003500002": {
+   "nm": "신안파크",
+   "vlRat": {
+    "v": 137,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/662",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=662) buildingRatioInfo.floorAreaRatio (단지명 신안파크)",
+    "at": "2026-12-09"
+   }
+  },
+  "115001090008410000": {
+   "nm": "장미",
+   "vlRat": {
+    "v": 211,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/22",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=22) buildingRatioInfo.floorAreaRatio (단지명 장미(도시개발1단지))",
+    "at": "2026-12-09"
+   }
+  },
+  "115301020000740030": {
+   "nm": "현대",
+   "vlRat": {
+    "v": 278,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/129",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=129) buildingRatioInfo.floorAreaRatio (단지명 현대(74-30))",
+    "at": "2026-12-09"
+   }
+  },
+  "115451020010880000": {
+   "nm": "독산주공14단지",
+   "vlRat": {
+    "v": 172,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/161",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=161) buildingRatioInfo.floorAreaRatio (단지명 주공14단지)",
+    "at": "2026-12-09"
+   }
+  },
+  "116201020007210002": {
+   "nm": "건영2",
+   "vlRat": {
+    "v": 242,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/53",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=53) buildingRatioInfo.floorAreaRatio (단지명 건영2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "116501080016850000": {
+   "nm": "삼풍아파트",
+   "vlRat": {
+    "v": 221,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/481",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=481) buildingRatioInfo.floorAreaRatio (단지명 삼풍)",
+    "at": "2026-12-09"
+   }
+  },
+  "116801060005110000": {
+   "nm": "한보미도맨션2",
+   "vlRat": {
+    "v": 179,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/105",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=105) buildingRatioInfo.floorAreaRatio (단지명 한보미도맨션1,2차)",
+    "at": "2026-12-09"
+   }
+  },
+  "117401010000150000": {
+   "nm": "삼익그린2차",
+   "vlRat": {
+    "v": 171,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1308",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1308) buildingRatioInfo.floorAreaRatio (단지명 삼익그린맨션2차)",
+    "at": "2026-12-09"
+   },
+   "note": "용적률 네이버 단지 세대수 2400 vs 대장 1667(지번·준공연도 일치)"
+  },
+  "117401030004760000": {
+   "nm": "중앙하이츠",
+   "vlRat": {
+    "v": 240,
+    "src": "네이버부동산",
+    "url": "https://new.land.naver.com/complexes/1324",
+    "path": "네이버부동산 단지정보(fin.land.naver.com/front-api/v1/complex?complexNumber=1324) buildingRatioInfo.floorAreaRatio (단지명 명일중앙하이츠)",
+    "at": "2026-12-09"
+   }
   }
  },
  "notFound": [
@@ -1571,6 +6724,560 @@
     "네이버부동산"
    ],
    "reason": "K-apt 구로주공(685-222·223) 2126세대 vs 대상 1400(+51.9%) / 세대수 기준(±5%) 불충족: 네이버 구로주공(183037) 지번·도로명 일치, 준공 1986, 세대수 2126 vs 대상 1400 (+51.9%)"
+  },
+  {
+   "id": "111701180001180016",
+   "nm": "산호",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "111701290003010160",
+   "nm": "현대맨숀",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "네이버 현대맨숀(769) 지번 일치, 세대수 653 vs 대상 306, 준공 1974 / 네이버 현대맨숀(769) 지번 301-160, 좌표거리 88m, 세대수 653 vs 대상 306, 준공 1974",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "111701290003010160",
+   "nm": "현대맨숀",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 현대맨숀(769) 지번 일치, 세대수 653 vs 대상 306, 준공 1974 / 네이버 현대맨숀(769) 지번 301-160, 좌표거리 88m, 세대수 653 vs 대상 306, 준공 1974",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "112151040002180001",
+   "nm": "극동2",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 극동2차(67) 지번 일치, 세대수 896 vs 대상 1344, 준공 1989",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "112301070002350001",
+   "nm": "미주",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 청량리미주(A13086705) 지번 일치, 세대수 1089 vs 대상 423, 사용승인 1978 / 네이버 미주(349) 지번 235-11, 좌표거리 8m, 세대수 1089 vs 대상 423, 준공 1978",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "112301070002350001",
+   "nm": "미주",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 미주(349) 지번 235-11, 좌표거리 8m, 세대수 1089 vs 대상 423, 준공 1978",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "112301060003710001",
+   "nm": "장안삼성쉐르빌",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 장안삼성쉐르빌(A13010002) 지번 일치, 세대수 254 vs 대상 540, 사용승인 2002 / 네이버 장안삼성쉐르빌(주상복합)(9045) 지번 371-1, 좌표거리 70m, 세대수 254 vs 대상 540, 준공 2002 / 네이버 장안삼성쉐르빌(22021) 지번 371-1, 좌표거리 76m, 세대수 96 vs 대상 540, 준공 2002",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "112601060007850000",
+   "nm": "건영2차",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "네이버 건영2차(806) 지번 63, 좌표거리 123m, 세대수 1113 vs 대상 397, 준공 1996 / 네이버 건영캐스빌(9644) 지번 499, 좌표거리 394m, 세대수 467 vs 대상 397, 준공 2006",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "112601060007850000",
+   "nm": "건영2차",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 건영2차(806) 지번 63, 좌표거리 123m, 세대수 1113 vs 대상 397, 준공 1996 / 네이버 건영캐스빌(9644) 지번 499, 좌표거리 394m, 세대수 467 vs 대상 397, 준공 2006",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "112901390001100002",
+   "nm": "중앙하이츠",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113201060002710001",
+   "nm": "신동아아파트1",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 방학신동아1단지(A13202312) 지번 일치, 세대수 3169 vs 대상 604, 사용승인 1986 / 네이버 신동아1단지(274) 지번 272, 좌표거리 171m, 세대수 3169 vs 대상 604, 준공 1986",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113201060002710001",
+   "nm": "신동아아파트1",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 신동아1단지(274) 지번 272, 좌표거리 171m, 세대수 3169 vs 대상 604, 준공 1986",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113501050007400000",
+   "nm": "상계주공2(고층)",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 상계주공2단지(203) 지번 746-5, 좌표거리 115m, 세대수 2029 vs 대상 1931, 준공 1987 / 네이버 상계주공12단지(197) 지번 647, 좌표거리 1831m, 세대수 1739 vs 대상 1931, 준공 1988",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113501050007650000",
+   "nm": "상계주공1(고층)",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "네이버 상계주공1단지(202) 지번 765, 좌표거리 189m, 세대수 2064 vs 대상 816, 준공 1988 / 네이버 상계주공10단지(72) 지번 666, 좌표거리 1708m, 세대수 2654 vs 대상 816, 준공 1988 / 네이버 상계주공12단지(197) 지번 647, 좌표거리 2043m, 세대수 1739 vs 대상 816, 준공 1988",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113501050007650000",
+   "nm": "상계주공1(고층)",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 상계주공1단지(202) 지번 765, 좌표거리 189m, 세대수 2064 vs 대상 816, 준공 1988 / 네이버 상계주공10단지(72) 지번 666, 좌표거리 1708m, 세대수 2654 vs 대상 816, 준공 1988 / 네이버 상계주공12단지(197) 지번 647, 좌표거리 2043m, 세대수 1739 vs 대상 816, 준공 1988",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113501060005020001",
+   "nm": "중계그린1단지",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 중계그린(240) 지번 일치, 세대수 3481 vs 대상 878, 준공 1990 / 네이버 중계그린(240) 지번 502-1, 좌표거리 36m, 세대수 3481 vs 대상 878, 준공 1990 / 네이버 한화꿈에그린(10042) 지번 598, 좌표거리 1770m, 세대수 448 vs 대상 878, 준공 2005",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113501060005120000",
+   "nm": "중계무지개",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 중계무지개(925) 지번 513, 좌표거리 114m, 세대수 2433 vs 대상 1563, 준공 1991",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113501020005560000",
+   "nm": "주공2",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 월계주공2단지(227) 지번 일치, 세대수 2002 vs 대상 4300, 준공 1992 / 네이버 월계주공2단지(227) 지번 556, 좌표거리 162m, 세대수 2002 vs 대상 4300, 준공 1992",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "113501050012840000",
+   "nm": "대동황토방",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "114701020004050000",
+   "nm": "목동대림",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 목동대림(957) 지번 405, 좌표거리 13m, 세대수 262 vs 대상 338, 준공 1994 / 네이버 목동대림아크로텔(12523) 지번 318-1, 좌표거리 453m, 세대수 210 vs 대상 338, 준공 2004",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115001030003610001",
+   "nm": "대림e편한세상",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115451030001090001",
+   "nm": "무지개",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115601100000500000",
+   "nm": "시범",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 시범(749) 지번 일치, 세대수 1584 vs 대상 1812, 준공 1971",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115601100000300002",
+   "nm": "삼부",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 삼부(745) 지번 일치, 세대수 866 vs 대상 450, 준공 1975",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115601100000320000",
+   "nm": "수정",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115601100000520000",
+   "nm": "은하",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115601100000510000",
+   "nm": "삼익",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115601100000300000",
+   "nm": "목화",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "115601100000420000",
+   "nm": "한양",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116501080013150000",
+   "nm": "진흥아파트",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116501010007700001",
+   "nm": "삼호1동~3동",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "네이버 방배삼호(12,13동)(176417) 지번 757-3, 좌표거리 250m, 세대수 96 vs 대상 420, 준공 1976",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116501010007700001",
+   "nm": "삼호1동~3동",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 방배삼호(12,13동)(176417) 지번 757-3, 좌표거리 250m, 세대수 96 vs 대상 420, 준공 1976",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116501060000700000",
+   "nm": "신반포4",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801060005000000",
+   "nm": "개포우성2",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 개포우성1,2차(65) 지번 503, 좌표거리 241m, 세대수 1140 vs 대상 450, 준공 1983",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004340000",
+   "nm": "신현대12차",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 압구정신현대(A13511004) 도로명 일치, 세대수 1924 vs 대상 765, 사용승인 1982 / 네이버 신현대(현대9,11,12차)(3037) 도로명 일치, 세대수 1924 vs 대상 765, 준공 1982 / 네이버 신현대(현대9,11,12차)(3037) 지번 426, 좌표거리 2m, 세대수 1924 vs 대상 765, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004340000",
+   "nm": "신현대12차",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 신현대(현대9,11,12차)(3037) 도로명 일치, 세대수 1924 vs 대상 765, 준공 1982 / 네이버 신현대(현대9,11,12차)(3037) 지번 426, 좌표거리 2m, 세대수 1924 vs 대상 765, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801030001850000",
+   "nm": "개포주공6단지",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 개포주공6단지(1303) 지번 일치, 세대수 1060 vs 대상 1960, 준공 1983",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004260000",
+   "nm": "신현대9차",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 압구정신현대(A13511004) 지번 일치, 세대수 1924 vs 대상 600, 사용승인 1982 / 네이버 신현대(현대9,11,12차)(3037) 지번 일치, 세대수 1924 vs 대상 600, 준공 1982 / 네이버 신현대(현대9,11,12차)(3037) 지번 426, 좌표거리 303m, 세대수 1924 vs 대상 600, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004260000",
+   "nm": "신현대9차",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 신현대(현대9,11,12차)(3037) 지번 일치, 세대수 1924 vs 대상 600, 준공 1982 / 네이버 신현대(현대9,11,12차)(3037) 지번 426, 좌표거리 303m, 세대수 1924 vs 대상 600, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100003970000",
+   "nm": "미성2차",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004330000",
+   "nm": "신현대11차",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 압구정신현대(A13511004) 도로명 일치, 세대수 1924 vs 대상 559, 사용승인 1982 / 네이버 신현대(현대9,11,12차)(3037) 도로명 일치, 세대수 1924 vs 대상 559, 준공 1982 / 네이버 신현대(현대9,11,12차)(3037) 지번 426, 좌표거리 155m, 세대수 1924 vs 대상 559, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004330000",
+   "nm": "신현대11차",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 신현대(현대9,11,12차)(3037) 도로명 일치, 세대수 1924 vs 대상 559, 준공 1982 / 네이버 신현대(현대9,11,12차)(3037) 지번 426, 좌표거리 155m, 세대수 1924 vs 대상 559, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004470000",
+   "nm": "현대14차(203,204,205,206동)",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "네이버 현대10,13,14차(514) 지번 447, 좌표거리 19m, 세대수 766 vs 대상 388, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801100004470000",
+   "nm": "현대14차(203,204,205,206동)",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 현대10,13,14차(514) 지번 447, 좌표거리 19m, 세대수 766 vs 대상 388, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801080001050000",
+   "nm": "동현아파트1~6",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801030000120000",
+   "nm": "삼익대청아파트",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 대청(A13594007) 지번 일치, 세대수 822 vs 대상 4199, 사용승인 1992",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "116801030000120000",
+   "nm": "삼익대청아파트",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "117101010000400000",
+   "nm": "갤러리아팰리스",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 갤러리아팰리스(A13822301) 지번 일치, 세대수 741 vs 대상 1584, 사용승인 2005 / 네이버 갤러리아팰리스(21922) 지번 일치, 세대수 720 vs 대상 1584, 준공 2005 / 네이버 갤러리아팰리스(주상복합)(12236) 지번 일치, 세대수 741 vs 대상 1584, 준공 2005 / 네이버 갤러리아팰리스(21922) 지번 40, 좌표거리 13m, 세대수 720 vs 대상 1584, 준공 2005 / 네이버 갤러리아팰리스(주상복합)(12236) 지번 40, 좌표거리 14m, 세대수 741 vs 대상 1584, 준공 2005",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "117101020000110000",
+   "nm": "장미2",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 장미2차(3754) 지번 일치, 세대수 1302 vs 대상 1422, 준공 1979",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "117101010001010001",
+   "nm": "우성아파트",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 우성1,2,3차(12861) 지번 101-1, 좌표거리 27m, 세대수 1842 vs 대상 1512, 준공 1981 / 네이버 우성4차(637) 지번 320번지 일원, 좌표거리 985m, 세대수 555 vs 대상 1512, 준공 1983",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "117101070001380000",
+   "nm": "가락미륭아파트",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "주소(지번·도로명)·세대수±5%·사용승인±1년 일치 단지 없음",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "117101010003200000",
+   "nm": "우성4차",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 우성4차(637) 지번 320번지 일원, 좌표거리 17m, 세대수 555 vs 대상 606, 준공 1983 / 네이버 우성1,2,3차(12861) 지번 101-1, 좌표거리 981m, 세대수 1842 vs 대상 606, 준공 1981",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "117401050000530000",
+   "nm": "삼익파크맨션",
+   "field": "parking",
+   "tried": [
+    "K-apt API",
+    "네이버부동산"
+   ],
+   "reason": "K-apt 길동삼익파크(A13470101) 지번 일치, 세대수 1092 vs 대상 312, 사용승인 1982 / 네이버 삼익파크맨숀(1283) 지번 54, 좌표거리 103m, 세대수 1092 vs 대상 312, 준공 1982",
+   "at": "2026-12-09"
+  },
+  {
+   "id": "117401050000530000",
+   "nm": "삼익파크맨션",
+   "field": "vlRat",
+   "tried": [
+    "네이버부동산"
+   ],
+   "reason": "네이버 삼익파크맨숀(1283) 지번 54, 좌표거리 103m, 세대수 1092 vs 대상 312, 준공 1982",
+   "at": "2026-12-09"
   }
  ]
 }
