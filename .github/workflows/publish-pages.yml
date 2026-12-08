@@ -1,0 +1,73 @@
+name: Publish report to Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 22 * * *' # 07:00 KST, after the existing collectors
+  workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: Rebuild data.json from the latest collector outputs before publishing
+        type: boolean
+        default: false
+
+concurrency:
+  group: report-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh the single data file
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data)
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node update-report-data.mjs
+            git add data.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'data: refresh the report bundle'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
+      - name: Check and stage the site
+        run: |
+          node --check report-loader.js
+          node --check report.js
+          node --check market-stats.js
+          node -e "const d=require('./data.json'); if(d.version!==1 || !Array.isArray(d.seoul?.candidates?.items)) process.exit(1)"
+          mkdir _site
+          cp index.html data.json report-loader.js report.js market-stats.js market-stats.css favicon.svg favicon-32.png apple-touch-icon.png og-card.png _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
