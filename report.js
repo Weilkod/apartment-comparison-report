@@ -11,7 +11,7 @@ const PRESET_NAME={default:'기본(맞벌이 육아)',commute:'실거주 통근 
 const STRESS={var:3.0,mix5:2.4,cycle5:1.2,fixed:0};
 const RATE_NAME={var:'변동형',mix5:'5년 혼합형',cycle5:'5년 주기형',fixed:'전 기간 고정'};
 const DEF={cash:6,reserve:0.3,ltv:40,rate:4.3,rateType:'cycle5',tol:0.5,firstHome:false,income:null,basis:'med',
- gu:[],minArea:59,minHh:300,schoolMax:800,stationMax:1000,commuteMax:70,vlMax:0,low:true,w:[30,25,20,15,10],preset:'default'};
+ gu:[],minArea:59,minHh:300,schoolMax:800,stationMax:1000,commuteMax:70,vlMax:0,low:true,w:[30,25,20,15,10],preset:'default',pMin:1,pMax:100};
 const KEYS=Object.keys(DEF);
 const OPT={minArea:[59,70,84],minHh:[300,500,1000],schoolMax:[500,800,1000,0],stationMax:[500,1000,1500,0],commuteMax:[60,70,80],vlMax:[200,250,300,0]};
 const numIn=(v,d,lo,hi)=>{v=typeof v==='string'&&v.trim()===''?NaN:Number(v);if(!isFinite(v))return d;if(lo!=null&&v<lo)v=lo;if(hi!=null&&v>hi)v=hi;return v};
@@ -28,7 +28,10 @@ function clean(o,base){const p={...base};if(!o||typeof o!=='object')return p;
  if('low' in o)p.low=!!o.low;
  if('w' in o&&Array.isArray(o.w)&&o.w.length===5)p.w=o.w.map(x=>numIn(x,0,0,100));
  if('preset' in o&&(PRESET_W[o.preset]||o.preset==='custom'))p.preset=o.preset;
- return p}
+  /* v7: #seoul 가격 범위(억). 0~100, 최소>최대면 서로 바꿈 */
+  if('pMin' in o)p.pMin=numIn(o.pMin,base.pMin,0,100);if('pMax' in o)p.pMax=numIn(o.pMax,base.pMax,0,100);
+  if(!(p.pMin>=0))p.pMin=1;if(!(p.pMax>=0))p.pMax=100;if(p.pMin>p.pMax){const t=p.pMin;p.pMin=p.pMax;p.pMax=t}
+  return p}
 function b64d(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 function b64e(s){const u=new TextEncoder().encode(s);let bin='';u.forEach(c=>{bin+=String.fromCharCode(c)});return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 let st={...DEF,gu:[],w:DEF.w.slice()},fromLink=false,saved=false;
@@ -328,7 +331,7 @@ const CMP={MAX,MIN,ORIG,LS,
  labelOf(id){const o=origOf(String(id));if(o)return o.name;const it=byId.get(String(id));return it?it.nm:String(id)},
  sizeLabel:b=>({'59':'59㎡급','70':'70㎡급','84':'84㎡급','90+':'90㎡ 초과'})[b]||b,
  range(){const c=data&&data.candidates;if(!c)return null;return {floor:c.priceFloor?c.priceFloor/1e4:null,ceil:c.priceCeiling?c.priceCeiling/1e4:null}},
- rangeText(){const r=CMP.range();if(!r||(!r.floor&&!r.ceil))return '9억~12억';if(r.floor&&r.ceil)return r.floor+'억~'+r.ceil+'억';return r.ceil?r.ceil+'억 이하':r.floor+'억 이상'}};
+ rangeText(){const r=CMP.range();if(!r||(!r.floor&&!r.ceil))return '수집 범위';if(r.floor&&r.ceil)return r.floor+'억~'+r.ceil+'억';return r.ceil?r.ceil+'억 이하':r.floor+'억 이상'}};
 ids=parseUrl()||parseLs()||ORIG.map(o=>'orig:'+o.key);
 
 const src=Promise.resolve([window.SEOUL_DATA.candidates,window.SEOUL_DATA.meta]);
@@ -382,7 +385,7 @@ C.onChange(all);C.ready.then(()=>{guOpts();all()});all()})();
 
 ;
 
-/* v5-B: 선택 단지 집중 비교 (#recommend). 선택은 window.CMP, 가격은 서울 후보 DB의 면적대(9억~12억 범위 안)별 최근 실거래·6개월 중위가.
+/* v5-B: 선택 단지 집중 비교 (#recommend). 선택은 window.CMP, 가격은 서울 후보 DB의 면적대(수집 범위 안)별 최근 실거래·6개월 중위가.
    자금 계산은 #money update()·#seoul sdMoney()와 같은 식, 점수는 #seoul sdScore() 자동 점수 */
 (()=>{const $=id=>document.getElementById(id);if(!$('recommend'))return;const C=window.CMP;if(!C)return;
 const fmt=n=>n.toFixed(2)+'억';
@@ -476,7 +479,7 @@ function render(){const {its,list,sc,tol}=classify();const G=[1,2,3].map(g=>list
  const ranked=its.map(it=>({it,...(sc[it.id]||{score:null,rank:9})})).sort((a,b)=>a.rank-b.rank);
  $('rcComplex').innerHTML=ranked.map(r=>{const rows=list.filter(x=>x.it.id===r.it.id&&x.src!=='mine');const ok=rows.filter(x=>x.g===1).sort((a,b)=>C.order(b.b)-C.order(a.b)||a.price-b.price)[0];let ds;
   if(!r.it.inDb)ds='서울 후보 DB에서 찾지 못해 면적대 가격이 없습니다';
-  else if(!rows.length)ds='지금 면적 조건에 맞는 9억~12억 범위 면적대 없음';
+  else if(!rows.length)ds='지금 면적 조건에 맞는 '+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 면적대 없음';
   else if(ok)ds='살 수 있는 가장 넓은 면적대 <b>'+BL[ok.b]+'</b> ('+fmtP(ok.price)+')'+(window.TS?TS.nb(ok.n):'')+' '+signed(ok.d);
   else{const n=rows.slice().sort((a,b)=>b.d-a.d)[0];ds='바로 살 면적대 없음 · 가장 가까운 '+BL[n.b]+' '+fmtP(n.price)+(window.TS?TS.nb(n.n):'')+' '+signed(n.d)}
   const man=r.man?'<small class="rc-man">수동 평가 '+r.man.score.toFixed(1)+'</small>':'';
@@ -570,7 +573,9 @@ function sdMoney(P, o) {
 }
 // 평형 선택: 바로 살 수 있는 평형 중 가장 넓은 것, 없으면 필요 자기자금이 가장 적은 평형
 function sdPickSize(it, o) {
-  const sizes = (it.sizes || []).filter(s => s.inRange !== false && s.n >= (o.minTrades || 2) && SD_ORDER[s.b] >= (o.minArea || 59));
+  const pr = o.pr; /* v7: #seoul 가격 범위 [최소, 최대](억). 가격 = 내 조건 가격 기준(TS.P: 6개월 중위가 / 최근 실거래) */
+  const inR = s => { if (!pr) return s.inRange !== false; const P = window.TS ? window.TS.P(s) : s.med / 10000; return P != null && P >= pr[0] - 1e-9 && P <= pr[1] + 1e-9; };
+  const sizes = (it.sizes || []).filter(s => inR(s) && s.n >= (o.minTrades || 2) && SD_ORDER[s.b] >= (o.minArea || 59));
   if (!sizes.length) return null;
   const ev = sizes.map(s => { const P = window.TS ? window.TS.P(s) : s.med / 10000; return { ...s, P, ...sdMoney(P, o) }; });
   const g1 = ev.filter(s => s.grp === 1).sort((a, b) => SD_ORDER[b.b] - SD_ORDER[a.b]);
@@ -769,7 +774,7 @@ const ceil=(S.data.priceCeiling||120000)/1e4,flo=(S.data.priceFloor||0)/1e4,rg=f
 if(maxP>ceil)$('sdCond').innerHTML='<b>지금 조건으로는 약 '+fmt(maxP)+'까지 살 수 있지만, 데이터에는 면적대 중위가 '+rg+' 단지만 있어 더 비싼 단지는 빠져 있습니다.</b>';
 else if(flo&&maxP<flo)$('sdCond').innerHTML='데이터는 면적대 중위가 '+rg+' 단지만 담고 있어, 지금 조건(약 '+fmt(maxP)+'까지, \'조금 부족\' 포함)으로는 ① 바로 가능 단지가 적거나 없을 수 있습니다.';
 const groups=f.show3?[1,2,3]:[1,2];
-const all=S.data.items.map(it=>({it,r:sdScore(it,{...o,minArea:f.minArea})})).filter(x=>x.r);
+const pr=prGet();const all=S.data.items.map(it=>({it,r:sdScore(it,{...o,minArea:f.minArea,pr})})).filter(x=>x.r);prPaint(pr,all.length);
 const passAll=all.filter(x=>sdPass(x.it,x.r,{minHh:f.minHh,schoolMax:f.schoolMax,stationMax:f.stationMax,vlMax:f.vlMax,commuteMax:f.commuteMax,estSlack:15,groups}));
 const guCnt={};passAll.forEach(x=>{guCnt[x.it.gu]=(guCnt[x.it.gu]||0)+1});paintGu(guCnt);
 const pass=guSel.size?passAll.filter(x=>guSel.has(x.it.gu)):passAll;
@@ -782,11 +787,25 @@ $('sdSummary').innerHTML='<div class="card rc-top sd-top">'+topHtml+'</div>'+
 '<div class="card rc-cnt"><span class="tag">조건 통과</span><span class="big">'+pass.length+'개</span><small>① '+cnt(1)+' · ② '+cnt(2)+(f.show3?' · ③ '+cnt(3):'')+(guSel.size?' · '+esc(guLabel())+' (서울 전체 '+passAll.length+'개)':'')+'</small></div>'+
 '<div class="card rc-cnt"><span class="tag b-green">통근 네이버 07:30 출발 기준</span><span class="big">'+ver+'개</span><small>통과 단지 중 · 나머지는 직선거리 추정</small></div>'+
 '<div class="card rc-cnt"><span class="tag b-grey">데이터 기준</span><span class="big" style="font-size:18px">'+(m&&m.generatedAtKST?esc(m.generatedAtKST.slice(5).replace('-','.')):'-')+'</span><small>'+(m&&m.window?'계약 '+esc(m.window.from.slice(2).replace(/-/g,'.'))+'~'+esc(m.window.to.slice(2).replace(/-/g,'.'))+' · ':'')+'후보 '+S.data.items.length+'개 중</small></div>';
-$('sdList').innerHTML=pass.length?ltPC()?ltHtml(pass):(window.TS?TH.replace('<div>6개월 중위가</div>','<div>'+TS.bl()+'</div>'):TH)+pass.slice(0,S.limit).map(row).join(''):'<div class="rc-empty">'+(guSel.size&&passAll.length?'고른 구('+esc(guLabel())+')에는 지금 조건에 맞는 단지가 없습니다. 구를 더 고르거나 \'서울 전체\'를 누르세요. 서울 전체로는 '+passAll.length+'개입니다.':'지금 조건에 맞는 단지가 없습니다. 초등학교·지하철역 거리나 통근 상한을 넓혀 보세요.')+'</div>';
+$('sdList').innerHTML=pass.length?ltPC()?ltHtml(pass):(window.TS?TH.replace('<div>6개월 중위가</div>','<div>'+TS.bl()+'</div>'):TH)+pass.slice(0,S.limit).map(row).join(''):'<div class="rc-empty">'+(guSel.size&&passAll.length?'고른 구('+esc(guLabel())+')에는 지금 조건에 맞는 단지가 없습니다. 구를 더 고르거나 \'서울 전체\'를 누르세요. 서울 전체로는 '+passAll.length+'개입니다.':'지금 조건에 맞는 단지가 없습니다. 가격 범위나 초등학교·지하철역 거리, 통근 상한을 넓혀 보세요.')+'</div>';
 const more=$('sdMore');more.hidden=pass.length<=S.limit;more.textContent='더 보기 (+'+Math.min(50,Math.max(0,pass.length-S.limit))+') · 지금 '+Math.min(S.limit,pass.length)+' / '+pass.length+'개';ltAfter()}
 document.querySelectorAll('#seoul [data-sd]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sd;let v=b.dataset.v;S.f[k]=k==='sort'?v:+v;S.limit=50;
 document.querySelectorAll('#seoul [data-sd="'+k+'"]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});render()}));
 $('sdMore').addEventListener('click',()=>{S.limit+=50;render()});
+/* v7: 가격 범위 메뉴(#sdPr). 값은 PREFS.pMin/pMax(억, 저장·조건 링크 포함), 없으면 이 화면 안에서만 */
+let prLocal=[1,100];
+function prGet(){const P=window.PREFS;if(P&&P.ready){const p=P.get();if(p.pMin!=null&&p.pMax!=null)return [p.pMin,p.pMax]}return prLocal.slice()}
+function prSet(a,b){a=Number(a);b=Number(b);if(!isFinite(a)||!isFinite(b))return;a=Math.max(0,Math.min(100,a));b=Math.max(0,Math.min(100,b));if(a>b){const t=a;a=b;b=t}
+ const P=window.PREFS;if(P&&P.ready&&'pMin' in (P.DEFAULTS||{}))P.set({pMin:a,pMax:b},'ui');else{prLocal=[a,b];S.limit=50;render()}}
+const prTxt=n=>String(Math.round(n*100)/100);
+function prPaint(pr,n){const box=$('sdPr');if(!box)return;
+ box.querySelectorAll('[data-sd-pr]').forEach(b=>{const v=b.dataset.sdPr.split('-').map(Number),on=v[0]===pr[0]&&v[1]===pr[1];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ [['sdPrMin',pr[0]],['sdPrMax',pr[1]]].forEach(([id,v])=>{const e=$(id);if(e&&document.activeElement!==e&&Number(e.value)!==v)e.value=prTxt(v)});
+ const nt=$('sdPrNote');if(nt)nt.textContent=prTxt(pr[0])+'억~'+prTxt(pr[1])+'억 · '+(window.TS?TS.bl():'6개월 중위가')+' 기준 · 이 범위에 거래 2건 이상 면적대가 있는 단지 '+n.toLocaleString()+'개 (후보 '+S.data.items.length.toLocaleString()+'개 중, 다른 조건 적용 전)'}
+{const box=$('sdPr');if(box){box.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sd-pr]');if(!b)return;const v=b.dataset.sdPr.split('-');prSet(v[0],v[1])});
+ const onIn=()=>{const a=$('sdPrMin'),b=$('sdPrMax');if(!a||!b||String(a.value).trim()===''||String(b.value).trim()==='')return;prSet(a.value,b.value)};
+ ['sdPrMin','sdPrMax'].forEach(id=>{const e=$(id);if(!e)return;e.addEventListener('change',onIn);e.addEventListener('keydown',ev=>{if(ev.key==='Enter')onIn()})})}}
+if(window.PREFS&&PREFS.onChange)PREFS.onChange((p,changed)=>{if(changed&&(changed.includes('pMin')||changed.includes('pMax'))&&S.data){S.limit=50;render()}});
 buildGu();paintGu({});
 $('sdGu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.hasAttribute('data-gu-all'))guSel.clear();
@@ -824,7 +843,7 @@ function render(){const its=C.items();const list=its.map(it=>({it,r:C.autoScore(
  const h=document.querySelector('#evaluate .judge-head h2');if(h)h.textContent='매수 판단 · 선택 단지 '+its.length+'개 순위';
  box.innerHTML=list.map((x,i)=>{const it=x.it,r=x.r;const s5=r?r.s5:(x.man?x.man.s5:[0,0,0,0,0]);
   const pc=x.man?{p:x.man.plus.map(esc),m:x.man.minus.map(esc)}:autoPros(it,r);
-  const sub=r?'점수 기준: '+C.sizeLabel(r.size.b)+' '+(window.TS?TS.bl():'6개월 중위')+' '+fmt(r.size.P)+(window.TS?TS.nb(r.size.n):' ('+r.size.n+'건)')+' · '+sig(r.size.margin)+' · 통근 '+(window.COMMUTE?COMMUTE.txt(it):(r.verified?'':'직선거리 추정 약 ')+r.commute+'분'):(it.inDb?'9억~12억 범위 안 면적대가 없어 자동 점수를 못 냈습니다':'서울 후보 DB에 없어 자동 점수를 못 냈습니다');
+  const sub=r?'점수 기준: '+C.sizeLabel(r.size.b)+' '+(window.TS?TS.bl():'6개월 중위')+' '+fmt(r.size.P)+(window.TS?TS.nb(r.size.n):' ('+r.size.n+'건)')+' · '+sig(r.size.margin)+' · 통근 '+(window.COMMUTE?COMMUTE.txt(it):(r.verified?'':'직선거리 추정 약 ')+r.commute+'분'):(it.inDb?(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대가 없어 자동 점수를 못 냈습니다':'서울 후보 DB에 없어 자동 점수를 못 냈습니다');
   return '<article class="judge-card '+it.cls+'"><div class="judge-head"><h3><i class="cx-dot"></i>'+esc(it.name)+(window.TSR?TSR.badge(it):'')+'</h3><span class="judge-rank">'+(i+1)+'위</span></div>'+
   '<div class="judge-score judge-auto">'+(r?r.score.toFixed(1):'-')+'<small> / 100점 · 자동 점수</small>'+(x.man?'<span class="man">수동 평가 '+x.man.score.toFixed(1)+'점</span>':'')+'</div>'+
   '<p class="judge-sub">'+esc(it.gu+' '+it.dong)+(it.year?' · '+it.year+'년':'')+(it.hhld?' · '+it.hhld.toLocaleString()+'세대':'')+'<br>'+sub+'</p>'+
@@ -857,7 +876,7 @@ function render(){const its=C.items(),S=window.SD;const o=S?S.money():null;
  const cm=rs.filter(x=>x.r).sort((a,b)=>a.r.commute-b.r.commute)[0];
  const wide=bands.filter(b=>b.m.grp===1).sort((a,b)=>C.order(b.s.b)-C.order(a.s.b)||a.P-b.P)[0];
  let html='<div class="grid kpi cmp-sum">';
- html+=best?card('자동 점수 1위','b-blue',best.r.score.toFixed(1)+'<small> 점</small>',best.it,C.sizeLabel(best.r.size.b)+' '+fmt(best.r.size.P)+' · '+sig(best.r.size.margin)):card('자동 점수 1위','','-',null,'9억~12억 범위 안 면적대가 있는 단지가 없습니다');
+ html+=best?card('자동 점수 1위','b-blue',best.r.score.toFixed(1)+'<small> 점</small>',best.it,C.sizeLabel(best.r.size.b)+' '+fmt(best.r.size.P)+' · '+sig(best.r.size.margin)):card('자동 점수 1위','','-',null,(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대가 있는 단지가 없습니다');
  html+=buy?card('바로 살 수 있는 최저가','',fmt(buy.P),buy.it,C.sizeLabel(buy.s.b)+' 6개월 중위 ('+buy.s.n+'건) · '+sig(buy.m.margin)):card('바로 살 수 있는 최저가','b-red','없음',near?near.it:null,near?'가장 가까운 '+C.sizeLabel(near.s.b)+' '+fmt(near.P)+' · '+sig(near.m.margin):'면적대 가격 없음');
  html+=cm?card('통근 가장 짧음','',(cm.r.verified?'':'약 ')+cm.r.commute+'<small> 분</small>',cm.it,(cm.r.verified?'네이버 평일 07:30 출발 기준 · ':'직선거리 추정 · ')+'뚝섬역·봉은사역 중 먼 곳 기준'):card('통근 가장 짧음','','-',null,'통근 정보 없음');
  html+='</div>';
@@ -867,7 +886,7 @@ function render(){const its=C.items(),S=window.SD;const o=S?S.money():null;
  const warn=[];
  bands.filter(b=>b.s.n<3).forEach(b=>warn.push(esc(b.it.name)+' '+C.sizeLabel(b.s.b)+' 거래 '+b.s.n+'건 · 표본이 적어 가격이 흔들릴 수 있음'));
  its.filter(it=>it.inDb&&it.vlRat==null).forEach(it=>warn.push(esc(it.name)+' 용적률 미확인 · 점수 제외'));
- its.filter(it=>it.inDb&&!(it.sizes||[]).some(s=>s.inRange!==false)).forEach(it=>warn.push(esc(it.name)+' 9억~12억 범위 안 면적대 없음'));
+ its.filter(it=>it.inDb&&!(it.sizes||[]).some(s=>s.inRange!==false)).forEach(it=>warn.push(esc(it.name)+' '+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대 없음'));
  its.filter(it=>!it.inDb).forEach(it=>warn.push(esc(it.name)+' 서울 후보 DB에 없음 · 자동 계산 제외'));
  const unv=rs.filter(x=>x.r&&!x.r.verified).length;if(unv)warn.push('통근은 '+unv+'개 단지가 직선거리 추정치(네이버 조회 전)');
  html+='<div class="note">'+lines.join(' ')+' 점수·가격은 서울 후보 DB(6개월 실거래 중위가)와 지금 자금·가중치로 자동 계산한 값입니다.'+(warn.length?'<ul class="cmp-warn">'+warn.map(w=>'<li>'+w+'</li>').join('')+'</ul>':'')+'</div>';
@@ -995,7 +1014,7 @@ window.CMPMAP={svg,W,H}})();
 
 ;
 
-/* v5-C: #explore 지도·단지 목록을 선택 단지로. 핀·카드 클릭 -> 상세(#selectedDetails), 필터 59/84/대형은 해당 면적대(9억~12억 범위 안)가 없는 단지를 흐리게 */
+/* v5-C: #explore 지도·단지 목록을 선택 단지로. 핀·카드 클릭 -> 상세(#selectedDetails), 필터 59/84/대형은 해당 면적대(수집 범위 안)가 없는 단지를 흐리게 */
 (()=>{const C=window.CMP,V=window.CMPV,M=window.CMPMAP;if(!C||!V||!M)return;const $=id=>document.getElementById(id),esc=V.esc;
 /* 기존 4개 단지 손글씨 정보(도보 안내·태그)는 그대로 살림 */
 const CUR=window.REPORT_DATA.legacy.mapNotes;
@@ -1003,7 +1022,7 @@ const FB={'59':b=>b==='59','84':b=>b==='84',large:b=>b==='90+'};
 let filter='all',picked='';
 function bands(it){const f=FB[filter];return V.inRange(it).filter(s=>!f||f(s.b))}
 function price(it){if(filter!=='all'){const b=bands(it).sort((a,b)=>a.med-b.med)[0];return b?{P:b.med/1e4,b:b.b}:null}const s=V.pick(it);return s?{P:s.P,b:s.b}:null}
-const priceTxt=it=>{const p=price(it);return p?'매매 '+p.P.toFixed(2)+'억<small class="am-psz">'+C.sizeLabel(p.b)+' · 6개월 중위</small>':esc(filter!=='all'?'이 면적대 없음(9억~12억 범위 안)':it.inDb?'범위 안 가격 없음':'DB 밖 · 가격 미연동')};
+const priceTxt=it=>{const p=price(it);return p?'매매 '+p.P.toFixed(2)+'억<small class="am-psz">'+C.sizeLabel(p.b)+' · 6개월 중위</small>':esc(filter!=='all'?'이 면적대 없음('+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안)':it.inDb?'범위 안 가격 없음':'DB 밖 · 가격 미연동')};
 function tags(it){const t=[];if(it.origKey)t.push(...CUR[it.origKey].tags);else{if(it.school)t.push(String(it.school.n).replace(/^서울/,'').replace(/등학교$/,'')+' '+it.school.m+'m');if(it.pkPerHh)t.push('주차 '+(window.BLDREF?BLDREF.txt(it,'pk'):it.pkPerHh+'대'))}
  {const _c=window.COMMUTE&&COMMUTE.get(it);if(_c&&_c.src!=='est')t.push('통근 '+COMMUTE.shortTxt(_c))}return t}
 function list(){const its=C.items();let cs=its.slice();const sort=$('sortSelect').value;
@@ -1016,7 +1035,7 @@ function map(){const its=C.items(),svg=$('autoMap');if(!svg)return;if(!C.loaded)
  const r=M.svg(its,{price:it=>{const p=price(it);return p?p.P.toFixed(2)+'억':''},dim:it=>filter!=='all'&&!bands(it).length});
  svg.innerHTML=r.html;svg.querySelectorAll('.am-pin').forEach(p=>p.classList.toggle('is-active',p.dataset.id===picked));
  const lg=$('amLegend');if(lg)lg.innerHTML=its.map(it=>'<span class="'+esc(it.cls)+'"><i class="cx-dot"></i>'+esc(it.label)+'</span>').join('')+'<span><i class="dot" style="background:#191f28;border-radius:2px;transform:rotate(45deg)"></i>통근 목적지(뚝섬역·봉은사역)</span>'+(r.river?'<span><i class="dot" style="background:#dcebfd"></i>한강(대략)</span>':'');
- const h=$('amHint');if(h)h.textContent='개념 위치도(대략적 위치, 축척·도로 아님) · 서울 후보 DB의 단지 좌표(카카오)로 자동 배치, 라벨은 겹치지 않게 옮겨 선으로 연결 · 가격은 9억~12억 범위 안 대표 면적대 6개월 중위가'+(r.missing?' · 좌표 없는 단지 '+r.missing+'개 제외':'');
+ const h=$('amHint');if(h)h.textContent='개념 위치도(대략적 위치, 축척·도로 아님) · 서울 후보 DB의 단지 좌표(카카오)로 자동 배치, 라벨은 겹치지 않게 옮겨 선으로 연결 · 가격은 '+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 대표 면적대 6개월 중위가'+(r.missing?' · 좌표 없는 단지 '+r.missing+'개 제외':'');
  const n=$('amAll');if(n)n.textContent=its.length;
  /* v6-5 R2: 접힘 기존 4개 단지 개념도 삭제 → 흐림 처리·정비사업 버튼 숨김 제거 */}
 function detail(){const d=$('selectedDetails');const it=C.items().find(x=>x.id===picked);if(!it){d.classList.remove('on');d.innerHTML='';return}
@@ -1046,7 +1065,7 @@ function asOf(){const c=C.data&&C.data.candidates;return c&&c.window?'계약 '+d
 /* 01 실거래가 */
 function price(its){const box=$('cmpPrice');if(!box)return;const rows=[];
  its.forEach(it=>{const b=V.inRange(it).sort((a,b)=>C.order(a.b)-C.order(b.b));const out=(it.sizes||[]).filter(s=>s.inRange===false);const p=V.pick(it);
-  if(!b.length){rows.push('<tr><td>'+V.nameCell(it)+'</td><td colspan="5">'+(it.inDb?'9억~12억 범위 안 면적대 없음':'서울 후보 DB에 없음 · 아래 기존 조사 참고')+'</td></tr>');return}
+  if(!b.length){rows.push('<tr><td>'+V.nameCell(it)+'</td><td colspan="5">'+(it.inDb?(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대 없음':'서울 후보 DB에 없음 · 아래 기존 조사 참고')+'</td></tr>');return}
   b.forEach((s,i)=>{const r=s.recent||{};rows.push('<tr><td>'+(i?'<span class="am-sub">'+esc(it.label)+'</span>':V.nameCell(it))+'</td><td>'+C.sizeLabel(s.b)+(p&&p.b===s.b?' <span class="tag b-blue">대표</span>':'')+'</td><td class="num"><b>'+V.eok(s.med)+'</b></td><td class="num">'+s.n+'건'+(s.n<3?' <span class="tag warn">⚠ 표본 적음</span>':'')+'</td><td class="num">'+pct(s.low)+'</td><td>'+(r.d?dd(r.d)+' · '+r.f+'층 · '+V.eok(r.a)+' · '+(+r.ar).toFixed(1)+'㎡':'—')+'</td></tr>')});
   if(out.length)rows.push('<tr class="am-outrow"><td><span class="am-sub">'+esc(it.label)+'</span></td><td colspan="5">범위 밖: '+out.map(s=>C.sizeLabel(s.b)+' '+V.eok(s.med)+'('+s.n+'건)').join(', ')+'</td></tr>')});
  box.innerHTML='<h3 style="margin-top:18px">선택 단지 면적대별 실거래 <span class="tag b-blue">자동</span></h3><p class="small">서울 후보 DB(국토부 매매 실거래, '+esc(asOf())+', 해제·직거래 제외) · 6개월 중위가가 '+esc(C.rangeText())+'인 면적대만 · 저층 비중 = 1~3층 거래 비율 · 대표 = #seoul과 같은 식으로 고른 면적대</p>'
@@ -1115,10 +1134,10 @@ function history(its){const box=$('cmpHistory');if(!box)return;
 function money(){const tb=$('financeRows');if(!tb)return false;const o=V.money(),S=window.SD;if(!o||!S||!C.data)return false;
  const i=Math.max(0,(+($('rate')||{}).value||0)/1200);const its=C.items();const rows=[];
  its.forEach(it=>{const p=V.pick(it,o);const b=V.inRange(it).sort((a,b)=>C.order(a.b)-C.order(b.b));
-  if(!b.length){rows.push('<tr><td>'+esc(it.label)+'</td><td colspan="5">'+(it.inDb?'9억~12억 범위 안 면적대 없음':'서울 후보 DB에 없음')+'</td></tr>');return}
+  if(!b.length){rows.push('<tr><td>'+esc(it.label)+'</td><td colspan="5">'+(it.inDb?(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대 없음':'서울 후보 DB에 없음')+'</td></tr>');return}
   b.forEach(s=>{const P=window.TS?TS.P(s):s.med/1e4,m=S.sdMoney(P,o),pmt=i?m.loan*1e4*i/(1-Math.pow(1+i,-360)):m.loan*1e4/360;
    rows.push('<tr class="'+(p&&p.b===s.b?'am-rep':'am-subrow')+'"><td><span class="'+esc(it.cls)+'"><i class="cx-dot"></i>'+esc(it.label)+'</span> '+C.sizeLabel(s.b)+(p&&p.b===s.b?' <span class="tag b-blue">대표</span>':'')+'</td><td>'+fmt(P)+(window.TS?TS.nb(s.n):'')+'</td><td>'+fmt(m.loan)+'</td><td>'+fmt(m.need)+'</td><td class="'+(m.margin<0?'val-minus':'val-plus')+'"><span class="sign">'+(m.margin<0?'부족':'잔여')+'</span> '+fmt(Math.abs(m.margin))+'</td><td>'+Math.round(pmt).toLocaleString()+'만원</td></tr>')})});
- tb.innerHTML=rows.join('');const h=$('cmpMoneyNote');if(h)h.innerHTML='선택 단지 '+its.length+'개의 9억~12억 범위 안 면적대('+(window.TS?TS.bl():'6개월 중위가')+') 기준 · 대표 = 바로 살 수 있는 가장 넓은 면적대(없으면 필요 자기자금이 가장 적은 면적대). 대출 = min(매매가×대출비율, 15억 이하 6억 상한).';return true}
+ tb.innerHTML=rows.join('');const h=$('cmpMoneyNote');if(h)h.innerHTML='선택 단지 '+its.length+'개의 '+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대('+(window.TS?TS.bl():'6개월 중위가')+') 기준 · 대표 = 바로 살 수 있는 가장 넓은 면적대(없으면 필요 자기자금이 가장 적은 면적대). 대출 = min(매매가×대출비율, 15억 이하 6억 상한).';return true}
 window.CMP_MONEY=money;
 /* 임장: 단지별 약점 */
 function inspect(its){const box=$('cmpInspect');if(!box)return;
@@ -1217,7 +1236,7 @@ function paintSums(p){const s=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
  s('pfSumEval',sumHtml(p,' · '+(p.preset==='custom'?'중요도 직접 설정':P.PRESET_NAME[p.preset])));
  s('pfSumMoney',sumHtml(p,' · 금리 '+p.rate+'%'));
  const g=p.gu.length?p.gu.length+'개 구':'서울 전체';
- s('pfSumSeoul',sumHtml(p,' · '+g+' · '+p.minArea+'㎡급↑ · '+p.minHh+'세대↑ · 초등 '+(p.schoolMax?p.schoolMax+'m':'제한 없음')+' · 역 '+(p.stationMax?p.stationMax+'m':'제한 없음')+' · 통근 '+p.commuteMax+'분'+(p.vlMax?' · 용적률 '+p.vlMax+'% 이하':'')));
+  {const B=P.budget(),m=P.money(B);s('pfSumSeoul',(m.dsrWarn?'<span class="pf-dsr-w">⚠ 상한 가격 기준 스트레스 DSR '+(m.dsr*100).toFixed(0)+'% (40% 초과)</span>':'')+'<a href="#prefs" title="내 조건(예산·대출·구·면적·거리·통근) 수정">수정</a>')} /* v7: 요약 글자 삭제, 수정 링크만 */
  const d=$('pfMoneyDsr');if(d){const B=P.budget(),m=P.money(B);
   d.innerHTML=(p.firstHome?'<b>생애최초 적용</b>: 대출 = min(매매가×70%, 6억). ':'')+(p.income?'상한 가격('+f2(B)+') 기준 스트레스 금리 '+(Math.round(m.stressRate*100)/100)+'% · 연 상환 '+Math.round(m.annualPay).toLocaleString()+'만원 · DSR '+(m.dsr*100).toFixed(1)+'%'+(m.dsrWarn?' <span class="pf-dsr-w">⚠ 40% 초과, 소득 기준 대출 가능액 약 '+f2(m.dsrMaxLoan)+'</span>':' (40% 이내)'):'연소득을 <a href="#prefs">내 조건</a>에 넣으면 스트레스 DSR(40%)을 확인합니다.')+' '+esc(P.STRESS_NOTE)+'.'}}
 /* 3. PREFS → 숨은 기존 입력 */
@@ -2051,7 +2070,7 @@ function say(t){if(!note){note=document.createElement('p');note.className='nm-no
 /* 안내 줄·범례: 네이버 모드일 때만 바꿈(SVG 문구는 되돌릴 수 있게 보관) */
 function hint(){if(st.mode!=='naver')return;const h=$('amHint'),lg=$('amLegend');
  if(h){if(!/^바탕: 네이버/.test(h.textContent))st.svgHint=[h.textContent,lg?lg.innerHTML:null];
-  h.textContent='바탕: 네이버 지도 · 핀을 누르면 목록 카드와 상세가 열립니다 · 가격은 9억~12억 범위 안 대표 면적대 6개월 중위가 · '+(st.touch?'두 손가락으로 확대, 한 손가락 이동은 [지도 이동] 켜기':'끌어서 이동, +/− 버튼 또는 Ctrl+휠로 확대')+' · 이름표가 겹치면 줄여 표시(확대하면 전체)'}
+  h.textContent='바탕: 네이버 지도 · 핀을 누르면 목록 카드와 상세가 열립니다 · 가격은 '+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 대표 면적대 6개월 중위가 · '+(st.touch?'두 손가락으로 확대, 한 손가락 이동은 [지도 이동] 켜기':'끌어서 이동, +/− 버튼 또는 Ctrl+휠로 확대')+' · 이름표가 겹치면 줄여 표시(확대하면 전체)'}
  if(lg)lg.querySelectorAll('span').forEach(s=>{if(/한강\(대략\)/.test(s.textContent))s.remove()})}
 /* ---- 대체: SVG 개념 위치도 ---- */
 function fallback(why){if(st.mode==='svg')return;st.mode='svg';st.why=why||'';
