@@ -20,7 +20,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # v6: 첫 실행에 추세 과거 달(약 750회) 받기. 이후 매일은 추가 호출 0
+    timeout-minutes: 150   # v7: 가격 범위 1억~100억 확장 첫 실행(건축물대장·카카오 신규 조회 + 용적률 월간 스냅샷). 평소는 수 분
     steps:
       - uses: actions/checkout@v4
 
@@ -58,3 +58,4 @@ jobs:
             sleep 10
           done
           exit 1
+
