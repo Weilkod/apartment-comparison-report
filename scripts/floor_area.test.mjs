@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseSeoulTitle,resolveFar,monthlyNeeded,retainFar} from './floor_area.mjs';
+const day='2026-12-09', normal={jk:'112601010010770001',year:1990}, target={jk:'112301100000450000',year:2001};
+const call=(g,rec,titles,csv,homes=0)=>resolveFar({g,today:day,homes,lookup:(_g,op)=>op.includes('Recap')?rec:titles,csv});
+const row=(i,hh,ar,extra={})=>({mgmBldrgstPk:String(i),dongNm:i+'동',hhldCnt:hh,vlRatEstmTotArea:ar,mainPurpsCdNm:'공동주택',etcPurps:hh?'공동주택(아파트)':'부대시설',...extra});
+test('API 우선, CSV 미호출',async()=>assert.equal((await call(normal,[{vlRat:296.86}],[],()=>assert.fail('CSV 호출'))).v,296.86));
+test('공유 대지는 한 번만 사용',async()=>{const r=await call(normal,[{hhldCnt:490,mainBldCnt:2,vlRatEstmTotArea:500}],[row(101,240,240,{platArea:200}),row(102,250,260,{platArea:200})],()=>assert.fail('CSV 호출'));assert.equal(r.v,250);assert.equal(r.ref.denominator,200);assert.equal(r.ref.estimated,true);});
+test('102동이 없으면 보류, CSV 보완 시 316.18%',async()=>{const rows=[row(101,44,6061.588),row(102,100,10719.76),row(103,76,8128.4),row(104,100,10719.76),row(105,40,5511.96),row(106,95,10198.02),row(107,35,3805.62),row(108,0,93.8),row(109,0,34.56),row(112,0,353.03)];const without=rows.filter(r=>r.dongNm!=='102동');assert.equal(await call(target,[],without,()=>without,490),null);const r=await call(target,[],without,()=>rows,490);assert.equal(r.v,316.18);assert.ok(r.ref.estimated);assert.equal(r.ref.denominator,17593.5);});
+test('세대수 불일치·대지면적 혼재는 보류',async()=>{const rows=[row(101,11,240,{platArea:100}),row(102,12,260,{platArea:200})];assert.equal(await call(normal,[{hhldCnt:25,mainBldCnt:2,vlRatEstmTotArea:500}],rows,()=>null),null);});
+test('월간 잠금·기재값 보호',()=>{assert.equal(monthlyNeeded({month:'2026-12'},day,false),false);assert.equal(monthlyNeeded({month:'2026-11'},day,false),true);assert.equal(monthlyNeeded(null,day,true),false);const old={v:296.86,ref:{src:'건축물대장'}};assert.strictEqual(retainFar(null,old),old);assert.strictEqual(retainFar({v:294.65,ref:{estimated:true}},old),old);});
+test('서울 CSV 자치구·필지 검증',()=>{const h='시군구코드명,법정동코드명,대지구분코드명,주지번,부지번,건축물대장일련번호,동명,대지면적,연면적,용적률산정연면적,용적률,주용도코드명,기타용도내용,세대수,사용승인일자';const fmt=s=>s.split(',').map(v=>'"'+v+'"').join(',');const csv=fmt(h)+'\r\n'+fmt('서울특별시 동대문구,이문동,대지,0045,0000,100713347,102동,0,11154.004,10719.76,0,공동주택,공동주택(아파트),100,2001-12-20');assert.equal(parseSeoulTitle(csv,'동대문구').get('이문동|45|0')[0].dongNm,'102동');assert.throws(()=>parseSeoulTitle(csv,'중랑구'));});
