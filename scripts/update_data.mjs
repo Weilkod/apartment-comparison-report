@@ -11,6 +11,7 @@ import { sdScore, sdPass, SD_DEFAULTS } from './seoul_score.mjs';
 import { runMarketStats } from './market_stats.mjs';
 import { runTrend } from './trend.mjs'; // v6: 시세 추세(2023-12~, 분기) → data/seoul/trend.json
 import { mergeBld } from './manual_bld.mjs'; // v6-5 R4
+import { fetchSeoulTitle, resolveFar, monthlyNeeded, retainFar, legacyFar } from './floor_area.mjs';
 import { backfillPs3Near, PS3_NEAR_DEFAULTS } from './ps3_near.mjs'; // v6-5 R6
 
 const DIR = 'data/seoul';
@@ -206,6 +207,51 @@ status.newLookups = { building: nb, kakao: ng };
 const MANF = await readJson(`${DIR}/manual_bld.json`, null);
 const MAN = MANF && MANF.items && typeof MANF.items === 'object' ? MANF.items : {};
 const mstat = { file: !!MANF, updatedAt: MANF?.updatedAt || null, vlRat: 0, pkFill: 0, pkReplace: 0, pkHidden: 0 };
+const farPath=DIR+'/cache_vlrat.json';
+let farMonth=await readJson(farPath,null);
+const farTargets=groups.filter(g=>(MAN[g.jk]?.hhld?.v??BLD[g.jk]?.hhld??0)>=CFG.minHouseholds);
+if(farTargets.length&&monthlyNeeded(farMonth,today,OFFLINE)){
+  const vals={...farMonth?.values};
+  const lookup=async(g,op)=>{
+    let rows=[];
+    for(let p=1;p<=20;p++){
+      const q=new URLSearchParams({serviceKey:KEY,sigunguCd:g.sggCd,bjdongCd:g.umdCd,platGbCd:'0',bun:String(g.bonbun).padStart(4,'0'),ji:String(g.bubun||0).padStart(4,'0'),_type:'json',numOfRows:'100',pageNo:String(p)});
+      const {status:code,text}=await getText('https://apis.data.go.kr/1613000/BldRgstHubService/'+op+'?'+q,{},2);
+      await sleep(CFG.delayMs);
+      let r;try{r=JSON.parse(text).response;}catch{return null;}
+      if(code!==200||r?.header?.resultCode!=='00'||!r.body||r.body.totalCount==null)return null;
+      const userRows=r.body.items?.item;
+      const pageRows=Array.isArray(userRows)?userRows:userRows?[userRows]:[];
+      rows.push(...pageRows);
+      if(rows.length>=+r.body.totalCount)return rows.length===+r.body.totalCount?rows:null;
+      if(!pageRows.length)return null;
+    }
+    return null;
+  };
+  const groupsCsv=new Map(), csvKey=g=>g.umdNm+'|'+Number(g.bonbun)+'|'+Number(g.bubun||0);
+  let csvFailed=0;
+  const csv=async g=>{
+    const gu=CFG.gu[g.sggCd];if(!gu)return null;
+    if(!groupsCsv.has(gu)){
+      try{
+        const all=await fetchSeoulTitle(gu), wanted=new Set(farTargets.filter(t=>t.sggCd===g.sggCd).map(csvKey));
+        groupsCsv.set(gu,new Map([...all].filter(([k])=>wanted.has(k))));
+      }catch{groupsCsv.set(gu,null);csvFailed++;}
+    }
+    return groupsCsv.get(gu)?.get(csvKey(g))??null;
+  };
+  let resolved=0;
+  for(const g of farTargets){
+    const bl=BLD[g.jk], man=MAN[g.jk];
+    const b=mergeBld(bl,man);
+    const next=await resolveFar({g,homes:man?.hhld?.v||0,lookup,csv,today});
+    if(next)resolved++;
+    vals[g.jk]=retainFar(next,vals[g.jk],legacyFar(b.vlRat,b.vlRatRef));
+  }
+  farMonth={month:today.slice(0,7),checkedAt:today,values:vals};
+  await writeJson(farPath,farMonth,true);
+  status.floorArea={month:farMonth.month,targets:farTargets.length,resolved,csvFailed};
+}
 const D = CFG.destinations;
 const items = [];
 for (const g of groups) {
@@ -215,9 +261,10 @@ for (const g of groups) {
   const dist = D.map(d => Math.round(hav(ge.x, ge.y, d.x, d.y)));
   const maxKm = Math.max(...dist) / 1000;
   const mb = mergeBld(bl, MAN[g.jk], mstat);
+  const monthlyFar=farMonth?farMonth.values?.[g.jk]:legacyFar(mb.vlRat,mb.vlRatRef);
   items.push({
     id: g.jk, nm: name, alt: Object.keys(g.names).filter(n => n !== name), gu: CFG.gu[g.sggCd], dong: g.umdNm, jibun: g.jibun, road: ge.road || g.road,
-    year: g.year, hhld: mb.hhld, hhldRef: mb.hhldRef, vlRat: mb.vlRat, vlRatRef: mb.vlRatRef,
+    year: g.year, hhld: mb.hhld, hhldRef: mb.hhldRef, vlRat: monthlyFar?.v??null, vlRatRef: monthlyFar?.ref??null,
     landPerHh: bl.platArea && mb.hhld ? +(bl.platArea / mb.hhld).toFixed(1) : null, pkPerHh: mb.pkPerHh, pkRef: mb.pkRef,
     x: ge.x, y: ge.y, station: ge.station, school: ge.school, ps3: ge.ps3, ps3Near: ge.ps3Near ?? null, mart: ge.mart, dist,
     estMin: Math.round(CFG.estimate.base + CFG.estimate.perKm * maxKm + (ge.station ? ge.station.m : 1500) / CFG.estimate.walkMPerMin),
