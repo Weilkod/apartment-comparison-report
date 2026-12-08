@@ -572,7 +572,14 @@ function sdMoney(P, o) {
   return { loan, need, margin, grp: margin >= -1e-9 ? 1 : (-margin <= o.tol + 1e-9 ? 2 : 3) };
 }
 // 평형 선택: 바로 살 수 있는 평형 중 가장 넓은 것, 없으면 필요 자기자금이 가장 적은 평형
+/* v7-B: o.pr 없이 부르는 다른 섹션(비교표·집중 비교·매수 평가·자금계획)은 #seoul 가격 범위(PREFS pMin/pMax) 안 면적대를 먼저 보고, 없으면 기존처럼 전체에서 고름 */
 function sdPickSize(it, o) {
+  if (!o.pr) { const g = window.PREFS && window.PREFS.ready ? window.PREFS.get() : null;
+    if (g && g.pMin != null && g.pMax != null) { const s = sdPickIn(it, { ...o, pr: [g.pMin, g.pMax] }); if (s) return s; }
+  }
+  return sdPickIn(it, o);
+}
+function sdPickIn(it, o) {
   const pr = o.pr; /* v7: #seoul 가격 범위 [최소, 최대](억). 가격 = 내 조건 가격 기준(TS.P: 6개월 중위가 / 최근 실거래) */
   const inR = s => { if (!pr) return s.inRange !== false; const P = window.TS ? window.TS.P(s) : s.med / 10000; return P != null && P >= pr[0] - 1e-9 && P <= pr[1] + 1e-9; };
   const sizes = (it.sizes || []).filter(s => inR(s) && s.n >= (o.minTrades || 2) && SD_ORDER[s.b] >= (o.minArea || 59));
@@ -805,7 +812,9 @@ function prPaint(pr,n){const box=$('sdPr');if(!box)return;
 {const box=$('sdPr');if(box){box.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sd-pr]');if(!b)return;const v=b.dataset.sdPr.split('-');prSet(v[0],v[1])});
  const onIn=()=>{const a=$('sdPrMin'),b=$('sdPrMax');if(!a||!b||String(a.value).trim()===''||String(b.value).trim()==='')return;prSet(a.value,b.value)};
  ['sdPrMin','sdPrMax'].forEach(id=>{const e=$(id);if(!e)return;e.addEventListener('change',onIn);e.addEventListener('keydown',ev=>{if(ev.key==='Enter')onIn()})})}}
-if(window.PREFS&&PREFS.onChange)PREFS.onChange((p,changed)=>{if(changed&&(changed.includes('pMin')||changed.includes('pMax'))&&S.data){S.limit=50;render()}});
+if(window.PREFS&&PREFS.onChange)PREFS.onChange((p,changed)=>{if(changed&&(changed.includes('pMin')||changed.includes('pMax'))&&S.data){S.limit=50;render();
+ /* v7-B: 대표 평형을 쓰는 다른 섹션(input 이벤트로만 다시 그리는 #evaluate·#money·선택 단지 화면)도 다시 그림 */
+ const c=$('cash');if(c)c.dispatchEvent(new Event('input',{bubbles:true}));if(window.CMPV&&CMPV.later)CMPV.later()}});
 buildGu();paintGu({});
 $('sdGu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.hasAttribute('data-gu-all'))guSel.clear();
@@ -1137,7 +1146,7 @@ function money(){const tb=$('financeRows');if(!tb)return false;const o=V.money()
   if(!b.length){rows.push('<tr><td>'+esc(it.label)+'</td><td colspan="5">'+(it.inDb?(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대 없음':'서울 후보 DB에 없음')+'</td></tr>');return}
   b.forEach(s=>{const P=window.TS?TS.P(s):s.med/1e4,m=S.sdMoney(P,o),pmt=i?m.loan*1e4*i/(1-Math.pow(1+i,-360)):m.loan*1e4/360;
    rows.push('<tr class="'+(p&&p.b===s.b?'am-rep':'am-subrow')+'"><td><span class="'+esc(it.cls)+'"><i class="cx-dot"></i>'+esc(it.label)+'</span> '+C.sizeLabel(s.b)+(p&&p.b===s.b?' <span class="tag b-blue">대표</span>':'')+'</td><td>'+fmt(P)+(window.TS?TS.nb(s.n):'')+'</td><td>'+fmt(m.loan)+'</td><td>'+fmt(m.need)+'</td><td class="'+(m.margin<0?'val-minus':'val-plus')+'"><span class="sign">'+(m.margin<0?'부족':'잔여')+'</span> '+fmt(Math.abs(m.margin))+'</td><td>'+Math.round(pmt).toLocaleString()+'만원</td></tr>')})});
- tb.innerHTML=rows.join('');const h=$('cmpMoneyNote');if(h)h.innerHTML='선택 단지 '+its.length+'개의 '+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대('+(window.TS?TS.bl():'6개월 중위가')+') 기준 · 대표 = 바로 살 수 있는 가장 넓은 면적대(없으면 필요 자기자금이 가장 적은 면적대). 대출 = min(매매가×대출비율, 15억 이하 6억 상한).';return true}
+ tb.innerHTML=rows.join('');const h=$('cmpMoneyNote');if(h)h.innerHTML='선택 단지 '+its.length+'개의 '+(window.CMP&&CMP.rangeText?CMP.rangeText():'수집')+' 범위 안 면적대('+(window.TS?TS.bl():'6개월 중위가')+') 기준 · 대표 = 바로 살 수 있는 가장 넓은 면적대(없으면 필요 자기자금이 가장 적은 면적대, 1번 \'가격 범위\'를 좁혔으면 그 안 면적대 우선). 대출 = min(매매가×대출비율, 15억 이하 6억 상한).';return true}
 window.CMP_MONEY=money;
 /* 임장: 단지별 약점 */
 function inspect(its){const box=$('cmpInspect');if(!box)return;
