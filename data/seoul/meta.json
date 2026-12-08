@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-08T16:32:18.062Z",
- "generatedAtKST": "2026-12-09 01:32",
+ "generatedAt": "2026-12-08T18:12:16.152Z",
+ "generatedAtKST": "2026-12-09 03:12",
  "window": {
   "from": "2026-06-09",
   "to": "2026-12-09",
@@ -24,41 +24,35 @@
   "filled": 400,
   "none": 0,
   "failed": 0,
-  "left": 525
+  "left": 125
  },
  "newLookups": {
-  "building": 889,
-  "kakao": 658
- },
- "floorArea": {
-  "month": "2026-12",
-  "targets": 1244,
-  "resolved": 966,
-  "csvFailed": 0
+  "building": 0,
+  "kakao": 0
  },
  "candidates": 1244,
  "manualBld": {
   "file": true,
-  "updatedAt": "2026-12-06T13:01:48.779Z",
-  "vlRat": 58,
-  "pkFill": 53,
-  "pkReplace": 3,
-  "pkHidden": 11,
+  "updatedAt": "2026-12-08T18:09:39.337Z",
+  "vlRat": 218,
+  "pkFill": 255,
+  "pkReplace": 14,
+  "pkHidden": 0,
   "hhld": 2
  },
  "refs": {
-  "vlRat": 1043,
-  "vlRatManual": 57,
-  "pk": 1010,
-  "pkManual": 56,
-  "ps3Near": 719
+  "vlRat": 1203,
+  "vlRatManual": 217,
+  "pk": 1223,
+  "pkManual": 269,
+  "ps3Near": 1119
  },
- "naverMeasured": 154,
+ "naverMeasured": 555,
  "defaultPass": {
-  "total": 303,
-  "g1": 255,
-  "g2": 48,
-  "verified": 152
+  "total": 375,
+  "g1": 319,
+  "g2": 56,
+  "verified": 363
  },
  "trend": {
   "newCalls": 0,
