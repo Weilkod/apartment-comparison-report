@@ -244,14 +244,15 @@ const REG='건축물대장';
 const dd=d=>d?String(d).slice(2,10).replace(/-/g,'.'):'';
 function ref(it,k){const K=KEY[k];if(!it||!K)return null;const v=it[K[0]];if(v==null||Number.isNaN(+v))return null;
  const r=it[K[1]]||{src:REG};const src=String(r.src||REG),reg=src===REG;
- return {v:+v,src,url:r.url||'',at:r.at||'',reg,note:r.note||'',short:reg?'':src+(r.at?' '+dd(r.at):'')}}
+ return {v:+v,src,url:r.url||'',at:r.at||'',reg,estimated:k==='vlRat'&&r.estimated===true,note:r.note||'',short:reg?'':src+(r.at?' '+dd(r.at):'')}}
 function tip(r,k){return (k==='vlRat'?'용적률':'주차')+': 건축물대장에 값이 없어 '+r.src+' 조사값을 씀'+(r.at?' · '+r.at+' 확인':'')+(r.note?' · '+r.note:'')}
 function naHtml(k,o){return '<span class="cl-na" title="'+(k==='vlRat'?'용적률':'주차대수')+'이 건축물대장에 없고 조사값도 없음">'+esc(o&&o.na||'대장 미기재')+'</span>'}
-function html(it,k,o){o=o||{};const r=ref(it,k);if(!r)return naHtml(k,it&&it.inDb===false?{na:'미확인'}:o);/* DB 밖 기존 단지 = 자료 없음 */const f=o.fmt||FMT[k],val=esc(f(r.v));
+function html(it,k,o){o=o||{};const r=ref(it,k);if(!r)return naHtml(k,it&&it.inDb===false?{na:'미확인'}:o);/* DB 밖 기존 단지 = 자료 없음 */const f=o.fmt||FMT[k],val=esc(r.estimated?r.v+'%':f(r.v));
+ if(r.estimated)return val+' <small class="cl-ref" title="'+esc(r.src+(r.note?' · '+r.note:''))+'">(추정값)</small>';
  if(r.reg||o.noRef)return val;
  const lab='('+esc(r.short)+')';
  return val+' '+(r.url?'<a class="cl-ref" href="'+esc(r.url)+'" target="_blank" rel="noopener" title="'+esc(tip(r,k))+'">'+lab+'</a>':'<small class="cl-ref" title="'+esc(tip(r,k))+'">'+lab+'</small>')}
-function txt(it,k,o){o=o||{};const r=ref(it,k);if(!r)return it&&it.inDb===false?'미확인':o.na||'대장 미기재';const f=o.fmt||FMT[k];return f(r.v)+(r.reg||o.noRef?'':' ('+r.short+')')}
+function txt(it,k,o){o=o||{};const r=ref(it,k);if(!r)return it&&it.inDb===false?'미확인':o.na||'대장 미기재';const f=o.fmt||FMT[k];return r.estimated?r.v+'% (추정값)':f(r.v)+(r.reg||o.noRef?'':' ('+r.short+')')}
 const MN={vlRat:'용적률',landPerHh:'세대당 대지',pkPerHh:'주차'};
 const PART={fut:['vlRat','landPerHh'],life:['pkPerHh'],all:['vlRat','landPerHh','pkPerHh']};
 function miss(a,part){const m=a&&a.miss||[];return (PART[part||'all']||PART.all).filter(k=>m.includes(k)).map(k=>MN[k])}
@@ -651,7 +652,7 @@ function cmpBtn(it){const on=!!(window.CMP&&window.CMP.has(it.id));return '<butt
 function row(x,i){const it=x.it,r=x.r,s=r.size,rc=s.recent||{};
 const map='https://map.kakao.com/link/map/'+encodeURIComponent(it.nm)+','+it.y+','+it.x;
 const t2=[it.gu+' '+it.dong,it.year+'년',it.hhld.toLocaleString()+'세대',SD_SIZE_LABEL[s.b]+(rc.ar?' (전용 '+rc.ar+'㎡)':''),'6개월 '+s.n+'건',rc.d?'최근 '+rc.d.slice(2).replace(/-/g,'.')+' '+rc.f+'층 '+fmt(rc.a/1e4):''].filter(Boolean).join(' · ');
-const t3=[it.school?'초등 '+esc(it.school.n.replace(/^서울/,''))+' '+it.school.m+'m':'초등 정보 없음',it.station?esc(it.station.n)+' '+it.station.m+'m':'',it.ps3!=null?'어린이집·유치원 '+it.ps3+'곳(500m'+(it.ps3Near&&it.ps3Near.m!=null?', 가장 가까운 곳 '+it.ps3Near.m+'m':'')+')':'',(()=>{const c=ccOf(it);if(!c||c.pub500==null)return '';const m=ccPubM(it);return '국공립 '+c.pub500+'곳(500m'+(m!=null?', 가장 가까운 곳 '+Math.round(m)+'m':'')+')'})(),window.BLDREF?'용적률 '+BLDREF.html(it,'vlRat'):it.vlRat!=null?'용적률 '+Math.round(it.vlRat)+'%':'',window.BLDREF?'주차 '+BLDREF.html(it,'pk',{fmt:v=>v+'대/세대'}):it.pkPerHh!=null?'주차 '+it.pkPerHh+'대/세대':''].filter(Boolean).join(' · ')+' · <a href="'+map+'" target="_blank" rel="noopener">지도</a>';
+const t3=[it.school?'초등 '+esc(it.school.n.replace(/^서울/,''))+' '+it.school.m+'m':'초등 정보 없음',it.station?esc(it.station.n)+' '+it.station.m+'m':'',it.ps3!=null?'어린이집·유치원 '+it.ps3+'곳(500m'+(it.ps3Near&&it.ps3Near.m!=null?', 가장 가까운 곳 '+it.ps3Near.m+'m':'')+')':'',(()=>{const c=ccOf(it);if(!c||c.pub500==null)return '';const m=ccPubM(it);return '국공립 '+c.pub500+'곳(500m'+(m!=null?', 가장 가까운 곳 '+Math.round(m)+'m':'')+')'})(),window.BLDREF?'용적률 '+BLDREF.html(it,'vlRat'):it.vlRat!=null?'용적률 '+(window.BLDREF?BLDREF.txt(it,'vlRat'):Math.round(it.vlRat)+'%'):'',window.BLDREF?'주차 '+BLDREF.html(it,'pk',{fmt:v=>v+'대/세대'}):it.pkPerHh!=null?'주차 '+it.pkPerHh+'대/세대':''].filter(Boolean).join(' · ')+' · <a href="'+map+'" target="_blank" rel="noopener">지도</a>';
 return '<div class="rc-item sd-item" data-g="'+s.grp+'"><div class="rc-main"><div class="t1"><span class="sd-rank">'+(i+1)+'</span><b>'+esc(it.nm)+'</b><span class="tag '+GL[s.grp][1]+'">'+GL[s.grp][0]+'</span>'+flags(it,r)+cmpBtn(it)+'</div><div class="t2">'+esc(t2)+'</div><div class="t3">'+t3+'</div></div>'+
 '<div data-l="'+(window.TS?TS.bl():'6개월 중위가')+'">'+fmt(s.P)+(window.TS?TS.nb(s.n):'')+'</div><div data-l="필요 자기자금">'+fmt(s.need)+'</div><div data-l="잔여/부족">'+signed(s.margin)+'</div>'+cm(it,r)+'<div data-l="점수" class="v-score" title="미래가치 '+(r.s5[0]==null?'미확인':r.s5[0].toFixed(1))+' · 육아·학군 '+r.s5[1].toFixed(1)+' · 가격·대출 '+r.s5[2].toFixed(1)+' · 교통·통근 '+r.s5[3].toFixed(1)+' · 생활·주차 '+r.s5[4].toFixed(1)+(window.BLDREF&&BLDREF.missTxt(r,'all')?' · '+BLDREF.missTxt(r,'all'):'')+'">'+r.score.toFixed(1)+'</div></div>'}
 const TH='<div class="rc-item rc-th" aria-hidden="true"><div class="rc-main">단지 · 후보 평형</div><div>6개월 중위가</div><div>필요 자기자금</div><div>잔여/부족</div><div>통근(먼 곳)</div><div>점수</div></div>';
@@ -735,7 +736,7 @@ function ltRow(x){const it=x.it,r=x.r,s=r.size,rc=s.recent||{},sm=v=>'<small>'+v
   td('n',sc?sc.m.toLocaleString()+'m'+sm(esc(sc.n.replace(/^서울/,''))):'—',sc?sc.n:'')+
   td('n',it.ps3!=null?it.ps3+'곳'+sm(nr&&nr.m!=null?'가장 가까운 곳 '+nr.m.toLocaleString()+'m':'—'):'—',nr&&nr.n?'가장 가까운 어린이집·유치원: '+nr.n+' '+nr.m+'m':'')+
    ltPub(it)+
-  td('n lt-ref',window.BLDREF?BLDREF.html(it,'vlRat'):it.vlRat!=null?Math.round(it.vlRat)+'%':'—')+
+  td('n lt-ref',window.BLDREF?BLDREF.html(it,'vlRat'):it.vlRat!=null?(window.BLDREF?BLDREF.txt(it,'vlRat'):Math.round(it.vlRat)+'%'):'—')+
   td('n lt-ref',window.BLDREF?BLDREF.html(it,'pk',{fmt:v=>v+'대'}):it.pkPerHh!=null?it.pkPerHh+'대':'—')+
   td('n v-score','<b>'+r.score.toFixed(1)+'</b>'+(fna?'<small class="cl-na">미래가치 미확인</small>':''),ltScoreTip(r))+'</tr>'}
 /* 표 HTML: 안내 줄 + 머리글 표(sticky) + 본문 표(가로 스크롤). 본문 표에도 화면에 안 보이는 머리글(스크린리더용) */
@@ -813,7 +814,7 @@ function autoPros(it,r){const p=[],m=[];
  if(it.school&&it.school.m<=400)p.push('초등 '+esc(it.school.n.replace(/^서울/,''))+' '+it.school.m+'m');else if(it.school)m.push('초등 '+esc(it.school.n.replace(/^서울/,''))+' '+it.school.m+'m');
  if(it.hhld>=1000)p.push(it.hhld.toLocaleString()+'세대 대단지');
  if(it.pkPerHh!=null)(it.pkPerHh>=1.1?p:m).push('세대당 주차 '+it.pkPerHh+'대');
- if(it.vlRat==null)m.push('용적률 미확인 · 점수 제외');else if(it.vlRat<=220)p.push('용적률 '+Math.round(it.vlRat)+'%');else if(it.vlRat>=300)m.push('용적률 '+Math.round(it.vlRat)+'%');
+ if(it.vlRat==null)m.push('용적률 미확인 · 점수 제외');else if(it.vlRat<=220)p.push('용적률 '+(window.BLDREF?BLDREF.txt(it,'vlRat'):Math.round(it.vlRat)+'%'));else if(it.vlRat>=300)m.push('용적률 '+(window.BLDREF?BLDREF.txt(it,'vlRat'):Math.round(it.vlRat)+'%'));
  if(r&&r.size.n<3)m.push(C.sizeLabel(r.size.b)+' 거래 '+r.size.n+'건(표본 적음)');
  if(r&&!r.verified)m.push('통근 직선거리 추정 약 '+r.commute+'분');else if(r)p.push('통근 '+(window.COMMUTE?COMMUTE.shortTxt(COMMUTE.get(it)):r.commute+'분'));
  return {p:p.slice(0,4),m:window.TSR?TSR.minus(it,r):m.slice(0,4)}}
@@ -1307,8 +1308,8 @@ function risks(it,o){o=o||{};const p=o.prefs||prefs(),out=[];const add=(level,ke
  if(it.year){const y30=it.year+30;if(y30>Y+RULES.age30Warn)add('warn','age30','30년 도래 '+y30+'년(앞으로 '+(y30-Y)+'년) · 재건축은 먼 이야기');
   else if(y30>Y)add('info','age30','30년 도래 '+y30+'년(앞으로 '+(y30-Y)+'년)')}
  if(it.vlRat==null)add('info',it.landPerHh==null?'futNull':'vlNull',it.landPerHh==null?'미래가치 미확인(용적률·대지지분 없음)':'용적률 미확인 · 점수 제외');
- else if(it.vlRat>=RULES.vlHigh)add('warn','vlHigh','용적률 '+Math.round(it.vlRat)+'% · 재건축 사업성 부담');
- else if(p.vlMax&&it.vlRat>p.vlMax)add('warn','vlMax','용적률 '+Math.round(it.vlRat)+'% · 상한 '+p.vlMax+'% 초과');
+ else if(it.vlRat>=RULES.vlHigh)add('warn','vlHigh','용적률 '+(window.BLDREF?BLDREF.txt(it,'vlRat'):Math.round(it.vlRat)+'%')+' · 재건축 사업성 부담');
+ else if(p.vlMax&&it.vlRat>p.vlMax)add('warn','vlMax','용적률 '+(window.BLDREF?BLDREF.txt(it,'vlRat'):Math.round(it.vlRat)+'%')+' · 상한 '+p.vlMax+'% 초과');
  if(it.pkPerHh!=null&&it.pkPerHh<RULES.parkLow)add('info','parking','세대당 주차 '+it.pkPerHh+'대');
  if(/주공|시영/.test(it.nm||'')&&it.year<=1990)add('info','rebuildStage','재건축 추진 단계 확인 필요');
  return out.sort((a,b)=>(a.level==='warn'?0:1)-(b.level==='warn'?0:1))}
