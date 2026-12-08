@@ -1,5 +1,5 @@
 {
- "note": "서울 후보 단지 수집 설정. 바꾸면 다음 자동 실행부터 반영됩니다. 가격 범위(v5): 최근 6개월 실거래 면적대 중위가가 priceFloorManwon~priceCeilingManwon(만원, 9억~12억)이고 거래 minTradesPerSize건 이상인 면적대가 하나라도 있는 단지만 후보에 담습니다. 후보 단지의 다른 면적대도 함께 담되 inRange=false로 표시합니다. 시세 추세(v6): trendFrom 계약월부터 분기별 면적대 중위가를 data/seoul/trend.json에 씁니다. 최근 recentMonths개월은 매일 새 값, 그 전 달은 data/seoul/cache_trades 캐시(한 번 받으면 다시 받지 않음). 첫 실행 등 캐시가 없을 때 신규 호출은 trendMaxNewCalls(페이지)·trendMaxMinutes(분)까지만, 나머지는 다음 실행에서 이어 받습니다. v6-5: 용적률·주차는 건축물대장 우선, 빈칸과 주차 이상값(0.2대/세대 미만)만 data/seoul/manual_bld.json 조사값으로 채웁니다(근거 vlRatRef·pkRef). 가장 가까운 어린이집·유치원(ps3Near)은 카카오 로컬 PS3 거리순 검색(반경 ps3NearRadius m)으로 cache_geo.json에 한 번 저장하고, 없는 단지는 한 실행에 ps3NearMaxPerRun개까지 채웁니다.",
+ "note": "서울 후보 단지 수집 설정. 바꾸면 다음 자동 실행부터 반영됩니다. 가격 범위(v5): 최근 6개월 실거래 면적대 중위가가 priceFloorManwon~priceCeilingManwon(만원, v7부터 1억~100억: 사실상 전 가격대를 담고 화면의 '가격 범위' 메뉴에서 거름)이고 거래 minTradesPerSize건 이상인 면적대가 하나라도 있는 단지만 후보에 담습니다. 후보 단지의 다른 면적대도 함께 담되 inRange=false로 표시합니다. 시세 추세(v6): trendFrom 계약월부터 분기별 면적대 중위가를 data/seoul/trend.json에 씁니다. 최근 recentMonths개월은 매일 새 값, 그 전 달은 data/seoul/cache_trades 캐시(한 번 받으면 다시 받지 않음). 첫 실행 등 캐시가 없을 때 신규 호출은 trendMaxNewCalls(페이지)·trendMaxMinutes(분)까지만, 나머지는 다음 실행에서 이어 받습니다. v6-5: 용적률·주차는 건축물대장 우선, 빈칸과 주차 이상값(0.2대/세대 미만)만 data/seoul/manual_bld.json 조사값으로 채웁니다(근거 vlRatRef·pkRef). 가장 가까운 어린이집·유치원(ps3Near)은 카카오 로컬 PS3 거리순 검색(반경 ps3NearRadius m)으로 cache_geo.json에 한 번 저장하고, 없는 단지는 한 실행에 ps3NearMaxPerRun개까지 채웁니다.",
  "gu": {
   "11110": "종로구",
   "11140": "중구",
@@ -28,8 +28,8 @@
   "11740": "강동구"
  },
  "windowMonths": 6,
- "priceFloorManwon": 90000,
- "priceCeilingManwon": 120000,
+ "priceFloorManwon": 10000,
+ "priceCeilingManwon": 1000000,
  "minTradesPerSize": 2,
  "minHouseholds": 300,
  "maxNewLookups": 1500,
@@ -61,3 +61,4 @@
   "note": "통근 추정(분) = 10 + 4.0×(두 목적지 중 먼 곳까지 직선 km) + 가까운 역까지 직선 m ÷ 80. 네이버 실측이 없는 단지의 1차 거름용이며 실제보다 길게 나오는 편."
  }
 }
+
