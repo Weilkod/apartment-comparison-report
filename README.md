@@ -20,7 +20,7 @@
 - 페이지: https://weilkod.github.io/apartment-comparison-report/ (후보 섹션: `#seoul`)
 
 ## 편집하는 파일
-- `index.html` — 현재 운영본(v6-5). CSS·JS가 모두 이 파일 안에 있습니다. `data/seoul/*.json`은 `#seoul` 섹션과 비교 단지 선택(`window.CMP`)이 읽습니다.
+- `index.html`은 화면 틀, `report.js`와 `market-stats.js`는 렌더러입니다. 브라우저는 `data.json` 하나에서 화면 데이터를 읽습니다. [데이터 수정 및 갱신 방법](DATA-UPDATE.md)을 참고하세요.
 - 비교 단지 선택(v5-B): `window.CMP` — `ids`, `items()`, `add(id)`, `remove(id)`, `set(ids)`, `has(id)`, `reset()`, `onChange(fn)`, `ready`(Promise), 문서 이벤트 `cmp:change`. 선택은 localStorage `house-cmp-v1`과 주소 `?c=id1,id2`에 저장됩니다(최대 6개, 최소 1개). `#recommend` `#evaluate` `#summary`가 선택을 따라 바뀝니다. v5-C부터 나머지 메뉴(`#price` ~ `#decision`)와 `#explore` 지도도 선택 단지 기준입니다. 한눈에 비교 지도는 네이버 Dynamic Map을 사용하며 실패하면 SVG 개념 위치도로 표시하고, 기존 4개 단지의 수동 조사 내용은 기존 단지를 골랐을 때만 각 섹션의 '기존 4개 단지 조사'로 보입니다.
 - `scripts/seoul_score.mjs` — 후보 점수·필터 계산. **index.html의 `#seoul` 스크립트에 같은 코드가 들어 있으니 한쪽을 고치면 다른 쪽도 고칩니다.**
 - `scripts/update_data.mjs` — 매일 데이터 갱신 스크립트(GitHub Actions에서 실행)
@@ -39,6 +39,7 @@
 ## 자동 갱신
 | 무엇 | 언제 | 누가 | 결과 파일 |
 |---|---|---|---|
+| 화면 데이터 묶음 갱신 및 Pages 배포 | 매일 07:00 KST | GitHub Actions `publish-pages.yml` | `data.json` |
 | 서울 25개 구 매매 실거래(최근 6개월), 새 단지의 건축물대장·카카오 위치 조회, 후보 계산 | 매일 05:00 KST | GitHub Actions `update-data.yml` | `candidates.json`, `meta.json`, `cache_*.json` |
 | 시세 추세(분기) | 매일 05:00 KST | `update-data.yml` | `trend.json`, `cache_trades/` |
 | 정비구역 경계·목록·진행단계 | 매일 05:30 KST | GitHub Actions `update-projects.yml` | `data/projects/*` |
@@ -52,7 +53,7 @@
 ## `data/seoul/` 파일
 | 파일 | 내용 |
 |---|---|
-| `candidates.json` | 페이지가 읽는 후보 단지(거래 2건 이상 면적대 중 6개월 중위가 9억~12억인 면적대가 하나라도 있고 300세대 이상). 면적대마다 `inRange`(범위 안 여부)가 있고, 범위 밖 면적대는 화면 계산에서 뺍니다 |
+| `candidates.json` | `data.json`에 묶이는 후보 단지(거래 2건 이상 면적대 중 6개월 중위가 9억~12억인 면적대가 하나라도 있고 300세대 이상). 면적대마다 `inRange`(범위 안 여부)가 있고, 범위 밖 면적대는 화면 계산에서 뺍니다 |
 | `meta.json` | 갱신 시각, 거래 기간, 건수, 오류 |
 | `cache_bld.json`, `cache_geo.json` | 건축물대장·카카오 조회 캐시(지번 단위). 새 단지만 추가 조회 |
 | `commute_naver.json` | 네이버 평일 07:30 출발 기준 통근 시간(154개 단지) |

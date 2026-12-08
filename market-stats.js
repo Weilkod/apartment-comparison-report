@@ -4,12 +4,6 @@
   const root = document.getElementById('market-stats');
   if (!root) return;
 
-  const DATA_URL = 'data/seoul/market.json';
-  const PAGES_DATA_URL = 'https://raw.githubusercontent.com/Weilkod/apartment-comparison-report/main/data/seoul/market.json';
-  const HISTORY_URL = 'data/seoul/market-history.json';
-  const PAGES_HISTORY_URL = 'https://raw.githubusercontent.com/Weilkod/apartment-comparison-report/main/data/seoul/market-history.json';
-  const PERIODS_URL = 'data/seoul/market-periods.json';
-  const PAGES_PERIODS_URL = 'https://raw.githubusercontent.com/Weilkod/apartment-comparison-report/main/data/seoul/market-periods.json';
   // 기준일(데이터 갱신일) 기준 기간 비교: 가격은 기준일까지, 거래량은 신고 기한(30일)을 뺀 구간으로 비교한다.
   const RANGE_PERIODS = [
     ['30d', '최근 30일', true], ['90d', '최근 90일', true], ['180d', '최근 180일', true], ['1y', '최근 1년', false],
@@ -375,47 +369,19 @@
     return panel;
   }
 
-  function isPublishedPages() {
-    return location.hostname === 'weilkod.github.io' && location.pathname === '/apartment-comparison-report/';
-  }
-
-  async function readHistory(url) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6500);
-    try {
-      const response = await fetch(url, { cache: 'no-cache', credentials: 'omit', signal: controller.signal });
-      if (!response.ok) {
-        const error = new Error('history HTTP error');
-        error.status = response.status;
-        throw error;
-      }
-      const data = await response.json();
-      if (data?.version !== 1 || typeof data.asOf !== 'string' || !datePattern.test(data.asOf) ||
-          !monthPattern.test(data.asOf.slice(0, 7)) || typeof data.source !== 'string' ||
-          !Array.isArray(data.months) || !data.months.length ||
-          !data.months.every(m => typeof m?.month === 'string' && monthPattern.test(m.month) && typeof m.provisional === 'boolean') ||
-          new Set(data.months.map(m => m.month)).size !== data.months.length ||
-          !data.months.some(m => m.month < data.asOf.slice(0, 7)) || !isObject(data.city) ||
-          !Array.isArray(data.districts) || !isObject(data.coverage) || !Array.isArray(data.coverage.missing) ||
-          !Number.isInteger(data.coverage.expected) || data.coverage.expected < 0) {
-        throw new Error('unsupported history data');
-      }
-      return data;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
   async function loadHistory() {
-    const published = isPublishedPages();
-    if (published) {
-      try {
-        return { data: await readHistory(PAGES_HISTORY_URL), fallback: false };
-      } catch {
-        // Keep this usable when the public branch is ahead of Pages or temporarily unavailable.
-      }
+    const data = window.REPORT_DATA.seoul.marketHistory;
+    if (data?.version !== 1 || typeof data.asOf !== 'string' || !datePattern.test(data.asOf) ||
+        !monthPattern.test(data.asOf.slice(0, 7)) || typeof data.source !== 'string' ||
+        !Array.isArray(data.months) || !data.months.length ||
+        !data.months.every(m => typeof m?.month === 'string' && monthPattern.test(m.month) && typeof m.provisional === 'boolean') ||
+        new Set(data.months.map(m => m.month)).size !== data.months.length ||
+        !data.months.some(m => m.month < data.asOf.slice(0, 7)) || !isObject(data.city) ||
+        !Array.isArray(data.districts) || !isObject(data.coverage) || !Array.isArray(data.coverage.missing) ||
+        !Number.isInteger(data.coverage.expected) || data.coverage.expected < 0) {
+      throw new Error('unsupported history data');
     }
-    return { data: await readHistory(HISTORY_URL), fallback: published };
+    return { data, fallback: false };
   }
 
   function monthNumber(month) { return Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1; }
@@ -1237,10 +1203,8 @@
 
   function isObject(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
 
-  async function readData(url, signal) {
-    const response = await fetch(url, { cache: 'no-cache', signal });
-    if (!response.ok) throw new Error('market data HTTP error');
-    const data = await response.json();
+  function readData() {
+    const data = window.REPORT_DATA.seoul.market;
     if (!data || data.version !== 1 || !datePattern.test(data.asOf) || !['fixture', 'live', 'cache'].includes(data.mode) ||
         typeof data.source !== 'string' || ![data.city?.metrics, data.periods, data.bands, data.ranking].every(isObject) ||
         !Array.isArray(data.districts) || !Array.isArray(data.months)) {
@@ -1249,10 +1213,8 @@
     return data;
   }
 
-  async function readPeriods(url, signal) {
-    const response = await fetch(url, { cache: 'no-cache', signal });
-    if (!response.ok) throw new Error('periods HTTP error');
-    const data = await response.json();
+  function readPeriods() {
+    const data = window.REPORT_DATA.seoul.marketPeriods;
     if (!data || data.version !== 1 || !datePattern.test(data.asOf) || ![data.windows, data.city, data.districts].every(isObject)) {
       throw new Error('unsupported periods data');
     }
@@ -1261,19 +1223,11 @@
 
   // 기간별 집계는 없어도 나머지 통계는 보여야 하므로 실패를 상태로 돌려준다.
   async function loadPeriods() {
-    let P = null, fallback = false;
-    if (isPublishedPages()) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-      try { P = await readPeriods(PAGES_PERIODS_URL, controller.signal); } catch { /* 로컬 파일로 */ } finally { clearTimeout(timeout); }
-      fallback = !P;
-    }
-    if (!P) {
-      try { P = await readPeriods(PERIODS_URL); } catch { return { P: null, reason: 'missing' }; }
-    }
+    let P;
+    try { P = readPeriods(); } catch { return { P: null, reason: 'missing' }; }
     // 전체 백필이 덜 끝나도 준비된 기간은 보여주고, 준비된 기간이 하나도 없을 때만 전체를 준비 중으로 둔다.
     if (!RANGE_PERIODS.some(([key]) => periodReady(P, key))) return { P: null, reason: 'incomplete' };
-    return { P, reason: '', fallback };
+    return { P, reason: '', fallback: false };
   }
 
   async function load() {
@@ -1282,23 +1236,7 @@
     feedback.replaceChildren(loadStatus);
     root.setAttribute('aria-busy', 'true');
     try {
-      const published = isPublishedPages();
-      let data;
-      if (published) {
-        // Commits made by a workflow can update the public branch without rebuilding Pages.
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 5000);
-        try {
-          data = await readData(PAGES_DATA_URL, controller.signal);
-        } catch {
-          // The local published file may be older; keep its actual as-of date and say so.
-        } finally {
-          clearTimeout(timeout);
-        }
-      }
-      const localFallback = published && !data;
-      if (!data) data = await readData(DATA_URL);
-      render(data, localFallback, await periodsPromise);
+      render(readData(), false, await periodsPromise);
       feedback.replaceChildren(el('span', '서울 시장 통계를 불러왔습니다.', { class: 'ms-sr-only' }));
       if (active) {
         heading.setAttribute('tabindex', '-1');
