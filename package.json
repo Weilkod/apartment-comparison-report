@@ -1,0 +1,11 @@
+{
+  "name": "apartment-comparison-report",
+  "private": true,
+  "type": "commonjs",
+  "description": "서울 아파트 비교 리포트(정적 사이트). 의존성 없음. 검사·코드 지도 스크립트만 둔다.",
+  "scripts": {
+    "check": "node scripts/agent-check.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "codemap": "node scripts/gen-codemap.mjs"
+  }
+}
