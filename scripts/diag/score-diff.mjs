@@ -27,6 +27,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { reportSource } from '../report-modules.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
@@ -47,7 +48,8 @@ const NV = SEOUL.naver || { items: {} };
 const nvMax = it => { const n = NV.items?.[it.id], ok = l => l && l.min != null && !l.limited && !l.excluded; return n && ok(n.ttuk) && ok(n.bong) ? Math.max(n.ttuk.min, n.bong.min) : null; }; // update_data.mjs 280줄 사본
 
 // ---------- 화면 구현(report.js에서 잘라 실행) ----------
-const SRC = await readFile(path.join(repo, 'report.js'), 'utf8');
+// M-24: report.js는 js/ 모듈로 나뉨. 로드 순서대로 이어 붙인 글(= 예전 report.js와 같은 글자)을 읽는다. 모듈 목록이 없는 예전 커밋은 report.js.
+const SRC = reportSource(repo).text;
 function cut(startMark, endMark, { from = 0, includeEnd = true } = {}) {
   const a = SRC.indexOf(startMark, from); if (a < 0) throw new Error('report.js 표지 없음: ' + startMark);
   const b = SRC.indexOf(endMark, a); if (b < 0) throw new Error('report.js 끝 표지 없음: ' + endMark);
