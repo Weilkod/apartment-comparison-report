@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./data.json)",
+      "Read(./data/seoul/cache_trades/**)",
+      "Read(./data/seoul/market-daily/**)",
+      "Read(./archive/**)",
+      "Read(./data/projects/boundaries.geojson)",
+      "Read(./data/projects/zones.json)",
+      "Edit(./data.json)",
+      "Edit(./data/seoul/cache_trades/**)",
+      "Edit(./data/seoul/market-daily/**)",
+      "Edit(./archive/**)",
+      "Edit(./data/seoul/cache_*)",
+      "Edit(./data/seoul/candidates.json)",
+      "Edit(./data/seoul/meta.json)",
+      "Edit(./data/seoul/trend.json)",
+      "Edit(./data/seoul/childcare.json)",
+      "Edit(./data/seoul/market.json)",
+      "Edit(./data/seoul/market-history.json)",
+      "Edit(./data/seoul/market-periods.json)",
+      "Edit(./data/projects/**)",
+      "Edit(./docs/generated/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/hooks/post-edit.mjs"],
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

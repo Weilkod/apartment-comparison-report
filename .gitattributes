@@ -1,0 +1,19 @@
+# 여러 브랜치가 같은 줄 끝에 항목을 덧붙이는 문서: 충돌 대신 양쪽 줄을 모두 남긴다(git 내장 union 드라이버)
+docs/status/LESSONS.md merge=union
+docs/decisions/README.md merge=union
+
+# 생성물: GitHub 화면의 diff·언어 통계에서 접는다
+data.json linguist-generated=true
+data/seoul/cache_trades/** linguist-generated=true
+data/seoul/cache_*.json linguist-generated=true
+data/seoul/market-daily/** linguist-generated=true
+data/seoul/candidates.json linguist-generated=true
+data/seoul/meta.json linguist-generated=true
+data/seoul/trend.json linguist-generated=true
+data/seoul/childcare.json linguist-generated=true
+data/seoul/market.json linguist-generated=true
+data/seoul/market-history.json linguist-generated=true
+data/seoul/market-periods.json linguist-generated=true
+data/projects/** linguist-generated=true
+docs/generated/** linguist-generated=true
+archive/** linguist-generated=true
