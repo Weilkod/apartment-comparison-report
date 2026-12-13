@@ -1,7 +1,7 @@
 # agent/M-24-modules
 
 - 작업: M-24 report.js 모듈 분리(동작 불변) / 레인: A4 / 계획: 없음(A1 지시)
-- 갱신 시각: 2026-12-13 12:40 KST / 작성: A4(Claude)
+- 갱신 시각: 2026-12-13 12:55 KST / 작성: A4(Claude)
 
 ## 현재
 ### 목표
@@ -26,8 +26,32 @@
 - `node --check js/*.js`(로컬): 19개 통과. 로더·스크립트 4개 `node --check` 통과
 - `node scripts/report-modules.test.mjs`(로컬): tests 4, pass 4, fail 0
 - `node scripts/gen-codemap.mjs`(로컬): 생성 312줄
-- PR CI: 아래 '기록' 참고
+- PR #10 CI(헤드 ef6012c, 모두 성공):
+  - agent-check: PASS 6, WARN 1, FAIL 0. [a] 51개 파일(화면 모듈 19) 오류 0, [b] 파일 8개 tests 69 pass 69 fail 0(report-modules.test.mjs 4개 포함), [f] 변경 30개 금지 0, [g] codemap 최신. [e] WARN 9건 = AGENTS.md 6곳·docs/status/LESSONS.md 3곳이 지운 `report.js`를 가리킴(A1 문서, 아래 남은 일) <!-- path-check: ignore -->
+  - e2e: 10 passed(24.5초)
+  - quality-report score-snapshot: 후보 1,242개, fixed·same 모두 점수 있음 1,242/1,242, 표시 점수 차이 0, 통과 379/379, 통과 여부 차이 0, 면적대 다름 0. 결과 차이 0
+  - lighthouse 대표 실행: 모바일 성능 83·접근성 93, PC 성능 72·접근성 86(임계값 모바일 83·PC 70·접근성 85 모두 충족, warn 전용)
 - 로컬 `npm run check` 전체는 자식 프로세스 실행이 막혀 돌리지 못함(CI 결과로 대신)
+
+### 로컬 git 환경에서 이어가기
+```
+git fetch origin
+git checkout agent/M-24-modules
+git log -5 --oneline            # 마지막 ef6012c 또는 이 인계 커밋
+npm run check                   # 기대: FAIL 0, [a] 화면 모듈 19, [b] pass 69 fail 0, [e] WARN 9(AGENTS.md·LESSONS.md의 report.js)
+node --test scripts/report-modules.test.mjs   # 기대: pass 4
+npm run codemap && git diff --stat docs/generated/   # 기대: 변경 없음
+git show a12614b:data.json > /tmp/data.json && node scripts/diag/score-diff.mjs /tmp/data.json --repo . --json /tmp/sd.json && node scripts/score-snapshot-check.mjs /tmp/sd.json --expect-items 1242   # 기대: 차이 0
+git show a12614b:data.json > data.json && python -m http.server 5174 &   # 미리보기·E2E용(data.json은 커밋하지 않음, 끝나면 git checkout -- data.json)
+E2E_BASE_URL=http://127.0.0.1:5174/ npx playwright test --config=playwright.config.mjs   # 기대: 10 passed
+```
+- PR 전에 최신 dev로 rebase(AGENTS.md 4-2). 이어 붙임 확인: `cat js/*.js`(이름순 = 로드 순서)가 `git show 9a8a258:report.js`와 같아야 한다 <!-- path-check: ignore -->
+
+### 남은 일
+- A8 리뷰, A3 검토(아래 A3 레인 파일), 사람 승인 뒤 A1이 dev 병합. 이 브랜치는 병합하지 않았다
+- A1: AGENTS.md의 `report.js` 언급 갱신(1절, 2-5, 5절 레인 표·영역 줄 표, 9절), docs/status/LESSONS.md 16·31줄. agent-check [e] WARN 9건이 없어지면 끝 <!-- path-check: ignore -->
+- PR에 PC·모바일 캡처 첨부(AGENTS.md 7절). 이 세션에서는 못 함(화면 변경이 없는 구조 PR이라 e2e 첨부 스크린샷으로 대신 가능)
+- 릴리스 뒤 운영 확인: 개발자 도구 Network에 `js/*.js` 19개 200, 콘솔 오류 0
 
 ### 다음 테스트
 - PR에서 agent-check [a] PASS(화면 모듈 19), [b] report-modules.test.mjs 포함 fail 0, [g] PASS
@@ -47,4 +71,5 @@
 - 브라우저 캐시: 모듈 주소는 `?v=1` 고정(예전 report.js와 같은 방식). 다음 모듈 수정 때 같은 주소면 캐시된 옛 모듈을 받을 수 있는 위험은 예전과 같다
 
 ## 기록
+- 2026-12-13 12:55 PR #10 열림, CI 전부 성공(agent-check FAIL 0·e2e 10 passed·점수 차이 0). A1 지시로 이 지점에서 마무리, 인계 갱신
 - 2026-12-13 12:40 dev 9a8a258에서 브랜치 생성, 모듈 8개 커밋 + 로더 전환 + report.js 삭제 + 스크립트 3개 커밋 + 워크플로 1개 커밋
