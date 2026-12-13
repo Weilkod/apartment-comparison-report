@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // M-03 UX 기준선 측정(A7). 계측(GA4·Clarity) 설치 전 운영 사이트 상태를 같은 방법으로 다시 잴 수 있게 한다.
-// 사용: npx playwright install chromium && node scripts/ux-baseline.mjs [--url <주소>] [--out tests/baseline/baseline.json] [--psi <psi.json>]
+// 사용: npm i --no-save playwright@1.49.1 && npx playwright install chromium && node scripts/ux-baseline.mjs [--url <주소>] [--out tests/baseline/run-<YYYY-MM-DD>.json] [--psi <psi.json>]
 // - 브라우저 측정: data.json 전송량·시간, DOM·세로 길이, 첫 화면 조작요소 수, 과업 재현(클릭 수·스크롤 거리), axe 위반 수
 // - PSI(Lighthouse) 값은 키 없는 API 할당량 문제로 웹(pagespeed.web.dev)에서 3회 측정한 값을 --psi JSON으로 받아 중앙값만 계산한다.
 // - 데이터 파일(data.json, data/**)은 읽거나 쓰지 않는다. 네트워크로 받은 전송량만 잰다.
@@ -9,7 +9,10 @@ import { dirname } from 'node:path';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const URL_ = arg('--url', 'https://weilkod.github.io/apartment-comparison-report/');
-const OUT = arg('--out', 'tests/baseline/baseline.json');
+// 기본 출력은 실행 날짜(KST)별 새 파일 tests/baseline/run-<YYYY-MM-DD>.json.
+// baseline.json은 2026-12-13 수동 측정 원자료, 덮어쓰지 않음
+const RUN_DATE = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const OUT = arg('--out', `tests/baseline/run-${RUN_DATE}.json`);
 const PSI = arg('--psi', null);
 const AXE_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js';
 const VIEWPORTS = [{ name: 'pc1280', width: 1280, height: 800 }, { name: 'pc1213', width: 1213, height: 800 }, { name: 'mobile390', width: 390, height: 844, isMobile: true }];
