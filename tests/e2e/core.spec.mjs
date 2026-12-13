@@ -5,11 +5,11 @@ import { openReport, cmpIds, maskMap } from './helpers.mjs';
 
 test('S1 조건 입력: 보유자금을 바꾸면 쓸 수 있는 돈(보유+예비)이 다시 계산된다', async ({ page }) => {
   await openReport(page);
-  const box = page.getByRole('textbox', { name: '보유자금 (억)' });
+  const box = page.getByRole('spinbutton', { name: '보유자금 (억)' });
   await box.fill('9');
   await box.press('Tab');
   await expect(box).toHaveValue('9');
-  const reserve = Number(await page.getByRole('textbox', { name: '예비자금 (억)' }).inputValue());
+  const reserve = Number(await page.getByRole('spinbutton', { name: '예비자금 (억)' }).inputValue());
   const usable = (9 + reserve).toFixed(2);
   await expect(page.locator('#prefs')).toContainText(usable + '억');
 });
@@ -57,4 +57,5 @@ test('S5 결과 0건: 후보 0개인 구를 고르면 목록이 비고 화면이
   await expect.poll(() => add.count()).toBe(0);
   await expect(page.locator('#seoul')).toBeVisible();
 });
+
 
