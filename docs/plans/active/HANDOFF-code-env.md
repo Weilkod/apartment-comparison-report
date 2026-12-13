@@ -9,15 +9,17 @@
 
 ## 0. 새 세션 시작 순서
 1. 읽기: `AGENTS.md` → `docs/status/STATUS.md` → 이 파일 → `docs/plans/active/ROADMAP-v2.md` → 이어받을 브랜치의 인계 파일
-2. 확인 명령(Node 22 이상):
+2. 확인 명령(Node 22 이상). 처음 한 번은 push 권한부터 본다:
 ```
+gh auth status              # 또는 git push --dry-run 으로 쓰기 권한 확인
+git config user.name && git config user.email
 git fetch --all --prune
 git checkout dev && git pull
 git log -5 --oneline        # 기대: 이 인계 PR 병합 커밋, 그 아래 9a8a258(PR #9 병합)
 npm run check               # 기대: FAIL 0, WARN 0
 npm test                    # 기대: fail 0(dev 기준 파일 7개, tests 65)
 ```
-3. E2E·미리보기(필요할 때): `npx playwright install chromium` 후 `docs/status/branches/agent-M-24-modules.md`의 "로컬 git 환경에서 이어가기" 명령을 따른다(그 파일은 agent/M-24-modules 브랜치에 있다). data.json은 미리보기용으로만 받고 커밋하지 않는다.
+3. E2E·미리보기(필요할 때): `npx playwright install chromium`. 미리보기용 data.json은 `git show origin/main:data.json > data.json`으로 받고 끝나면 `git checkout -- data.json`(또는 삭제)한다. python이 없으면 `npx http-server -p 5174`. 자세한 명령은 `docs/status/branches/agent-M-24-modules.md`의 "로컬 git 환경에서 이어가기" 명령을 따른다(그 파일은 agent/M-24-modules 브랜치에 있다). data.json은 미리보기용으로만 받고 커밋하지 않는다.
 4. 숫자가 기대와 다르면 작업을 시작하지 말고 먼저 원인을 이 파일의 '발견'에 적는다.
 
 ## 1. 지금 상태(2026-12-13 12:46 KST)
@@ -34,6 +36,7 @@ GitHub 설정: ruleset "main 보호(삭제·강제 덮어쓰기 금지)"가 main
 
 ## 2. 바로 할 일(순서대로)
 ### 2-1. PR #10(M-24) 마무리
+작업 위치: `git checkout agent/M-24-modules`(또는 `git worktree add ../w-M-24 agent/M-24-modules`). dev에서 하지 않는다.
 - [ ] A8 리뷰(만든 쪽과 다른 제공사 모델). 특히 볼 것: `report-loader.js`의 모듈 실행 방식(전부 받은 뒤 한 번에 순서대로 실행), `.github/workflows/publish-pages.yml`의 `js/` 검사·복사(빠지면 릴리스 뒤 운영 화면이 멈춘다)
 - [ ] AGENTS.md의 report.js 언급 갱신(1절 화면 파일, 2-5 큰 파일, 3절 score-diff 설명, 5절 레인 표·영역 줄 표, 9절 알려진 문제). `js/` 모듈과 ARCHITECTURE.md 코드맵 표 기준으로 바꾼다. LESSONS.md L-001·L-003 줄은 과거 사례라 `<!-- path-check: ignore -->`를 붙인다. AGENTS.md는 사람 승인 대상이므로 PR #10 브랜치에 커밋하고 PR 본문에 적는다. 끝 조건: agent-check [e] WARN 0
 - [ ] A3 레인 파일을 A4가 고친 것(`report-loader.js`, `scripts/agent-check.mjs`, `scripts/gen-codemap.mjs`, `scripts/diag/score-diff.mjs`, `.github/workflows/publish-pages.yml`)에 대해 A3 검토 또는 A1 승인 기록
