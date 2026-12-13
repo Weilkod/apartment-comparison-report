@@ -27,11 +27,15 @@ test('S3 비교 6개: 6개까지 담기고 URL ?c=에 6개가 들어간다', asy
   const add = page.locator('#seoul button', { hasText: '비교 담기' });
   for (let n = (await cmpIds(page)).length; n < 6; n++) await add.first().click();
   await expect.poll(() => cmpIds(page).then(x => x.length)).toBe(6);
-  await expect(page.getByRole('region', { name: '비교 중인 단지' })).toContainText('6');
+  // 비교 바의 단지 칩 개수를 직접 세고, 칩 id가 URL ?c= 값과 같은지 확인
+  const chips = page.getByRole('region', { name: '비교 중인 단지' }).locator('.po-chip');
+  await expect(chips).toHaveCount(6);
+  const chipIds = await chips.evaluateAll(es => es.map(e => e.dataset.poId));
+  expect([...chipIds].sort()).toEqual([...(await cmpIds(page))].sort());
   await info.attach('compare6', { body: await page.screenshot({ mask: maskMap(page) }), contentType: 'image/png' });
 });
 
-test('S4 공유 주소: ?c= 주소를 새로 열면 같은 비교 단지가 복원된다', async ({ page, browser }) => {
+test('S4 공유 주소: ?c= 주소를 새로 열면 같은 비교 단지가 복원된다', async ({ page, browser }, info) => {
   await openReport(page);
   const add = page.locator('#seoul button', { hasText: '비교 담기' });
   await add.first().click();
@@ -39,7 +43,11 @@ test('S4 공유 주소: ?c= 주소를 새로 열면 같은 비교 단지가 복�
   const ids = await cmpIds(page);
   expect(ids.length).toBeGreaterThanOrEqual(2);
   const url = new URL(page.url());
-  const ctx = await browser.newContext();
+  // 새 컨텍스트도 프로젝트 기기 설정(PC 1280 / Pixel 7 390)·baseURL·locale을 그대로 받는다
+  const use = info.project.use;
+  const ctxOpts = Object.fromEntries(['baseURL', 'viewport', 'userAgent', 'deviceScaleFactor', 'isMobile', 'hasTouch', 'locale', 'timezoneId']
+    .filter(k => use[k] !== undefined).map(k => [k, use[k]]));
+  const ctx = await browser.newContext(ctxOpts);
   const p2 = await ctx.newPage();
   await openReport(p2, url.search);
   expect(await cmpIds(p2)).toEqual(ids);
@@ -47,15 +55,15 @@ test('S4 공유 주소: ?c= 주소를 새로 열면 같은 비교 단지가 복�
   await ctx.close();
 });
 
-test('S5 결과 0건: 후보 0개인 구를 고르면 목록이 비고 화면이 깨지지 않는다', async ({ page }) => {
+test('S5 결과 0건: 가격 범위를 0~0.5억으로 좁히면 빈 목록 안내가 보이고 비교 담기 버튼이 없다', async ({ page }) => {
   await openReport(page);
-  const group = page.getByRole('group', { name: '구 선택' });
-  const zero = group.getByRole('button').filter({ hasText: /\s0$/ }).first();
-  test.skip(!(await zero.count()), '고정 데이터에서 후보 0개인 구가 없음');
-  await zero.click();
-  const add = page.locator('#seoul button', { hasText: '비교 담기' });
-  await expect.poll(() => add.count()).toBe(0);
+  await page.getByLabel('가격 범위 최소 (억)').fill('0');
+  const max = page.getByLabel('가격 범위 최대 (억)');
+  await max.fill('0.5');
+  await max.press('Tab');
+  const empty = page.locator('#sdList .rc-empty');
+  await expect(empty).toBeVisible();
+  await expect(empty).toContainText('지금 조건에 맞는 단지가 없습니다');
+  await expect(page.locator('#seoul button', { hasText: '비교 담기' })).toHaveCount(0);
   await expect(page.locator('#seoul')).toBeVisible();
 });
-
-
