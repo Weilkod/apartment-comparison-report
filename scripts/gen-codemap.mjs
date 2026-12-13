@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 코드 지도 생성기: report.js · market-stats.js · report-loader.js · index.html 을 읽어
+// 코드 지도 생성기: 화면 모듈 js/*.js(report-loader.js 로드 순서, M-24 전에는 report.js) · market-stats.js · report-loader.js · index.html 을 읽어
 // 영역별 줄 범위 표를 docs/generated/codemap.md 로 쓴다. 의존성 없음(Node 20+).
 //
 //   node scripts/gen-codemap.mjs            -> docs/generated/codemap.md 작성
@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { reportModules } from './report-modules.mjs';
 
 export const OUT_REL = 'docs/generated/codemap.md';
 const REGEX_KW = new Set(['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await']);
@@ -243,8 +244,23 @@ export function buildCodemap(root) {
       out.push('정적 script 태그: ' + hs.scripts.map(s => `${s.line}줄 ${s.src}`).join(', '), '');
     }
   }
+  const mods = reportModules(root);
+  if (mods.length) {
+    // M-24: 예전 report.js를 나눈 화면 모듈. '이어 붙인 줄' = 로드 순서대로 이어 붙였을 때의 줄(분리 직후에는 예전 report.js 줄 번호와 같음)
+    out.push(`## 화면 모듈 (report-loader.js REPORT_MODULES 로드 순서, ${mods.length}개)`, '', '| 순서 | 파일 | 줄 수 | 이어 붙인 줄 | window 공개 |', '|---|---|---|---|---|');
+    let at = 1;
+    mods.forEach((rel, i) => {
+      const t = read(rel);
+      if (t == null) { out.push(`| ${i + 1} | ${rel} | (파일 없음) | - | - |`); return; }
+      const n = t.split(/\r?\n/).length - (/\n$/.test(t) ? 1 : 0);
+      const win = uniq([...scanJs(t).info.map(x => x.code).join('\n').matchAll(/\bwindow\.([A-Za-z_$][\w$]*)\s*=(?!=)/g)].map(m => m[1]));
+      out.push(`| ${i + 1} | ${rel} | ${n} | ${at}-${at + n - 1} | ${cell(win)} |`);
+      at += n;
+    });
+    out.push('');
+  }
   const files = [
-    ['report.js', {}],
+    ...(mods.length ? mods : ['report.js']).map(rel => [rel, {}]),
     ['market-stats.js', { innerIndex: true }],
     ['report-loader.js', { innerIndex: true }],
   ];
