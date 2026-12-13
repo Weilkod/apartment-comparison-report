@@ -51,7 +51,11 @@ test('S4 공유 주소: ?c= 주소를 새로 열면 같은 비교 단지가 복�
   const p2 = await ctx.newPage();
   await openReport(p2, url.search);
   expect(await cmpIds(p2)).toEqual(ids);
-  await expect(p2.getByRole('region', { name: '비교 중인 단지' })).toContainText(String(ids.length));
+  // S3와 같은 방식: 비교 바의 단지 칩 개수를 직접 세고, 칩 id가 공유한 ?c= 값과 같은지 확인
+  const chips = p2.getByRole('region', { name: '비교 중인 단지' }).locator('.po-chip');
+  await expect(chips).toHaveCount(ids.length);
+  const chipIds = await chips.evaluateAll(es => es.map(e => e.dataset.poId));
+  expect([...chipIds].sort()).toEqual([...ids].sort());
   await ctx.close();
 });
 
