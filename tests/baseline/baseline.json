@@ -1,0 +1,213 @@
+{
+  "measuredAt": "2026-12-13T10:45~10:58+09:00",
+  "url": "https://weilkod.github.io/apartment-comparison-report/",
+  "note": "계측(GA4·Clarity) 설치 전. PSI는 pagespeed.web.dev 웹 3회(Lighthouse 13.7.0, 2·3회차는 캐시 회피용 ?run=N 추가). 브라우저 측정은 Aside 브라우저(Chromium) 1회, 회선 미고정",
+  "psi": {
+    "runs": [
+      {
+        "run": 1,
+        "captured": "2026-12-13 10:45 KST",
+        "mobile": {
+          "perf": 85,
+          "a11y": 93,
+          "fcp": 1.7,
+          "lcp": 1.7,
+          "tbt": 230,
+          "cls": 0.211,
+          "si": 2.6
+        },
+        "desktop": {
+          "perf": 75,
+          "a11y": 86,
+          "fcp": 0.5,
+          "lcp": 1.6,
+          "tbt": 150,
+          "cls": 0.296,
+          "si": 1
+        }
+      },
+      {
+        "run": 2,
+        "captured": "2026-12-13 10:50 KST",
+        "mobile": {
+          "perf": 87,
+          "a11y": 93,
+          "fcp": 1.7,
+          "lcp": 1.7,
+          "tbt": 150,
+          "cls": 0.211,
+          "si": 3.1
+        },
+        "desktop": {
+          "perf": 72,
+          "a11y": 86,
+          "fcp": 0.5,
+          "lcp": 1.6,
+          "tbt": 210,
+          "cls": 0.296,
+          "si": 0.8
+        }
+      },
+      {
+        "run": 3,
+        "captured": "2026-12-13 10:51 KST",
+        "mobile": {
+          "perf": 92,
+          "a11y": 93,
+          "fcp": 1.7,
+          "lcp": 1.7,
+          "tbt": 230,
+          "cls": 0.093,
+          "si": 2.3
+        },
+        "desktop": {
+          "perf": 65,
+          "a11y": 86,
+          "fcp": 0.4,
+          "lcp": 1.6,
+          "tbt": 330,
+          "cls": 0.296,
+          "si": 0.9
+        }
+      }
+    ],
+    "median": {
+      "mobile": {
+        "perf": 87,
+        "a11y": 93,
+        "fcp": 1.7,
+        "lcp": 1.7,
+        "tbt": 230,
+        "cls": 0.211,
+        "si": 2.6
+      },
+      "desktop": {
+        "perf": 72,
+        "a11y": 86,
+        "fcp": 0.5,
+        "lcp": 1.6,
+        "tbt": 210,
+        "cls": 0.296,
+        "si": 0.9
+      }
+    },
+    "tool": "PageSpeed Insights web, Lighthouse 13.7.0"
+  },
+  "browser": {
+    "pc1280": {
+      "dataJson": {
+        "transferKB": 907,
+        "decodedKB": 5718,
+        "durationMs": 425
+      },
+      "dom": 5622,
+      "heightPx": 18815,
+      "h2": 19,
+      "tables": 24,
+      "canvasSvg": 8,
+      "buttons": 338,
+      "inputs": 115,
+      "foldControls": 35,
+      "sectionTop": {
+        "prefs": 295,
+        "seoul": 1841,
+        "explore": 5308,
+        "summary": 5639,
+        "matrix": 6195,
+        "nvMap": 6875,
+        "recommend": 7525,
+        "price": 8872,
+        "map": 10288,
+        "life": 10717,
+        "projects": 11899,
+        "upgrade": 13010,
+        "evaluate": 14008
+      },
+      "axe": {
+        "rules": 5,
+        "nodes": 395,
+        "byRule": {
+          "aria-allowed-attr(critical)": 17,
+          "color-contrast(serious)": 358,
+          "empty-table-header(minor)": 1,
+          "heading-order(moderate)": 1,
+          "link-in-text-block(serious)": 18
+        }
+      }
+    },
+    "pc1213": {
+      "heightPx": 18875,
+      "foldControls": 35,
+      "sectionTop": {
+        "prefs": 295,
+        "seoul": 1841,
+        "matrix": 6202,
+        "nvMap": 6882
+      }
+    },
+    "mobile390": {
+      "heightPx": 44229,
+      "foldControls": 23,
+      "sectionTop": {
+        "prefs": 344,
+        "seoul": 3186,
+        "explore": 26644,
+        "summary": 27100,
+        "matrix": 28062,
+        "nvMap": 28788,
+        "recommend": 29519,
+        "price": 31561,
+        "map": 33425,
+        "life": 33956,
+        "projects": 35341,
+        "upgrade": 36790,
+        "evaluate": 38199
+      },
+      "axe": {
+        "rules": 5,
+        "nodes": 141,
+        "byRule": {
+          "color-contrast(serious)": 111,
+          "empty-table-header(minor)": 1,
+          "heading-order(moderate)": 1,
+          "link-in-text-block(serious)": 18,
+          "scrollable-region-focusable(serious)": 10
+        }
+      }
+    }
+  },
+  "tasks_pc1280": {
+    "T1_condition": {
+      "clicks": 1,
+      "typing": true,
+      "scrollPx": 295,
+      "note": "#prefs 보유자금 입력(자동 반영)"
+    },
+    "T2_candidates": {
+      "clicks": 0,
+      "scrollPx": 1841,
+      "note": "#seoul까지 스크롤, 목차 이용 시 1클릭"
+    },
+    "T3_compare6": {
+      "clicks": 6,
+      "scrollPx": 2770,
+      "note": "기본 1개 담김 상태에서 '비교 담기' 5클릭(y 2564~2770) + '비교표' 1클릭, URL ?c= 6개 확인"
+    },
+    "T4_share": {
+      "clicks": 1,
+      "scrollPx": 295,
+      "note": "'조건 링크 복사' 1클릭"
+    },
+    "T5_zero": {
+      "clicks": null,
+      "scrollPx": null,
+      "note": "미재현: 보유자금 0.1억 입력으로는 #seoul 목록이 0건이 되지 않음(가격 범위 조건이 별도). M-01 과업 정의 후 확정"
+    }
+  },
+  "map": {
+    "naverMapsAtLoad": false,
+    "naverMapsAfterScrollToNvMap": true,
+    "authRequest": "oapi.map.naver.com/v3/auth 응답 정상(타일 로드)",
+    "errorText": null
+  }
+}
