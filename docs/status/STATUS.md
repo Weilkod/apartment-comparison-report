@@ -27,7 +27,7 @@
 ### 진행 중 브랜치
 | 브랜치 | 작업 | 레인 | 상태 | 인계 파일 |
 |---|---|---|---|---|
-| agent/M-24-modules (PR #10) | M-24 report.js → js/ 모듈 19개(글자 그대로) | A4 | 리뷰. CI 성공(agent-check FAIL 0·WARN 1, e2e 10 passed, 점수 1,242개 차이 0, LHCI 모바일 83·PC 72). 남음: A8 리뷰, AGENTS.md 경로 갱신(사람 승인), 캡처, 사람 병합 결정 | agent/M-24-modules 브랜치의 `docs/status/branches/agent-M-24-modules.md` | <!-- path-check: ignore -->
+| agent/M-24-modules (PR #10) | M-24 report.js → js/ 모듈 19개(글자 그대로) | A4 | 리뷰. CI 성공(agent-check FAIL 0·WARN 1, e2e 10 passed, 점수 1,242개 차이 0, LHCI 모바일 83·PC 72). 남음: A8 리뷰, AGENTS.md 경로 갱신(사람 승인), 캡처, 사람 병합 결정 | agent/M-24-modules 브랜치의 `docs/status/branches/agent-M-24-modules.md` <!-- path-check: ignore --> |
 | agent/M-02-analytics (PR #6) | M-02 계측 준비 | A4(A1 대행) | 막힘(G1 대기, 병합 금지). Clarity IP 차단·GA4 내부 트래픽 필터 설정 완료 반영 | PR #6 브랜치 안 |
 | agent/A1-handoff | 이 인계 문서 | A1 | 리뷰 | `docs/status/branches/agent-A1-handoff.md` |
 
