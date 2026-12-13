@@ -1,7 +1,7 @@
 # agent/W1-close
 
 - 작업: 1주차 마감(STATUS 갱신, LHCI 임계값 재보정, M-09 S4 단언 보강, M-03 인계 T5 갱신) / 레인: A1(lighthouserc.js는 A3, tests/는 A7 레인을 A1이 대행)
-- 갱신 시각: 2026-12-13 12:35 KST / 작성: A1 보조(문서·품질 설정)
+- 갱신 시각: 2026-12-13 12:50 KST / 작성: A1 보조(문서·품질 설정)
 
 ## 현재
 ### 목표
@@ -16,7 +16,10 @@
 - 이 파일
 
 ### 마지막 테스트
-- PR CI 결과는 PR 페이지 확인 후 갱신
+- agent-check(https://github.com/Weilkod/apartment-comparison-report/actions/runs/49061298084): PASS 7, WARN 0, FAIL 0. `npm test` 파일 7개 tests 65, pass 65, fail 0. 문서 속 경로 155개 검사, 없음 0. 금지 경로 0
+- e2e(https://github.com/Weilkod/apartment-comparison-report/actions/runs/49061298086): 10 passed(5개 시나리오 x pc1280·mobile390, 새 S4 포함), 테스트 23.0s, 잡 62초
+- quality-report(https://github.com/Weilkod/apartment-comparison-report/actions/runs/49061298087): score-snapshot 성공(S0 후보 1,242개). LHCI 모바일 성능 중앙값 68·TBT 791ms 경고 0, PC 성능 64·TBT 343ms 경고 2(새 임계값 0.67·300ms 기준, warn이라 PR은 막지 않음)
+- 위 숫자는 커밋 9a4dfb1 기준. 그 뒤 커밋은 이 인계 파일과 리포트 6절 추가(문서만)
 
 ### 다음 테스트
 - 병합 뒤 다음 PR들의 quality-report에서 새 임계값 warn 수 확인(2주 관찰). 10회 이상 쌓이면 재계산
@@ -30,4 +33,5 @@
 - PR #6 문서의 Clarity 'IP 차단 아직 안 함' 문구는 설정 완료로 갱신 필요(PR #6 담당)
 
 ## 기록
-- 2026-12-13 12:35 브랜치 생성(dev 0ce04ba), 파일 6개 업로드, PR 생성
+- 2026-12-13 12:35 브랜치 생성(dev 0ce04ba), 파일 6개 업로드, PR #9 생성
+- 2026-12-13 12:50 PR CI 결과 기록, 리포트에 검증 실행(실행 10) 추가
