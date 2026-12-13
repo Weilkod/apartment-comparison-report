@@ -31,6 +31,51 @@
     }
     return template.content;
   }
+  // M-24: 예전 report.js를 js/ 아래 영역별 파일로 나눴다. 이 목록 순서대로 이어 붙이면 예전 report.js와 글자까지 같다.
+  // 목록이 로드 순서의 단일 원본이다(scripts/report-modules.mjs가 읽어 검사·코드맵·점수 진단에 쓴다).
+  const REPORT_MODULES = [
+    'js/10-prefs.js',
+    'js/15-legacy.js',
+    'js/20-nav.js',
+    'js/25-shared.js',
+    'js/30-cmp.js',
+    'js/35-recommend.js',
+    'js/38-childcare.js',
+    'js/40-seoul.js',
+    'js/50-evaluate.js',
+    'js/55-cmpv.js',
+    'js/60-cmpmap.js',
+    'js/65-sections.js',
+    'js/70-prefs-ui.js',
+    'js/75-matrix.js',
+    'js/80-trust.js',
+    'js/85-trend.js',
+    'js/88-projects.js',
+    'js/90-pobar.js',
+    'js/95-nvmap.js',
+  ];
+  // 한 파일이던 때와 같게 실행한다: 전부 받은 뒤 같은 작업 안에서 순서대로 실행해 파일 사이에 Promise 콜백·타이머가 끼지 않게 하고,
+  // 한 파일에서 잡히지 않은 오류가 나면 뒤 파일은 실행하지 않는다(예전 report.js에서 오류 뒤 코드가 멈추던 것과 같음).
+  async function modules(list) {
+    const texts = await Promise.all(list.map(async src => {
+      const res = await fetch('./' + src + '?v=1');
+      if (!res.ok) throw new Error(src + ' 로드 실패');
+      return res.text();
+    }));
+    let failed = false;
+    const stop = () => { failed = true; };
+    window.addEventListener('error', stop);
+    try {
+      texts.forEach((text, i) => {
+        if (failed) return;
+        const tag = document.createElement('script');
+        tag.textContent = text + '\n//# sourceURL=' + new URL(list[i], document.baseURI).href;
+        document.head.append(tag);
+      });
+    } finally {
+      window.removeEventListener('error', stop);
+    }
+  }
   function script(src) {
     return new Promise((resolve, reject) => {
       const tag = document.createElement('script');
@@ -63,7 +108,7 @@
       window.REPORT_DATA = data;
       window.SEOUL_DATA = data.seoul;
       window.PJ_DATA = data.projects;
-      await script('./report.js?v=1');
+      await modules(REPORT_MODULES);
       await script('./market-stats.js?v=bundle-1');
       status.hidden = true;
       if (initialHash && initialHash === location.hash) requestAnimationFrame(() => {
