@@ -1,0 +1,54 @@
+name: e2e
+
+# M-09 Playwright E2E(PC 1280·모바일 390). 기존 워크플로(publish-pages, update-*)와 독립, 저장소에 쓰지 않음.
+# 고정 데이터: SNAPSHOT_REF 커밋의 data.json을 git show로 작업 트리에 덮어써서 서빙한다(커밋하지 않음).
+# 목표 2분. 실패 시 playwright-report·test-results(스크린샷·trace)를 아티팩트로 올린다.
+on:
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SNAPSHOT_REF: a12614b
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 고정 데이터
+        run: git show "${SNAPSHOT_REF}:data.json" > data.json
+      - name: Playwright 설치
+        run: |
+          npm install --no-save --no-package-lock @playwright/test@1.49.1
+          npx playwright install --with-deps chromium
+      - name: 정적 서버
+        run: |
+          python3 -m http.server 5177 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:5177/index.html >/dev/null && break; sleep 0.5; done
+      - name: E2E
+        env:
+          E2E_BASE_URL: http://127.0.0.1:5177/
+        run: npx playwright test --config=playwright.config.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
