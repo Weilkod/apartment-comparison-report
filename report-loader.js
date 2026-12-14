@@ -3,6 +3,30 @@
   const status = document.querySelector('#report-load');
   const slots = [...document.querySelectorAll('[data-report-fragment]')];
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  // M-07: data.json의 projects.boundaries는 전송량을 줄이려 압축 형식(encoding 'polyline5')으로 온다. 화면에는 예전과 같은 GeoJSON으로 풀어 넘긴다.
+  // 형식 설명과 압축기: scripts/projects_lite.mjs. 이 함수와 그 파일의 decodeBoundaries는 같은 결과여야 한다(scripts/projects_lite.test.mjs).
+  // decodeBoundaries:start
+  function decodeBoundaries(b) {
+    if (!b || b.encoding !== 'polyline5' || !Array.isArray(b.features)) return b;
+    const features = b.features.map(([zoneId, polys]) => {
+      let x = 0, y = 0;
+      const P = polys.map(rings => rings.map(s => {
+        const r = [];
+        let i = 0;
+        const next = () => { let res = 0, sh = 0, c; do { c = s.charCodeAt(i++) - 63; res |= (c & 0x1f) << sh; sh += 5; } while (c >= 0x20); return res & 1 ? ~(res >> 1) : res >> 1; };
+        while (i < s.length) { x += next(); y += next(); r.push([x / 1e5, y / 1e5]); }
+        if (r.length) r.push([r[0][0], r[0][1]]);
+        return r;
+      }));
+      return {type: 'Feature', properties: {zoneId}, geometry: P.length === 1 ? {type: 'Polygon', coordinates: P[0]} : {type: 'MultiPolygon', coordinates: P}};
+    });
+    const res = {type: 'FeatureCollection'};
+    if (b.generatedAt !== undefined) res.generatedAt = b.generatedAt;
+    if (b.crs !== undefined) res.crs = b.crs;
+    res.features = features;
+    return res;
+  }
+  // decodeBoundaries:end
   function validate(data) {
     const {legacy, seoul, projects} = data || {};
     if (data?.version !== 1 || !object(legacy?.fragments) ||
@@ -51,6 +75,7 @@
       const res = await fetch('./data.json?v=' + Date.now(), {cache: 'no-store', signal: controller.signal});
       if (!res.ok) throw new Error('data.json HTTP ' + res.status);
       const data = await res.json();
+      if (data?.projects?.boundaries) data.projects.boundaries = decodeBoundaries(data.projects.boundaries);
       clearTimeout(timeout);
       validate(data);
       const fragments = slots.map(el => fragment(data.legacy.fragments[el.dataset.reportFragment]));

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, rename } from 'node:fs/promises';
+import { liteBoundaries } from './scripts/projects_lite.mjs';
 
 // Run from the repository root, after the existing source collectors.
 const files = {
@@ -25,10 +26,18 @@ for (const [field, path] of Object.entries(files)) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid ' + path);
   if (field === 'seoul.candidates' && !Array.isArray(value.items)) throw new Error('Invalid candidates');
   if (field === 'projects.boundaries' && !Array.isArray(value.features)) throw new Error('Invalid project boundaries');
-  const digest = createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  // M-07: 정비구역 경계는 무손실 압축본(scripts/projects_lite.mjs)을 넣는다. 검증에 실패하면 원본 그대로.
+  // digest에 압축 형식을 붙여, 원본이 그대로여도 형식이 바뀌면 다시 넣게 한다.
+  let stored = value, tag = '';
+  if (field === 'projects.boundaries') {
+    const lite = liteBoundaries(value);
+    if (lite.encoded) { stored = lite.value; tag = ':' + lite.value.encoding; }
+    else console.warn('정비구역 경계 압축 안 함: ' + lite.reason);
+  }
+  const digest = createHash('sha256').update(JSON.stringify(value)).digest('hex') + tag;
   if (bundle.sourceDigests[field] === digest) continue;
   const [group, key] = field.split('.');
-  bundle[group][key] = value;
+  bundle[group][key] = stored;
   bundle.sourceDigests[field] = digest;
 }
 const after = JSON.stringify(bundle) + '\n';
