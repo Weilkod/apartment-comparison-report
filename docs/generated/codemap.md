@@ -29,7 +29,7 @@
 | 529 | #sources | 자료 출처 및 기준 |
 | 530 | #data | 데이터 출처 · 연동 현황 |
 
-정적 script 태그: 994줄 report-loader.js?v=1
+정적 script 태그: 994줄 report-loader.js?v=2
 
 ## report.js (2174줄, 최상위 영역 37개)
 
