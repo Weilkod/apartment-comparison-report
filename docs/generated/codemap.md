@@ -29,7 +29,7 @@
 | 529 | #sources | 자료 출처 및 기준 |
 | 530 | #data | 데이터 출처 · 연동 현황 |
 
-정적 script 태그: 994줄 report-loader.js?v=1
+정적 script 태그: 994줄 report-loader.js?v=2
 
 ## report.js (2174줄, 최상위 영역 37개)
 
@@ -166,17 +166,18 @@
 | 1225-1231 | loadPeriods |
 | 1233-1255 | load |
 
-## report-loader.js (87줄, 최상위 영역 1개)
+## report-loader.js (112줄, 최상위 영역 1개)
 
 | 줄 범위 | 종류 | 설명(머리 주석 첫 줄) | window 공개 | 이벤트 발생 | 이벤트 수신 | localStorage | 화면 섹션 |
 |---|---|---|---|---|---|---|---|
-| 1-86 | IIFE | (() => { | REPORT_DATA, SEOUL_DATA, PJ_DATA | - | - | - | - |
+| 1-111 | IIFE | (() => { | REPORT_DATA, SEOUL_DATA, PJ_DATA | - | - | - | - |
 
 ### report-loader.js 함수 목록(IIFE 바로 안쪽)
 
 | 줄 범위 | 함수 |
 |---|---|
-| 6-17 | validate |
-| 18-33 | fragment |
-| 34-42 | script |
-| 43-84 | load |
+| 9-28 | decodeBoundaries |
+| 30-41 | validate |
+| 42-57 | fragment |
+| 58-66 | script |
+| 67-109 | load |
