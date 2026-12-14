@@ -18,36 +18,69 @@
 - 다음 할 일(우선순위 순): 1. 2. 3.
 ```
 
-## 2026-12-13 12:46 KST 기준, 2주차 중간·코드 환경 인계 (작성: A1)
+## 2026-12-14 20:40 KST 기준, 2주차 main→dev 병합·M-07 시작 (작성: A1 대행, 코디네이터 배정 실행 세션 WO-20261214-26)
+- main: `14429c7`(봇 'data: refresh the report bundle', 2026-12-14). 사람·에이전트 변경 없음.
+- dev: `60bbd37`(main→dev 병합, 2026-12-14). 봇 데이터 커밋 15개(2026-12-12~14, 작성자 전부 github-actions[bot], 변경 파일 16개 모두 `data/seoul/`·`data/projects/` 생성물)를 충돌 없이 받았다. 병합 뒤 main 대비 뒤짐 0. 마지막 main→dev 병합: 2026-12-14.
+- 검사: dev push agent-check 성공(https://github.com/Weilkod/apartment-comparison-report/actions/runs/49270714461). 병합 커밋 로컬 `npm run check`는 [f] 금지 경로 FAIL(병합으로 들어온 봇 생성물 16개, main→dev 병합에서는 예상된 결과)이고 나머지 PASS, `npm test` 파일 7개 tests 65 pass 65 fail 0.
+
+### 진행 중 브랜치
+| 브랜치 | 작업 | 레인 | 상태 | 인계 파일 |
+|---|---|---|---|---|
+| agent/M-07-geo (PR #12) | M-07 정비구역 경계 무손실 압축(boundaries 1,917,181B → 274,016B, 구역 2,016 누락 0) | A3 | 병합 완료(2026-12-14 22:00 KST 갱신). 대표 육안 승인(DC-20261214-34 A), A8 리뷰 APPROVE_WITH_NITS(blocking 0, PR #12 코멘트), 병합 전 CI 5종 통과 → dev `2d0af89`. 병합 뒤 dev agent-check 성공(https://github.com/Weilkod/apartment-comparison-report/actions/runs/49291059392). 확인용 worktree·브랜치 정리 | agent/M-07-geo 브랜치의 `docs/status/branches/agent-M-07-geo.md` <!-- path-check: ignore --> |
+| agent/A1-arch-loader-v2 (PR #14) | ARCHITECTURE.md 로드 순서의 `report-loader.js?v=1` → `?v=2`(M-07 뒷정리) | A1 | 리뷰 대기(DC-20261214-41). `npm run check` PASS 7·tests 70 pass, CI 5종 통과 | agent/A1-arch-loader-v2 브랜치의 `docs/status/branches/agent-A1-arch-loader-v2.md` <!-- path-check: ignore --> |
+| agent/M-24-modules (PR #10) | M-24 report.js → js/ 모듈 19개 | A4 | 리뷰. 변경 없음(DC-23 미정, 병합·리베이스 보류) | agent/M-24-modules 브랜치의 `docs/status/branches/agent-M-24-modules.md` <!-- path-check: ignore --> |
+| agent/M-02-analytics (PR #6) | M-02 계측 준비 | A4(A1 대행) | 막힘(G1 대기, 병합 금지) | PR #6 브랜치 안 |
+
+### 이번 주 릴리스(G0, 2026-12-18) 후보
+- dev의 #2~#5, #7~#9, #11(문서·검사·테스트, 화면 변경 없음) + main→dev 병합 + PR #12(M-07, dev `2d0af89`, 화면 모양 변화 0, data.json 전송량 감소, `report-loader.js?v=2`).
+
+### 승인 대기(사람)
+1. PR #10 병합 결정(DC-23)
+2. PR #14 리뷰·병합(DC-20261214-41)
+3. PR #12 A8 nit의 `report-loader.js` decodeBoundaries try/catch 적용 시점(DC-20261214-40, A3)
+4. ADR 0004 질문 4개, G1(PR #6), M-01 동석, G0 릴리스(금요일)
+
+### 발견(A1 확인 필요)
+- 2026-12-14 main 데이터로 score-diff를 돌리면 '화면 vs 서버(같은 입력)' 838개가 1점 이하 차이(미래가치 +0.15~0.23)다. 통과 여부 차이 0(377/377). 2026-12-12 진단(1,242개 차이 0)과 다르다. M-07과 무관(압축 전 묶음에서도 같음).
+- Windows에서 전역 `core.autocrlf=true`면 score-diff가 'report.js 끝 표지 없음'으로 멈춘다(LF 체크아웃에서는 정상).
+- `index.html`의 `report-loader.js?v=1` 고정: 로더를 바꾸는 릴리스(M-07, M-24) 때 캐시된 예전 로더가 남을 수 있다. → PR #12에서 `?v=2`로 올려 dev에 병합(DC-35). M-24 병합 때 다시 올릴지 확인.
+
+### 다음 할 일(우선순위 순)
+1. PR #14 리뷰·병합(DC-20261214-41)
+2. DC-23대로 출시 뒤 PR #10 처리(PR #12가 먼저 병합됐으므로 #10이 최신 dev로 `report-loader.js` rebase, 줄 겹침 없음. `decodeBoundaries:start/end` 표시 유지)
+3. 금요일 G0: dev→main 릴리스 PR
+4. score-diff 838개 차이 원인 확인
+
+## 지난 기록
+
+### 2026-12-13 12:46 KST 기준, 2주차 중간·코드 환경 인계 (작성: A1)
 - main: `1e843ca`(봇 데이터 커밋), 사람·에이전트 변경 없음.
 - dev: `9a8a258`(PR #9 병합) + 이 인계 PR. main의 봇 데이터 커밋 5개 이상 미반영(main→dev 병합 아직).
 - 검사: PR #9 최종 커밋 545c964에서 agent-check(PASS 7, WARN 0, FAIL 0, tests 65 pass), e2e 10 passed, quality-report 경고 0.
 - 작업 환경: 이 시점까지는 git push가 안 되는 브라우저 환경(GitHub 웹 업로드)에서 작업했다. 이후는 git이 되는 코드 환경에서 이어간다. 시작은 `docs/plans/active/HANDOFF-code-env.md`, 작업 목록은 `docs/plans/active/ROADMAP-v2.md`.
 
-### 진행 중 브랜치
+#### 진행 중 브랜치
 | 브랜치 | 작업 | 레인 | 상태 | 인계 파일 |
 |---|---|---|---|---|
 | agent/M-24-modules (PR #10) | M-24 report.js → js/ 모듈 19개(글자 그대로) | A4 | 리뷰. CI 성공(agent-check FAIL 0·WARN 1, e2e 10 passed, 점수 1,242개 차이 0, LHCI 모바일 83·PC 72). 남음: A8 리뷰, AGENTS.md 경로 갱신(사람 승인), 캡처, 사람 병합 결정 | agent/M-24-modules 브랜치의 `docs/status/branches/agent-M-24-modules.md` <!-- path-check: ignore --> |
 | agent/M-02-analytics (PR #6) | M-02 계측 준비 | A4(A1 대행) | 막힘(G1 대기, 병합 금지). Clarity IP 차단·GA4 내부 트래픽 필터 설정 완료 반영 | PR #6 브랜치 안 |
 | agent/A1-handoff | 이 인계 문서 | A1 | 리뷰 | `docs/status/branches/agent-A1-handoff.md` |
 
-### 1주차 이후 끝난 일
+#### 1주차 이후 끝난 일
 - PR #9 병합(2026-12-13): STATUS 1주차 마감, LHCI 임계값 재보정(warn 유지, `docs/reports/lhci-calibration-2026-12-13.md`), E2E S4 단언 보강. 검증 실행 1회에서 PC warn 2건(성능 0.64, TBT 343ms), 병합 코멘트에 기록.
 
-### 승인 대기(사람)
+#### 승인 대기(사람)
 1. ADR 0004 질문 4개 답변(`docs/decisions/0004-score-single-source.md`)
 2. G1: PR #6 연결, CI 게이트 단계
 3. M-01 대표 상담 동석
 4. G0 dev→main 릴리스(금요일)
 5. PR #10 병합 결정(화면 로딩 방식, publish-pages.yml 변경 포함)
 
-### 다음 할 일(우선순위 순)
+#### 다음 할 일(우선순위 순)
 1. PR #10 마무리(HANDOFF-code-env.md 2-1)
 2. main→dev 병합
 3. M-24 병합 뒤 M-05, M-15a, M-06(G2), M-07 병렬 시작
 4. 사람 답 받는 대로 G1(PR #6), ADR 0004(M-04 1단계)
-
-## 지난 기록
 
 ### 2026-12-13 12:30 KST 기준, 1주차 마감 (작성: A1)
 - main: 최근 커밋 `1e843ca`(2026-12-12 20:43 KST, 봇 'data: refresh the report bundle'). 1주차에 사람·에이전트의 main 변경 없음.
