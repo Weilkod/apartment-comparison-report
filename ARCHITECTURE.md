@@ -9,7 +9,7 @@ GitHub Actions가 공공 API(국토부 실거래, 건축HUB, 카카오, 서울 �
 화면 계산(자금·점수·필터)은 모두 브라우저에서 사용자의 조건(`window.PREFS`)과 비교 단지 선택(`window.CMP`)으로 한다.
 
 ## 로드 순서
-1. `index.html`: 화면 틀(섹션·입력칸·빈 슬롯). 인라인 스크립트 없음. 마지막에 `<script src="report-loader.js?v=1" defer>` 하나.
+1. `index.html`: 화면 틀(섹션·입력칸·빈 슬롯). 인라인 스크립트 없음. 마지막에 `<script src="report-loader.js?v=2" defer>` 하나.
 2. `report-loader.js`: `./data.json?v=<시각>`을 `cache: 'no-store'`로 fetch(20초 제한) → 형식 검사(`validate`) → `legacy.fragments`를 `[data-report-fragment]` 슬롯에 정화 후 삽입 → `window.REPORT_DATA`·`SEOUL_DATA`·`PJ_DATA` 설정 → `report.js` 삽입 → `market-stats.js` 삽입. 실패하면 `#report-load`에 '다시 불러오기' 버튼.
 3. `report.js`: 즉시 실행 함수(IIFE) 블록이 위에서 아래로 실행된다. 앞 블록이 만든 전역을 뒤 블록이 읽으므로 블록 순서가 곧 의존 순서다.
 4. `market-stats.js`: `#market-stats` 섹션(서울 시장 통계). `window.REPORT_DATA`만 읽는다.
