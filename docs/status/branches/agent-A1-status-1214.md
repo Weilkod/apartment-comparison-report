@@ -25,3 +25,4 @@
 
 ## 기록
 - 2026-12-14 20:45 main→dev 병합 push(`60bbd37`, dev push agent-check 성공), STATUS 갱신
+- 2026-12-14 22:00 STATUS에 PR #12(M-07) dev 병합 `2d0af89`·PR #14 리뷰 대기 반영(WO-20261214-34 후속)

@@ -26,26 +26,28 @@
 ### 진행 중 브랜치
 | 브랜치 | 작업 | 레인 | 상태 | 인계 파일 |
 |---|---|---|---|---|
-| agent/M-07-geo (PR #12) | M-07 정비구역 경계 무손실 압축(boundaries 1,917,181B → 274,016B, 구역 2,016 누락 0) | A3 | 리뷰. 로컬 `npm run check` PASS 7·tests 70 pass, E2E 10 passed(압축 data.json), score-diff 압축 전후 출력 동일. 남음: A8 리뷰, 대표 육안 승인 | agent/M-07-geo 브랜치의 `docs/status/branches/agent-M-07-geo.md` <!-- path-check: ignore --> |
+| agent/M-07-geo (PR #12) | M-07 정비구역 경계 무손실 압축(boundaries 1,917,181B → 274,016B, 구역 2,016 누락 0) | A3 | 병합 완료(2026-12-14 22:00 KST 갱신). 대표 육안 승인(DC-20261214-34 A), A8 리뷰 APPROVE_WITH_NITS(blocking 0, PR #12 코멘트), 병합 전 CI 5종 통과 → dev `2d0af89`. 병합 뒤 dev agent-check 성공(https://github.com/Weilkod/apartment-comparison-report/actions/runs/49291059392). 확인용 worktree·브랜치 정리 | agent/M-07-geo 브랜치의 `docs/status/branches/agent-M-07-geo.md` <!-- path-check: ignore --> |
+| agent/A1-arch-loader-v2 (PR #14) | ARCHITECTURE.md 로드 순서의 `report-loader.js?v=1` → `?v=2`(M-07 뒷정리) | A1 | 리뷰 대기(DC-20261214-41). `npm run check` PASS 7·tests 70 pass, CI 5종 통과 | agent/A1-arch-loader-v2 브랜치의 `docs/status/branches/agent-A1-arch-loader-v2.md` <!-- path-check: ignore --> |
 | agent/M-24-modules (PR #10) | M-24 report.js → js/ 모듈 19개 | A4 | 리뷰. 변경 없음(DC-23 미정, 병합·리베이스 보류) | agent/M-24-modules 브랜치의 `docs/status/branches/agent-M-24-modules.md` <!-- path-check: ignore --> |
 | agent/M-02-analytics (PR #6) | M-02 계측 준비 | A4(A1 대행) | 막힘(G1 대기, 병합 금지) | PR #6 브랜치 안 |
 
 ### 이번 주 릴리스(G0, 2026-12-18) 후보
-- dev의 #2~#5, #7~#9, #11(문서·검사·테스트, 화면 변경 없음) + main→dev 병합. PR #12(M-07)는 대표 육안 승인 뒤 dev에 병합되면 포함(화면 모양 변화 0, data.json 전송량 감소).
+- dev의 #2~#5, #7~#9, #11(문서·검사·테스트, 화면 변경 없음) + main→dev 병합 + PR #12(M-07, dev `2d0af89`, 화면 모양 변화 0, data.json 전송량 감소, `report-loader.js?v=2`).
 
 ### 승인 대기(사람)
 1. PR #10 병합 결정(DC-23)
-2. PR #12 대표 육안 승인(#projects 정비구역 지도)
-3. ADR 0004 질문 4개, G1(PR #6), M-01 동석, G0 릴리스(금요일)
+2. PR #14 리뷰·병합(DC-20261214-41)
+3. PR #12 A8 nit의 `report-loader.js` decodeBoundaries try/catch 적용 시점(DC-20261214-40, A3)
+4. ADR 0004 질문 4개, G1(PR #6), M-01 동석, G0 릴리스(금요일)
 
 ### 발견(A1 확인 필요)
 - 2026-12-14 main 데이터로 score-diff를 돌리면 '화면 vs 서버(같은 입력)' 838개가 1점 이하 차이(미래가치 +0.15~0.23)다. 통과 여부 차이 0(377/377). 2026-12-12 진단(1,242개 차이 0)과 다르다. M-07과 무관(압축 전 묶음에서도 같음).
 - Windows에서 전역 `core.autocrlf=true`면 score-diff가 'report.js 끝 표지 없음'으로 멈춘다(LF 체크아웃에서는 정상).
-- `index.html`의 `report-loader.js?v=1` 고정: 로더를 바꾸는 릴리스(M-07, M-24) 때 캐시된 예전 로더가 남을 수 있다. A4의 `?v=` 올리기 검토.
+- `index.html`의 `report-loader.js?v=1` 고정: 로더를 바꾸는 릴리스(M-07, M-24) 때 캐시된 예전 로더가 남을 수 있다. → PR #12에서 `?v=2`로 올려 dev에 병합(DC-35). M-24 병합 때 다시 올릴지 확인.
 
 ### 다음 할 일(우선순위 순)
-1. PR #12 A8 리뷰·대표 육안 승인
-2. DC-23 결정 뒤 PR #10 처리(늦게 병합되는 쪽이 `report-loader.js` rebase, 줄 겹침 없음)
+1. PR #14 리뷰·병합(DC-20261214-41)
+2. DC-23대로 출시 뒤 PR #10 처리(PR #12가 먼저 병합됐으므로 #10이 최신 dev로 `report-loader.js` rebase, 줄 겹침 없음. `decodeBoundaries:start/end` 표시 유지)
 3. 금요일 G0: dev→main 릴리스 PR
 4. score-diff 838개 차이 원인 확인
 
