@@ -51,11 +51,12 @@ jobs:
       - name: Check and stage the site
         run: |
           node --check report-loader.js
-          node --check report.js
+          for f in js/*.js; do node --check "$f"; done
           node --check market-stats.js
           node -e "const d=require('./data.json'); if(d.version!==1 || !Array.isArray(d.seoul?.candidates?.items)) process.exit(1)"
           mkdir _site
-          cp index.html data.json report-loader.js report.js market-stats.js market-stats.css favicon.svg favicon-32.png apple-touch-icon.png og-card.png _site/
+          cp index.html data.json report-loader.js market-stats.js market-stats.css favicon.svg favicon-32.png apple-touch-icon.png og-card.png _site/
+          cp -R js _site/js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

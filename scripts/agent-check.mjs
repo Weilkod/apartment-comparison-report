@@ -5,7 +5,8 @@
 //   node scripts/agent-check.mjs --strict   WARN(문서 경로·codemap)도 FAIL로 본다
 //
 // 단계
-//   a 문법: report-loader.js, report.js, market-stats.js, 루트 *.mjs, scripts/**/*.mjs 를 node --check
+//   a 문법: report-loader.js, 화면 모듈 js/*.js(report-loader.js REPORT_MODULES 목록, M-24), market-stats.js, 루트 *.mjs, scripts/**/*.mjs 를 node --check.
+//     로더 목록에 없는 js/ 파일이나 목록에만 있고 없는 파일은 FAIL
 //   b 테스트: scripts/*.test.mjs 전부 node --test (파일별 통과·실패 수, 데이터 파일 없음(ENOENT) 원인 구분)
 //   c 작은 JSON 파싱: data/seoul/config.json 등
 //   d AGENTS.md: 존재, 150줄 이하, 32KiB 이하
@@ -21,6 +22,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, realpathSync } from 'node:fs';
 import { join, resolve, dirname, relative, extname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { reportModules, moduleFilesOnDisk } from './report-modules.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const NODE = process.execPath;
@@ -118,14 +120,18 @@ export const results = [];
 const add = (id, name, status, summary, details = []) => results.push({ id, name, status, summary, details });
 
 function stepSyntax() {
-  const files = ['report-loader.js', 'report.js', 'market-stats.js'].map(f => join(ROOT, f)).filter(existsSync);
-  const missing = ['report-loader.js', 'report.js', 'market-stats.js'].filter(f => !existsSync(join(ROOT, f)));
+  const mods = reportModules(ROOT); // M-24: 예전 report.js = js/ 모듈(로드 순서는 report-loader.js 목록)
+  const browser = ['report-loader.js', ...mods, 'market-stats.js'];
+  const files = browser.map(f => join(ROOT, f)).filter(existsSync);
+  const missing = browser.filter(f => !existsSync(join(ROOT, f)));
+  if (!mods.length) missing.push('report-loader.js REPORT_MODULES 목록(화면 모듈)');
+  const unlisted = moduleFilesOnDisk(ROOT).filter(f => !mods.includes(f));
   for (const e of readdirSync(ROOT)) if (e.endsWith('.mjs')) files.push(join(ROOT, e));
   files.push(...walk(join(ROOT, 'scripts'), p => p.endsWith('.mjs')).sort());
   const bad = [];
   for (const f of files) { const r = syntaxCheck(f); if (!r.ok) bad.push(`${rel(f)}\n      ${r.msg.split('\n').join('\n      ')}`); }
-  const details = [...missing.map(f => `없음: ${f}`), ...bad];
-  add('a', '문법(node --check)', bad.length || missing.length ? 'FAIL' : 'PASS', `${files.length}개 파일, 오류 ${bad.length}, 없음 ${missing.length}`, details);
+  const details = [...missing.map(f => `없음: ${f}`), ...unlisted.map(f => `로더 목록에 없음: ${f}`), ...bad];
+  add('a', '문법(node --check)', bad.length || missing.length || unlisted.length ? 'FAIL' : 'PASS', `${files.length}개 파일(화면 모듈 ${mods.length}), 오류 ${bad.length}, 없음 ${missing.length}, 목록 밖 ${unlisted.length}`, details);
 }
 
 function parseTap(out) {
