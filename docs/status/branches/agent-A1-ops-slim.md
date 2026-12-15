@@ -33,7 +33,7 @@
 
 ### 남은 문제·질문
 - PR #6: 닫기 제안(브랜치는 남음). 사람 결정
-- `docs/plans/active/HANDOFF-code-env.md`에 LHCI·E2E 10 passed 언급이 남아 있다(지난 인계 문서라 고치지 않음). 완료 이동은 A1 판단
+- `docs/plans/active/HANDOFF-code-env.md`: 본문(LHCI·G1·E2E 10 passed 지시)은 그대로 두고 맨 위에 중단 안내 한 줄만 넣었다. 완료 이동은 A1 판단
 - ADR 0005 본문의 "표는 AGENTS.md 5절이 원본"은 ADR 규칙상 고쳐 쓰지 않고 0006에서 위치 변경을 적었다
 
 ## 기록
