@@ -38,3 +38,4 @@
 
 ## 기록
 - 2026-12-15 22:20 브랜치 시작, 변경 작성, 로컬 E2E 4 passed
+- 2026-12-15 22:40 PR #15 CI 3종 통과(e2e 4 passed). A8 APPROVE_WITH_NITS 반영: AGENTS.md 규칙 1·2·7·8·DoD 빠진 문구 복원, 이동 문서 머리말 정정, ADR 0006에 캡처 범위·STATUS 보관 규칙 추가, HANDOFF-code-env.md에 중단 안내

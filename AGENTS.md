@@ -24,17 +24,17 @@
 - 로컬 미리보기는 `python -m http.server <포트>`(`file://` 금지). 나머지 명령은 `docs/agents/reference.md`
 
 ## 4. 절대 규칙
-1. main에 직접 push 금지(main push = Pages 배포). 흐름: 작업 브랜치 `agent/...` → dev로 PR → dev→main 릴리스 PR(사람 승인, G0). (ADR 0003)
-2. 작업 브랜치는 PR 전에 최신 dev를 반영한다. force-push 금지라 이미 push한 브랜치는 merge로 받는다.
+1. main에 직접 push 금지(main push = Pages 배포). 흐름: 작업 브랜치 `agent/M-xx-이름` → dev로 PR → 매주 금요일 dev→main 릴리스 PR(사람 승인, 게이트 G0). (ADR 0003)
+2. dev는 main의 봇 데이터 커밋을 주기적으로 받는다(A1이 main→dev 병합). 작업 브랜치는 PR 전에 최신 dev를 반영한다(rebase, 이미 push한 브랜치는 force-push 금지라 merge).
 3. 생성물·데이터 수정·커밋 금지: `data.json`, `data/seoul/`의 생성 파일(`candidates.json`, `meta.json`, `trend.json`, `childcare.json`, `market.json`, `market-history.json`, `market-periods.json`, `market-daily/`, `cache_*`, `cache_trades/`), `data/projects/`, `archive/`, `docs/generated/`(`npm run codemap`만). 예외: `data/seoul/config.json`, `data/seoul/manual_bld.json`, `data/seoul/commute_naver.json`은 A3만, 사람 승인 후. (ADR 0002)
 4. 비밀값(API 키, 토큰, 비밀번호)과 고객 개인정보(실명, 연락처, 실제 금액, 녹화)를 코드·문서·로그·PR·프롬프트에 넣지 않는다. 공개 가능 값은 네이버 지도 `ncpKeyId`, GA4 측정 ID, Clarity 프로젝트 ID뿐. Actions 비밀값은 사용자만 바꾼다.
 5. 점수 결과를 바꾸는 변경 금지(명시 승인 없이): `sdScore`·`sdPass`·`sdMoney`·`sdPickSize`와 입력 경로(`PREFS.money`, 기준가, 가격 범위, 최소 면적), 후보 점수·통과 여부. 구조 변경 PR은 score-diff로 차이 0을 보인다.
 6. 공개 계약은 바꾸지 않는다: 전역 이름(`window.PREFS`, `window.CMP` 등), 이벤트(`prefs:change`, `cmp:change`), localStorage 키(`house-*-v1`), URL 파라미터(`?p=`, `?c=`), `data.json` 최상위 구조. 바꿔야 하면 ADR + 변환 함수 + 테스트.
-7. 남의 레인 파일은 고치지 않는다(레인 표: `docs/agents/lanes.md`, ADR 0005). 필요하면 A1에 요청한다.
-8. 같은 작업이 2회 연속 실패하면 멈추고 인계 파일에 기록한 뒤 A1에 보고한다.
+7. 남의 레인 파일은 고치지 않는다(레인 표: `docs/agents/lanes.md`, ADR 0005). 필요하면 A1에 요청하고 소유 레인이 반영한다. 에이전트끼리 직접 수정 요청 금지.
+8. 같은 작업이 2회 연속 실패하면 멈추고 인계 파일에 기록한 뒤 A1에 보고한다(무한 재시도 금지).
 
 ## 5. 완료 기준(모든 PR)
-`npm run check` 통과, PR CI(agent-check·e2e 핵심 흐름 2개·score-snapshot 차이 0) 통과, 개인정보 외부 전송 0, 인계 파일 + PR 본문 HANDOFF, A8 리뷰 승인. 하나라도 빠지면 병합하지 않는다. "완료"라고 쓸 때는 명령과 결과 숫자를 함께 쓴다. 세부: `docs/agents/reference.md`
+`npm run check` 통과, PR CI(agent-check·e2e 핵심 흐름 2개·score-snapshot 차이 0) 통과, 개인정보 외부 전송 0, 인계 파일 + PR 본문 HANDOFF, A8 리뷰 승인, 해당 승인 게이트 통과. 하나라도 빠지면 병합하지 않는다. "완료"라고 쓸 때는 명령과 결과 숫자를 함께 쓴다. 세부: `docs/agents/reference.md`
 
 ## 6. 필요할 때 읽는 문서(인덱스)
 | 언제 | 파일 |
