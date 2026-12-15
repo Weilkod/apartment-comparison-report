@@ -1,7 +1,7 @@
 # agent/A1-ops-slim
 
 - 작업: 운영 체계 축소(WO-20261215-12) / 레인: A1(A3 워크플로·A7 테스트 파일은 지시서에 따라 A1 대행) / 계획: `docs/decisions/0006-scale-down-operations.md`
-- 갱신 시각: 2026-12-15 22:20 KST / 작성: Claude Opus 5.5
+- 갱신 시각: 2026-12-15 22:15 KST / 작성: Claude Opus 5.5
 
 ## 현재
 ### 목표
@@ -37,5 +37,6 @@
 - ADR 0005 본문의 "표는 AGENTS.md 5절이 원본"은 ADR 규칙상 고쳐 쓰지 않고 0006에서 위치 변경을 적었다
 
 ## 기록
-- 2026-12-15 22:20 브랜치 시작, 변경 작성, 로컬 E2E 4 passed
-- 2026-12-15 22:40 PR #15 CI 3종 통과(e2e 4 passed). A8 APPROVE_WITH_NITS 반영: AGENTS.md 규칙 1·2·7·8·DoD 빠진 문구 복원, 이동 문서 머리말 정정, ADR 0006에 캡처 범위·STATUS 보관 규칙 추가, HANDOFF-code-env.md에 중단 안내
+- 2026-12-15 21:54 브랜치 시작(커밋 b83b3dc. 처음 적은 22:20은 잘못된 시각), 변경 작성, 로컬 E2E 4 passed
+- 2026-12-15 21:56 PR #15 CI(커밋 7709f32. 처음 적은 22:40은 잘못된 시각) 3종 통과(e2e 4 passed). A8 APPROVE_WITH_NITS 반영: AGENTS.md 규칙 1·2·7·8·DoD 빠진 문구 복원, 이동 문서 머리말 정정, ADR 0006에 캡처 범위·STATUS 보관 규칙 추가, HANDOFF-code-env.md에 중단 안내
+- 2026-12-15 22:10 사용자 결정 DC-20261215-19 A로 PR #15 dev 병합(`b3cb652`), dev agent-check 성공. PR #6은 DC-20261215-20 A로 닫음(브랜치 유지)
