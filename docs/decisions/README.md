@@ -17,6 +17,6 @@
 | [0003](0003-branch-release-strategy.md) | 브랜치·릴리스 전략(agent/* → dev → 주간 main) | active | 2026-12-12 |
 | [0004](0004-score-single-source.md) | 점수 계산: 같은 식, 다른 입력 경로 처리(근거 `docs/reports/score-diff-2026-12-12.md`) | proposed | 2026-12-12 |
 | [0005](0005-file-ownership-lanes.md) | 파일 소유 레인(표 위치는 0006으로 `docs/agents/lanes.md`) | active | 2026-12-12 |
-| [0006](0006-scale-down-operations.md) | 운영 체계 축소: 계측 접음, LHCI 제거, E2E 핵심 2개, 하네스 문서 축소 | active(PR 병합 시점부터) | 2026-12-15 |
+| [0006](0006-scale-down-operations.md) | 운영 체계 축소: 계측 접음, LHCI 제거, E2E 핵심 2개, 하네스 문서 축소 | active | 2026-12-15 |
 
 초안 단계라 0001~0003, 0005의 `active`는 하네스 PR이 사람 승인으로 병합되는 시점부터 효력이 있다.
