@@ -1,8 +1,8 @@
 name: quality-report
 
 # M-04 보고 전용 검사(PR을 막지 않음). 기존 워크플로(publish-pages, update-*)와 독립, 저장소에 쓰지 않음.
-# 1) 점수 스냅샷: 고정 커밋(SNAPSHOT_REF)의 data.json을 git show로 꺼내 score-diff → S0 차이 0 확인
-# 2) Lighthouse CI: 3회 중앙값, 모바일·PC, 임계값은 warn
+# 점수 스냅샷: 고정 커밋(SNAPSHOT_REF)의 data.json을 git show로 꺼내 score-diff → S0 차이 0 확인
+# Lighthouse CI(모바일·PC)는 WO-20261215-12로 제거했다(ADR 0006). 다시 켜려면 사용자 승인이 필요하다.
 on:
   pull_request:
     branches: [dev]
@@ -37,32 +37,3 @@ jobs:
         run: node scripts/diag/score-diff.mjs "$RUNNER_TEMP/data.json" --repo . --json "$RUNNER_TEMP/score-diff.json" > "$RUNNER_TEMP/score-diff.txt"
       - name: S0 차이 0 확인
         run: node scripts/score-snapshot-check.mjs "$RUNNER_TEMP/score-diff.json" --expect-items 1242
-
-  lighthouse:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        form: [mobile, desktop]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: lhci autorun (${{ matrix.form }})
-        env:
-          LHCI_FORM: ${{ matrix.form }}
-        run: npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.js
-      - name: 중앙값 요약
-        if: always()
-        run: |
-          f=$(ls .lhci/${{ matrix.form }}/manifest.json 2>/dev/null) || exit 0
-          node -e "const m=require('./'+process.argv[1]).filter(r=>r.isRepresentativeRun);for(const r of m){const s=r.summary;console.log('${{ matrix.form }} 대표 실행: 성능 '+Math.round(s.performance*100)+' 접근성 '+Math.round(s.accessibility*100))}" "$f" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: lhci-${{ matrix.form }}
-          path: .lhci/${{ matrix.form }}
-          retention-days: 14

@@ -1,6 +1,7 @@
 name: e2e
 
-# M-09 Playwright E2E(PC 1280·모바일 390). 기존 워크플로(publish-pages, update-*)와 독립, 저장소에 쓰지 않음.
+# 핵심 흐름 E2E 2개(추천 후보 목록, 단지 비교·공유 복원) x PC 1280·모바일 390. WO-20261215-12로 5개 → 2개(ADR 0006).
+# M-09 Playwright E2E. 기존 워크플로(publish-pages, update-*)와 독립, 저장소에 쓰지 않음.
 # 고정 데이터: SNAPSHOT_REF 커밋의 data.json을 git show로 작업 트리에 덮어써서 서빙한다(커밋하지 않음).
 # 목표 2분. 실패 시 playwright-report·test-results(스크린샷·trace)를 아티팩트로 올린다.
 on:
