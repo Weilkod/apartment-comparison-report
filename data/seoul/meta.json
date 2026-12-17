@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-16T09:01:37.058Z",
- "generatedAtKST": "2026-12-16 18:01",
+ "generatedAt": "2026-12-17T01:12:39.444Z",
+ "generatedAtKST": "2026-12-17 10:12",
  "window": {
-  "from": "2026-06-16",
-  "to": "2026-12-16",
+  "from": "2026-06-17",
+  "to": "2026-12-17",
   "months": [
    "202606",
    "202607",
@@ -15,20 +15,20 @@
   ]
  },
  "errors": [],
- "tradesUsed": 17818,
+ "tradesUsed": 17779,
  "priceFloor": 10000,
  "priceCeiling": 1000000,
- "complexesInBudgetRange": 2225,
+ "complexesInBudgetRange": 2228,
  "ps3Near": {
-  "tried": 2,
-  "filled": 2,
+  "tried": 0,
+  "filled": 0,
   "none": 0,
   "failed": 0,
   "left": 0
  },
  "newLookups": {
-  "building": 3,
-  "kakao": 2
+  "building": 9,
+  "kakao": 1
  },
  "candidates": 1232,
  "manualBld": {
