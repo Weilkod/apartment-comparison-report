@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-25T00:28:13.256Z",
- "generatedAtKST": "2026-12-25 09:28",
+ "generatedAt": "2026-12-26T00:20:18.829Z",
+ "generatedAtKST": "2026-12-26 09:20",
  "radiusKm": 2,
  "sources": [
   {
@@ -8,14 +8,14 @@
    "url": "https://urban.seoul.go.kr/proxy/proxy.jsp?http://98.33.2.225:6080/arcgis/rest/services/UPIS/20200526_WFS/MapServer/64/query?where=LCLAS_CL%20IN%20('UQ1200'%2C'UQ5100')&outFields=WTNNC_SN,PRESENT_SN,NTFC_SN,DGM_NM,ATRB_SE,DGM_AR,SIGNGU_SE,LCLAS_CL&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.00002&f=geojson",
    "ok": true,
    "count": 2684,
-   "ms": 3130
+   "ms": 3245
   },
   {
    "name": "OA-20281 서울시 도시계획 정비사업 현황(upisRebuild CSV)",
    "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
    "ok": true,
    "count": 6827,
-   "ms": 4675
+   "ms": 4229
   },
   {
    "name": "정비사업 정보몽땅 사업장 목록(cleanup.seoul.go.kr HTML)",
@@ -23,7 +23,7 @@
    "ok": true,
    "count": 1209,
    "note": "지도코드 보유 366",
-   "ms": 6141
+   "ms": 5450
   }
  ],
  "errors": [],
