@@ -1,9 +1,9 @@
 {
- "generatedAt": "2027-01-01T01:00:21.315Z",
- "generatedAtKST": "2027-01-01 10:00",
+ "generatedAt": "2027-01-02T00:58:18.756Z",
+ "generatedAtKST": "2027-01-02 09:58",
  "window": {
-  "from": "2026-07-01",
-  "to": "2027-01-01",
+  "from": "2026-07-02",
+  "to": "2027-01-02",
   "months": [
    "202607",
    "202608",
@@ -15,10 +15,10 @@
   ]
  },
  "errors": [],
- "tradesUsed": 16746,
+ "tradesUsed": 16581,
  "priceFloor": 10000,
  "priceCeiling": 1000000,
- "complexesInBudgetRange": 2154,
+ "complexesInBudgetRange": 2147,
  "ps3Near": {
   "tried": 0,
   "filled": 0,
@@ -27,33 +27,27 @@
   "left": 0
  },
  "newLookups": {
-  "building": 6,
+  "building": 0,
   "kakao": 0
  },
- "floorArea": {
-  "month": "2027-01",
-  "targets": 1207,
-  "resolved": 939,
-  "csvFailed": 0
- },
- "candidates": 1207,
+ "candidates": 1204,
  "manualBld": {
   "file": true,
   "updatedAt": "2026-12-08T18:09:39.337Z",
   "vlRat": 211,
-  "pkFill": 239,
+  "pkFill": 238,
   "pkReplace": 14,
   "pkHidden": 0,
   "hhld": 2
  },
  "refs": {
-  "vlRat": 1167,
-  "vlRatManual": 207,
-  "pk": 1182,
-  "pkManual": 253,
-  "ps3Near": 1207
+  "vlRat": 1164,
+  "vlRatManual": 206,
+  "pk": 1179,
+  "pkManual": 252,
+  "ps3Near": 1204
  },
- "naverMeasured": 1191,
+ "naverMeasured": 1188,
  "defaultPass": {
   "total": 368,
   "g1": 308,
@@ -62,10 +56,10 @@
  },
  "trend": {
   "newCalls": 0,
-  "cacheWritten": 25,
-  "cacheHit": 850,
+  "cacheWritten": 0,
+  "cacheHit": 875,
   "missing": 0,
-  "items": 1207,
+  "items": 1204,
   "errors": []
  },
  "market": {
